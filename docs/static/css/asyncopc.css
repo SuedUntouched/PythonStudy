@@ -1,0 +1,75 @@
+.asyncopc-page { overflow-x: hidden; }
+.asyncopc-hero { max-width: 1500px; margin: 0 auto; padding: 26px 28px 54px; }
+.asyncopc-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:16px; }
+.asyncopc-head h1 { margin:4px 0 8px; font-size:clamp(28px,3.4vw,46px); line-height:1.15; letter-spacing:-.02em; }
+.asyncopc-head p { max-width:800px; margin:0; color:var(--muted); font-size:14px; }
+.async-tabs { display:flex; gap:8px; margin:0 0 14px; flex-wrap:wrap; }
+.async-tab { border:1px solid var(--line); background:rgba(8,25,40,.75); color:var(--muted); border-radius:999px; padding:8px 14px; font-size:12px; }
+.async-tab:hover { color:var(--text); }
+.async-tab.is-active { color:var(--accent); border-color:rgba(45,212,191,.55); background:rgba(45,212,191,.1); }
+.async-view { display:none; }
+.async-view.is-active { display:block; }
+#asyncopc-svg { display:block; width:100%; min-width:900px; height:auto; user-select:none; }
+#asyncopc-svg text { font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif; }
+.async-note { color:var(--muted); font-size:12px; margin:0 0 10px; }
+.async-quick { display:flex; flex-wrap:wrap; gap:7px; padding:12px 16px; border-top:1px solid var(--line); }
+.async-quick button { border:1px solid var(--line); background:rgba(8,25,40,.8); color:var(--muted); border-radius:999px; padding:5px 9px; font-size:11px; }
+.async-quick button:hover,.async-quick button.is-active { color:var(--accent); border-color:rgba(45,212,191,.5); }
+@media (max-width:700px) { .asyncopc-hero{padding:18px 12px 36px;} .asyncopc-head{display:block;} .asyncopc-head .gitlab-badge{margin-top:12px;} }
+.async-layout { display:grid; grid-template-columns:minmax(0,1.62fr) minmax(320px,.78fr); gap:18px; align-items:start; }
+.async-panel { min-width:0; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); }
+@media (max-width:1000px){ .async-layout{grid-template-columns:1fr;} }
+
+@media (max-width: 1360px) {
+  .async-layout { grid-template-columns: 1fr; }
+  .gitlab-detail { position: static; max-height: none; }
+  .gitlab-svg-wrap { padding: 14px 16px; }
+}
+.async-note { padding: 0 16px; }
+
+.async-code-wrap { margin: 14px 16px 2px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#071522; }
+.async-code-title { padding:8px 12px; color:var(--accent); font:11px var(--mono); border-bottom:1px solid var(--line); }
+.async-code { margin:0; padding:12px 14px; overflow:auto; color:#d9e9f6; font:12px/1.65 var(--mono); }
+.async-code code { white-space:pre; }
+
+/* asyncio 分 Task 步进器 */
+.async-stepper { padding:0 16px; }
+.step-toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:4px 0 12px; }
+.step-btn { border:1px solid var(--line); background:rgba(8,25,40,.8); color:var(--muted); border-radius:8px; padding:7px 11px; font-size:11px; cursor:pointer; }
+.step-btn:hover { color:var(--text); border-color:rgba(45,212,191,.45); }
+.step-btn:disabled { opacity:.38; cursor:not-allowed; }
+.step-primary { color:var(--accent); border-color:rgba(45,212,191,.5); }
+.step-counter { margin-left:auto; color:var(--dim); font:10px var(--mono); }
+.async-compare { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.compare-card { padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:rgba(8,25,40,.5); }
+.compare-card b { display:block; color:var(--accent); font-size:11px; margin-bottom:5px; }
+.compare-card code { display:block; color:#dcebf7; font:11px var(--mono); margin-bottom:5px; }
+.compare-card span { display:block; color:var(--muted); font-size:10px; line-height:1.6; }
+.compare-card:nth-child(2) b { color:#f5b942; }
+.task-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; }
+.task-card { min-height:92px; padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:rgba(12,28,44,.65); }
+.task-card.task-main { border-color:rgba(45,212,191,.4); }
+.task-card.task-t2 { border-color:rgba(245,185,66,.45); }
+.task-card.task-coroutine { border-color:rgba(167,139,250,.4); }
+.task-card-head { display:flex; align-items:center; gap:7px; }
+.task-card-head span { font:9px var(--mono); color:var(--dim); text-transform:uppercase; }
+.task-card-head b { font-size:12px; color:#e7f4fb; }
+.task-state { margin:10px 0 4px; font:700 13px var(--mono); color:var(--accent); }
+.task-t2 .task-state { color:#f5b942; }
+.task-coroutine .task-state { color:#c4b5fd; }
+.task-card small { display:block; color:var(--dim); font-size:9px; line-height:1.55; }
+.state-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+.state-box { padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:rgba(8,25,40,.55); }
+.state-box h3 { margin:0 0 8px; font:11px var(--mono); color:#dcebf7; }
+.state-box h3 small { margin-left:6px; color:var(--dim); font:9px var(--mono); }
+.queue-items, .heap-items { display:flex; flex-wrap:wrap; gap:6px; min-height:31px; align-items:center; }
+.queue-item, .heap-item { border:1px solid rgba(56,189,248,.45); background:rgba(56,189,248,.08); color:#b9e6ff; border-radius:7px; padding:5px 8px; font:10px var(--mono); }
+.heap-item { border-color:rgba(245,185,66,.45); background:rgba(245,185,66,.08); color:#ffe0a3; }
+.queue-empty, .heap-empty { color:var(--dim); font:10px var(--mono); }
+.event-box { padding:10px 12px; border:1px solid rgba(45,212,191,.25); border-radius:10px; background:rgba(45,212,191,.04); margin-bottom:12px; }
+.event-box b { color:var(--accent); font-size:10px; }
+.event-box p { margin:6px 0 0; color:var(--muted); font-size:11px; line-height:1.65; }
+.code-line { display:block; padding:0 8px; margin:0 -8px; border-radius:4px; white-space:pre; }
+.code-line.is-current { background:rgba(245,185,66,.14); color:#fff; box-shadow:inset 3px 0 0 #f5b942; }
+@media (max-width:900px) { .task-grid { grid-template-columns:1fr; } .state-grid { grid-template-columns:1fr; } }
+@media (max-width:600px) { .async-compare { grid-template-columns:1fr; } .async-stepper { padding:0 12px; } .step-counter { margin-left:0; width:100%; } }

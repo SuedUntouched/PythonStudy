@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}请求旅程实验室 · PythonStudy{% endblock %}
+{% block body_class %}request-page{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/request.css?v=20261237">{% endblock %}
+
+{% block content %}
+<section class="request-hero">
+  <div>
+    <a class="back-link" href="/weblab">← 返回 Web 实验室</a>
+    <p class="eyebrow">REQUEST JOURNEY · FETCH → RESPONSE</p>
+    <h1>一次请求，<br><em>到底经过了什么？</em></h1>
+    <p>从浏览器里的 <code>fetch()</code> 开始，经过 Request、事件循环、FastAPI、Pydantic，最后变成页面上的文字。点下一步，数据包会真的走一步。</p>
+  </div>
+  <div class="request-hero-badge"><b>9</b><span>个阶段</span><small>手动推进</small></div>
+</section>
+
+<div class="request-shell">
+  <main class="request-main">
+    <div class="request-toolbar">
+      <div class="request-step-info">
+        <span class="eyebrow" id="rj-kicker">STAGE 01</span>
+        <b id="rj-count">1 / 9</b>
+      </div>
+      <div class="request-actions">
+        <button class="btn btn-small btn-ghost" id="rj-prev" type="button">← 上一步</button>
+        <button class="btn btn-primary" id="rj-next" type="button">下一步 →</button>
+        <button class="btn btn-small btn-ghost" id="rj-play" type="button">▶ 自动播放</button>
+        <button class="btn btn-small btn-ghost" id="rj-reset" type="button">重置</button>
+      </div>
+    </div>
+
+    <div class="request-diagram" id="request-diagram">
+      <div class="request-zone zone-browser"><span>BROWSER</span></div>
+      <div class="request-zone zone-network"><span>NETWORK / EVENT LOOP</span></div>
+      <div class="request-zone zone-server"><span>FASTAPI SERVER</span></div>
+
+      <div class="request-track">
+        <div class="request-node" data-rj-stage="0"><i>01</i><b>fetch()</b><small>JavaScript 调用</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="1"><i>02</i><b>Request</b><small>method / url / body</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="2"><i>03</i><b>Event Loop</b><small>异步等待</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="3"><i>04</i><b>FastAPI</b><small>路由匹配</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="4"><i>05</i><b>Pydantic</b><small>参数校验</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="5"><i>06</i><b>Handler</b><small>业务处理</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="6"><i>07</i><b>Response</b><small>status + body</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="7"><i>08</i><b>.json()</b><small>解析 JSON</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="8"><i>09</i><b>DOM</b><small>更新页面</small></div>
+      </div>
+
+      <div class="request-packet" id="rj-packet"><span>GET /hello</span><i>●</i></div>
+      <div class="request-statebar">
+        <span class="promise-pill" data-rj-promise="pending">pending</span>
+        <span class="promise-pill" data-rj-promise="fulfilled">fulfilled</span>
+        <span class="promise-pill" data-rj-promise="rejected">rejected</span>
+        <span id="rj-state">状态：idle</span>
+      </div>
+    </div>
+
+    <div class="request-panels">
+      <div class="request-panel">
+        <div class="request-panel-head"><span>BROWSER STATE</span><i id="rj-browser-dot"></i></div>
+        <b id="rj-browser-title">Promise · pending</b>
+        <pre id="rj-browser-code">fetch(url)\n// Promise { &lt;pending&gt; }</pre>
+      </div>
+      <div class="request-panel request-panel-wire">
+        <div class="request-panel-head"><span>WIRE</span><i id="rj-wire-dot"></i></div>
+        <div class="wire-track"><span class="wire-node"></span><i class="wire-pulse" id="rj-wire-pulse"></i><span class="wire-node"></span></div>
+        <b id="rj-wire-title">GET /api/weblab/hello</b>
+        <small id="rj-wire-note">浏览器 → 网络 → FastAPI</small>
+      </div>
+      <div class="request-panel request-panel-server">
+        <div class="request-panel-head"><span>FASTAPI RESPONSE</span><i id="rj-server-dot"></i></div>
+        <b id="rj-server-title">200 OK</b>
+        <pre id="rj-server-code">{ "message": "Hello, PythonStudy!" }</pre>
+      </div>
+    </div>
+
+    <div class="request-detail">
+      <div class="request-detail-copy">
+        <p class="eyebrow" id="rj-stage-label">STAGE 01 · BROWSER</p>
+        <h2 id="rj-title">调用 fetch()</h2>
+        <p id="rj-desc"></p>
+        <div class="request-progress" id="rj-progress"></div>
+      </div>
+      <pre class="request-code" id="rj-code"></pre>
+    </div>
+
+    <div class="request-real">
+      <div>
+        <p class="eyebrow">TRY IT FOR REAL</p>
+        <h3>让本站 FastAPI 真的返回一次</h3>
+        <p>上面的图是原理动画；这里发出真实请求，观察状态码和响应 JSON。</p>
+      </div>
+      <button class="btn btn-primary" id="rj-real" type="button">发送真实请求 ↗</button>
+      <pre id="rj-real-output">等待请求…</pre>
+    </div>
+  </main>
+
+  <aside class="request-side">
+    <div class="request-side-card">
+      <p class="eyebrow">STAGE MAP</p>
+      <div id="rj-side-steps"></div>
+    </div>
+    <div class="request-side-card">
+      <p class="eyebrow">THE BIG PICTURE</p>
+      <div class="request-side-flow">
+        <span>fetch()</span><i>→</i><span>Promise</span><i>→</i><span>FastAPI</span><i>→</i><span>JSON</span><i>→</i><span>DOM</span>
+      </div>
+      <p>记住：`fetch` 只负责把请求交出去；它返回的 Promise 要等响应回来才 fulfilled。`response.json()` 是第二次异步读取。</p>
+    </div>
+    <a class="request-task-link" href="/request-task">
+      <span>下一步：自己写一遍</span>
+      <b>打开动手任务 →</b>
+    </a>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/request-journey.js"></script>{% endblock %}

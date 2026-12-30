@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>笔记内代码沙盒</title>
+  <link rel="stylesheet" href="/static/css/sandbox.css?v=20261237">
+</head>
+<body class="sandbox-body">
+  <div class="mini-sandbox">
+    <div class="mini-topbar">
+      <div class="mini-filebar">
+        <span class="mini-label">FILE</span>
+        <select id="mini-files" aria-label="选择文件"></select>
+        <button id="mini-new" class="mini-icon" type="button" title="新建文件">＋</button>
+      </div>
+      <div class="mini-actions">
+        <button id="mini-save" type="button">保存</button>
+        <button id="mini-run" class="is-primary" type="button">▶ 运行</button>
+      </div>
+    </div>
+    <div class="mini-code">
+      <pre id="mini-lines" class="mini-lines" aria-hidden="true">1</pre>
+      <div class="mini-editor-wrap">
+        <pre id="mini-highlight" class="mini-highlight" aria-hidden="true"></pre>
+        <textarea id="mini-editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="代码编辑区"></textarea>
+        <div id="mini-autocomplete" class="mini-autocomplete" role="listbox" aria-label="代码补全" hidden></div>
+      </div>
+    </div>
+    <div class="mini-bottom">
+      <div class="mini-console-head">
+        <span>CONSOLE</span>
+        <span id="mini-status">就绪</span>
+      </div>
+      <pre id="mini-console" class="mini-console">打开一个文件，按 Ctrl+Enter 运行。</pre>
+    </div>
+  </div>
+  <script src="/static/js/mini-sandbox.js?v=20261237"></script>
+</body>
+</html>

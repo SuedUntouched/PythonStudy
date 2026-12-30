@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 示例</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<section class="demo-block" id="css-selectors">
+  <h2 class="demo-title">选择器与优先级</h2>
+  <p class="demo-desc">标签选择器 <code>div</code>、类选择器 <code>.blue</code>、id 选择器 <code>#special</code>。</p>
+  <div class="demo-flex">
+    <div style="background:#94a3b8;">标签 div（灰）</div>
+    <div class="blue" style="background:#0ea5e9;">.blue（蓝）</div>
+    <div id="special" style="background:#dc2626;">#special（红，优先级最高）</div>
+  </div>
+</section>
+
+<section class="demo-block" id="css-box">
+  <h2 class="demo-title">盒模型：margin / border / padding</h2>
+  <p class="demo-desc">外层虚线是 margin 区域，蓝色粗边是 border，白色区域是 padding + content。</p>
+  <div class="demo-box-outer">
+    <div class="demo-box-inner">content 内容区</div>
+  </div>
+</section>
+
+<section class="demo-block" id="css-display">
+  <h2 class="demo-title">display：block / inline / inline-block</h2>
+  <p class="demo-desc">block 独占一行，inline 不换行且宽高无效，inline-block 不换行但可设宽高。</p>
+  <div class="demo-display">
+    <div>div 默认 block：独占一行</div>
+    <span>span 默认 inline：</span><span>不换行</span>
+    <div class="inline">display:inline 的 div（宽高无效）</div>
+    <div class="inline-block">display:inline-block（可设宽高，不换行）</div>
+  </div>
+</section>
+
+<section class="demo-block" id="css-flex">
+  <h2 class="demo-title">Flex 布局</h2>
+  <p class="demo-desc">父元素 display:flex；子元素 flex:1 平分宽度；gap 控制间距。</p>
+  <div class="demo-flex">
+    <div>flex: 1</div>
+    <div>flex: 1</div>
+    <div>flex: 1</div>
+  </div>
+</section>
+
+<section class="demo-block" id="css-grid">
+  <h2 class="demo-title">Grid 布局</h2>
+  <p class="demo-desc">grid-template-columns: repeat(3, 1fr) 生成三列等宽网格。</p>
+  <div class="demo-grid">
+    <div>1</div><div>2</div><div>3</div>
+    <div>4</div><div>5</div><div>6</div>
+  </div>
+</section>
+
+<section class="demo-block" id="css-position">
+  <h2 class="demo-title">position 定位</h2>
+  <p class="demo-desc">父元素 relative，子元素 absolute + top/right，把红色徽标固定在右上角。</p>
+  <div class="demo-pos-wrap">
+    <span class="demo-pos-badge">告警</span>
+  </div>
+</section>
+
+<section class="demo-block" id="css-type">
+  <h2 class="demo-title">字体与文本</h2>
+  <p class="demo-desc">font-size / font-weight / line-height / text-align / letter-spacing。</p>
+  <p style="font-size:28px;font-weight:700;">28px 加粗标题</p>
+  <p style="font-size:16px;line-height:1.8;">16px 正文，line-height 1.8，行距更舒服。</p>
+  <p style="text-align:center;letter-spacing:2px;">居中 + 字间距 2px</p>
+</section>
+
+<section class="demo-block" id="css-hover">
+  <h2 class="demo-title">:hover 与 transition</h2>
+  <p class="demo-desc">鼠标移上去，卡片上浮并加深阴影；右边是强制加 .is-hover 的“悬停状态”。</p>
+  <div class="demo-hover">
+    <div class="demo-hover-card">正常状态</div>
+    <div class="demo-hover-card is-hover">悬停状态（模拟）</div>
+  </div>
+</section>
+
+</body>
+</html>

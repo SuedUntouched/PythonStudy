@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECharts 属性值对比图集</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="echarts.min.js"></script>
+  <style>
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .prop-card {
+      min-width: 0;
+      border: 1px solid #dbe3ef;
+      border-radius: 9px;
+      background: #fbfdff;
+      overflow: hidden;
+    }
+    .prop-card h3 {
+      margin: 0;
+      padding: 7px 9px;
+      border-bottom: 1px solid #e8eef6;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .prop-chart { width: 100%; height: 185px; }
+    @media (max-width: 760px) {
+      .prop-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="demo-block" id="props-title">
+  <h2 class="demo-title">title：每个属性单独对比</h2>
+  <p class="demo-desc">同一张折线图，只改 title 的一个属性，方便看差别。</p>
+  <div class="prop-grid">
+    <div class="prop-card"><h3>只有 text</h3><div id="t-text" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>subtext 副标题</h3><div id="t-subtext" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>left: "center"</h3><div id="t-center" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>textStyle：颜色 + 字号</h3><div id="t-style" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>backgroundColor + border</h3><div id="t-box" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>itemGap + padding</h3><div id="t-gap" class="prop-chart"></div></div>
+  </div>
+</section>
+
+<section class="demo-block" id="props-tooltip">
+  <h2 class="demo-title">tooltip：trigger 与 axisPointer 对比</h2>
+  <p class="demo-desc">鼠标移入每张图看提示；trigger 决定“显示谁”，axisPointer 决定“怎么指”。</p>
+  <div class="prop-grid">
+    <div class="prop-card"><h3>trigger: "item"</h3><div id="tip-item" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>trigger: "axis"</h3><div id="tip-axis" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>axisPointer: "line"</h3><div id="tip-line" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>axisPointer: "shadow"</h3><div id="tip-shadow" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>axisPointer: "cross"</h3><div id="tip-cross" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>confine + 自定义背景</h3><div id="tip-confine" class="prop-chart"></div></div>
+  </div>
+</section>
+
+<section class="demo-block" id="props-legend">
+  <h2 class="demo-title">legend：方向、位置、图标、选中状态</h2>
+  <p class="demo-desc">每个图只改 legend 的一个属性，观察图例位置和显示状态。</p>
+  <div class="prop-grid">
+    <div class="prop-card"><h3>横向：top + center</h3><div id="l-horizontal" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>纵向：right + middle</h3><div id="l-vertical" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>icon: "circle"</h3><div id="l-circle" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>itemGap: 30</h3><div id="l-gap" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>selected：隐藏 B 线</h3><div id="l-selected" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>type: "scroll"（图例多）</h3><div id="l-scroll" class="prop-chart"></div></div>
+  </div>
+</section>
+
+<section class="demo-block" id="props-grid">
+  <h2 class="demo-title">grid 与坐标轴：标签、旋转、范围</h2>
+  <p class="demo-desc">长分类名、旋转角度、boundaryGap、splitLine、inverse 的差别。</p>
+  <div class="prop-grid">
+    <div class="prop-card"><h3>默认标签</h3><div id="g-default" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>rotate: 45</h3><div id="g-rotate45" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>rotate: 90</h3><div id="g-rotate90" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>containLabel: true</h3><div id="g-contain" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>splitLine: false</h3><div id="g-nosplit" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>inverse: true</h3><div id="g-inverse" class="prop-chart"></div></div>
+  </div>
+</section>
+
+<section class="demo-block" id="props-line">
+  <h2 class="demo-title">line：smooth、step、area、stack</h2>
+  <p class="demo-desc">同一组数据，只改 series 的一个属性。</p>
+  <div class="prop-grid">
+    <div class="prop-card"><h3>普通折线</h3><div id="ln-normal" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>smooth: true</h3><div id="ln-smooth" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>step: "start"</h3><div id="ln-step-start" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>step: "middle"</h3><div id="ln-step-middle" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>areaStyle</h3><div id="ln-area" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>stack: "总量"</h3><div id="ln-stack" class="prop-chart"></div></div>
+  </div>
+</section>
+
+<section class="demo-block" id="props-bar">
+  <h2 class="demo-title">bar：方向、宽度、分组、堆叠、标签</h2>
+  <p class="demo-desc">柱状图的方向由坐标轴决定，其他属性只改 series 或 axis。</p>
+  <div class="prop-grid">
+    <div class="prop-card"><h3>竖向</h3><div id="b-vertical" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>横向</h3><div id="b-horizontal" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>barWidth: 6</h3><div id="b-thin" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>barWidth: 28</h3><div id="b-thick" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>分组（不写 stack）</h3><div id="b-group" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>堆叠 + label</h3><div id="b-stack" class="prop-chart"></div></div>
+  </div>
+</section>
+
+<section class="demo-block" id="props-pie">
+  <h2 class="demo-title">pie：radius、roseType、label、labelLine</h2>
+  <p class="demo-desc">饼图的形状和标签，主要由这几个属性决定。</p>
+  <div class="prop-grid">
+    <div class="prop-card"><h3>radius: "60%"</h3><div id="p-normal" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>radius: ["42%", "68%"]</h3><div id="p-donut" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>roseType: "radius"</h3><div id="p-rose" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>label: "outside" + labelLine</h3><div id="p-outside" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>label: "inside"</h3><div id="p-inside" class="prop-chart"></div></div>
+    <div class="prop-card"><h3>labelLine: false</h3><div id="p-noline" class="prop-chart"></div></div>
+  </div>
+</section>
+
+<script>
+  const charts = [];
+  const init = (id) => {
+    const chart = echarts.init(document.getElementById(id));
+    charts.push(chart);
+    return chart;
+  };
+  const axis = {
+    type: "category",
+    data: ["1", "2", "3", "4", "5", "6"],
+    axisLabel: { fontSize: 9 }
+  };
+  const yAxis = { type: "value", axisLabel: { fontSize: 9 }, splitLine: { show: false } };
+  const values = [22, 24, 23, 26, 28, 27];
+  const valuesB = [18, 20, 21, 22, 24, 23];
+  const baseLine = {
+    grid: { left: 32, right: 10, top: 28, bottom: 26 },
+    xAxis: { ...axis },
+    yAxis: { ...yAxis },
+    series: [{ name: "温度", type: "line", data: values }]
+  };
+
+  /* title */
+  init("t-text").setOption({ ...baseLine, title: { text: "设备温度" } });
+  init("t-subtext").setOption({
+    ...baseLine,
+    title: { text: "设备温度", subtext: "A 线 · 今天" }
+  });
+  init("t-center").setOption({
+    ...baseLine,
+    title: { text: "设备温度", left: "center" }
+  });
+  init("t-style").setOption({
+    ...baseLine,
+    title: {
+      text: "设备温度",
+      left: "center",
+      textStyle: { color: "#0f766e", fontSize: 13, fontWeight: "bold" }
+    }
+  });
+  init("t-box").setOption({
+    ...baseLine,
+    title: {
+      text: "设备温度",
+      left: "center",
+      backgroundColor: "#f8fafc",
+      borderColor: "#94a3b8",
+      borderWidth: 1,
+      borderRadius: 4,
+      padding: [3, 6]
+    }
+  });
+  init("t-gap").setOption({
+    ...baseLine,
+    title: {
+      text: "设备温度",
+      subtext: "A 线",
+      left: "center",
+      itemGap: 18,
+      padding: [2, 10]
+    }
+  });
+
+  /* tooltip */
+  const twoSeries = [
+    { name: "温度", type: "line", smooth: true, showSymbol: false, data: values },
+    { name: "压力", type: "line", smooth: true, showSymbol: false, data: valuesB }
+  ];
+  const tipBase = { grid: { left: 32, right: 10, top: 20, bottom: 26 }, xAxis: { ...axis }, yAxis: { ...yAxis }, series: twoSeries };
+  init("tip-item").setOption({ ...tipBase, tooltip: { trigger: "item" } });
+  init("tip-axis").setOption({ ...tipBase, tooltip: { trigger: "axis" } });
+  init("tip-line").setOption({ ...tipBase, tooltip: { trigger: "axis", axisPointer: { type: "line" } } });
+  init("tip-shadow").setOption({ ...tipBase, tooltip: { trigger: "axis", axisPointer: { type: "shadow" } } });
+  init("tip-cross").setOption({ ...tipBase, tooltip: { trigger: "axis", axisPointer: { type: "cross" } } });
+  init("tip-confine").setOption({
+    ...tipBase,
+    tooltip: {
+      trigger: "axis",
+      confine: true,
+      backgroundColor: "#0f172a",
+      borderColor: "#0f172a",
+      textStyle: { color: "#fff" }
+    }
+  });
+
+  /* legend */
+  const legendBase = {
+    grid: { left: 32, right: 10, top: 36, bottom: 26 },
+    xAxis: { ...axis },
+    yAxis: { ...yAxis },
+    series: [
+      { name: "A 线", type: "line", smooth: true, showSymbol: false, data: values },
+      { name: "B 线", type: "line", smooth: true, showSymbol: false, data: valuesB }
+    ]
+  };
+  init("l-horizontal").setOption({ ...legendBase, legend: { top: 2, left: "center", itemWidth: 8, itemHeight: 6 } });
+  init("l-vertical").setOption({ ...legendBase, legend: { right: 2, top: "middle", orient: "vertical", itemWidth: 8, itemHeight: 6 } });
+  init("l-circle").setOption({ ...legendBase, legend: { top: 2, left: "center", icon: "circle", itemWidth: 8, itemHeight: 6 } });
+  init("l-gap").setOption({ ...legendBase, legend: { top: 2, left: "center", itemGap: 30, itemWidth: 8, itemHeight: 6 } });
+  init("l-selected").setOption({ ...legendBase, legend: { top: 2, left: "center", selected: { "B 线": false }, itemWidth: 8, itemHeight: 6 } });
+  const scrollOption = {
+    grid: { left: 32, right: 10, top: 40, bottom: 26 },
+    xAxis: { ...axis },
+    yAxis: { ...yAxis },
+    legend: { type: "scroll", top: 2, left: "center", itemWidth: 8, itemHeight: 6, pageIconSize: 8 },
+    series: []
+  };
+  for (let i = 0; i < 8; i++) {
+    scrollOption.series.push({ name: `系列 ${i + 1}`, type: "line", data: values.map((v) => v + i) });
+  }
+  init("l-scroll").setOption(scrollOption);
+
+  /* grid/axis */
+  const longNames = ["一号设备", "二号设备", "三号设备", "四号设备"];
+  const barValues = [24, 26, 23, 28];
+  const gridBase = {
+    grid: { left: 32, right: 10, top: 22, bottom: 30 },
+    yAxis: { ...yAxis },
+    series: [{ type: "bar", data: barValues, barWidth: 18 }]
+  };
+  init("g-default").setOption({ ...gridBase, xAxis: { type: "category", data: longNames, axisLabel: { fontSize: 9 } } });
+  init("g-rotate45").setOption({
+    ...gridBase,
+    xAxis: { type: "category", data: longNames, axisLabel: { rotate: 45, fontSize: 8 } }
+  });
+  init("g-rotate90").setOption({
+    ...gridBase,
+    xAxis: { type: "category", data: longNames, axisLabel: { rotate: 90, fontSize: 8 } }
+  });
+  init("g-contain").setOption({
+    ...gridBase,
+    grid: { left: 32, right: 10, top: 22, bottom: 62, containLabel: true },
+    xAxis: { type: "category", data: longNames, axisLabel: { rotate: 45, fontSize: 8 } }
+  });
+  init("g-nosplit").setOption({
+    ...gridBase,
+    yAxis: { ...yAxis, splitLine: { show: false } },
+    xAxis: { type: "category", data: longNames, axisLabel: { fontSize: 9 } }
+  });
+  init("g-inverse").setOption({
+    ...gridBase,
+    xAxis: { type: "category", data: longNames, inverse: true, axisLabel: { fontSize: 9 } }
+  });
+
+  /* line */
+  init("ln-normal").setOption({ ...baseLine, series: [{ type: "line", data: values }] });
+  init("ln-smooth").setOption({ ...baseLine, series: [{ type: "line", smooth: true, data: values }] });
+  init("ln-step-start").setOption({ ...baseLine, series: [{ type: "line", step: "start", data: values }] });
+  init("ln-step-middle").setOption({ ...baseLine, series: [{ type: "line", step: "middle", data: values }] });
+  init("ln-area").setOption({ ...baseLine, series: [{ type: "line", smooth: true, areaStyle: { opacity: 0.18 }, data: values }] });
+  init("ln-stack").setOption({
+    ...baseLine,
+    legend: { top: 2, left: "center", itemWidth: 8, itemHeight: 6 },
+    series: [
+      { name: "A", type: "line", stack: "总量", areaStyle: { opacity: 0.18 }, data: values },
+      { name: "B", type: "line", stack: "总量", areaStyle: { opacity: 0.18 }, data: valuesB }
+    ]
+  });
+
+  /* bar */
+  const barBase = {
+    grid: { left: 34, right: 10, top: 24, bottom: 28 },
+    xAxis: { type: "category", data: ["A", "B", "C"], axisLabel: { fontSize: 9 } },
+    yAxis: { ...yAxis },
+    series: [{ type: "bar", data: [24, 26, 23] }]
+  };
+  init("b-vertical").setOption(barBase);
+  init("b-horizontal").setOption({
+    ...barBase,
+    xAxis: { type: "value", axisLabel: { fontSize: 9 } },
+    yAxis: { type: "category", data: ["A", "B", "C"], axisLabel: { fontSize: 9 } }
+  });
+  init("b-thin").setOption({ ...barBase, series: [{ type: "bar", barWidth: 6, data: [24, 26, 23] }] });
+  init("b-thick").setOption({ ...barBase, series: [{ type: "bar", barWidth: 28, data: [24, 26, 23] }] });
+  init("b-group").setOption({
+    ...barBase,
+    series: [
+      { name: "A", type: "bar", barWidth: 9, data: [24, 26, 23] },
+      { name: "B", type: "bar", barWidth: 9, data: [20, 22, 21] }
+    ]
+  });
+  init("b-stack").setOption({
+    ...barBase,
+    series: [
+      { name: "A", type: "bar", stack: "总量", label: { show: true, fontSize: 8, position: "inside" }, data: [24, 26, 23] },
+      { name: "B", type: "bar", stack: "总量", label: { show: true, fontSize: 8, position: "inside" }, data: [20, 22, 21] }
+    ]
+  });
+
+  /* pie */
+  const pieData = [
+    { name: "温度", value: 42 },
+    { name: "压力", value: 28 },
+    { name: "振动", value: 18 },
+    { name: "其他", value: 12 }
+  ];
+  const pieBase = {
+    legend: { bottom: 0, itemWidth: 7, itemHeight: 6, textStyle: { fontSize: 8 } },
+    series: [{ type: "pie", data: pieData, label: { fontSize: 8 } }]
+  };
+  init("p-normal").setOption({ ...pieBase, series: [{ ...pieBase.series[0], radius: "60%" }] });
+  init("p-donut").setOption({ ...pieBase, series: [{ ...pieBase.series[0], radius: ["42%", "68%"] }] });
+  init("p-rose").setOption({ ...pieBase, series: [{ ...pieBase.series[0], radius: ["18%", "70%"], roseType: "radius" }] });
+  init("p-outside").setOption({
+    ...pieBase,
+    series: [{ ...pieBase.series[0], radius: "60%", label: { show: true, position: "outside", fontSize: 8 }, labelLine: { show: true, length: 8, length2: 5 } }]
+  });
+  init("p-inside").setOption({
+    ...pieBase,
+    series: [{ ...pieBase.series[0], radius: "60%", label: { show: true, position: "inside", fontSize: 8 } }]
+  });
+  init("p-noline").setOption({
+    ...pieBase,
+    series: [{ ...pieBase.series[0], radius: "60%", label: { show: true, position: "outside", fontSize: 8 }, labelLine: { show: false } }]
+  });
+
+  window.addEventListener("resize", () => charts.forEach((chart) => chart.resize()));
+</script>
+</body>
+</html>

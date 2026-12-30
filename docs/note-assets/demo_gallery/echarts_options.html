@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECharts 配置项对比</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="echarts.min.js"></script>
+  <style>
+    .compare-grid { display: grid; gap: 14px; }
+    .compare-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .compare-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .compare-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .compare-card {
+      min-width: 0;
+      border: 1px solid #dbe3ef;
+      border-radius: 9px;
+      background: #fbfdff;
+      overflow: hidden;
+    }
+    .compare-card h3 {
+      margin: 0;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e8eef6;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .compare-chart { width: 100%; height: 260px; }
+    .compare-grid.four .compare-chart { height: 220px; }
+    .compare-note {
+      margin: 10px 0 0;
+      color: #64748b;
+      font-size: 12px;
+    }
+    @media (max-width: 760px) {
+      .compare-grid.two,
+      .compare-grid.three,
+      .compare-grid.four { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="demo-block" id="title-compare">
+  <h2 class="demo-title">title：默认标题 vs 自定义标题</h2>
+  <p class="demo-desc">左边只写 text；右边增加 subtext、left、textStyle、subtextStyle、border 和阴影。</p>
+  <div class="compare-grid two">
+    <div class="compare-card">
+      <h3>默认：title.text</h3>
+      <div id="title-default" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>自定义：位置 / 副标题 / 边框</h3>
+      <div id="title-styled" class="compare-chart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="tooltip-compare">
+  <h2 class="demo-title">tooltip：trigger = item vs axis</h2>
+  <p class="demo-desc">右图用 showTip 固定显示 axis 模式：同一时刻的“温度”和“压力”一起显示；左图 item 模式只显示鼠标指到的那个系列。</p>
+  <div class="compare-grid two">
+    <div class="compare-card">
+      <h3>trigger: "item"</h3>
+      <div id="tooltip-item" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>trigger: "axis"</h3>
+      <div id="tooltip-axis" class="compare-chart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="axis-pointer-compare">
+  <h2 class="demo-title">tooltip.axisPointer：line / shadow / cross</h2>
+  <p class="demo-desc">axisPointer.type 决定鼠标所在位置的指示样式，不影响数据本身。</p>
+  <div class="compare-grid three">
+    <div class="compare-card">
+      <h3>type: "line"</h3>
+      <div id="pointer-line" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>type: "shadow"</h3>
+      <div id="pointer-shadow" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>type: "cross"</h3>
+      <div id="pointer-cross" class="compare-chart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="legend-compare">
+  <h2 class="demo-title">legend：横向 vs 纵向</h2>
+  <p class="demo-desc">左图放顶部横向排布；右图放右侧纵向排布，并隐藏 B 线。</p>
+  <div class="compare-grid two">
+    <div class="compare-card">
+      <h3>横向：top + 默认 orient</h3>
+      <div id="legend-horizontal" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>纵向：right + orient: "vertical"</h3>
+      <div id="legend-vertical" class="compare-chart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="axis-compare">
+  <h2 class="demo-title">xAxis：默认标签 vs 旋转标签</h2>
+  <p class="demo-desc">分类名称太长时，旋转 axisLabel.rotate，并用 grid.containLabel 防止标签被裁掉。</p>
+  <div class="compare-grid two">
+    <div class="compare-card">
+      <h3>默认：rotate 0</h3>
+      <div id="axis-default" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>rotate: 45 + containLabel</h3>
+      <div id="axis-rotated" class="compare-chart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="line-compare">
+  <h2 class="demo-title">line：普通 / 平滑 / 阶梯 / 面积</h2>
+  <p class="demo-desc">同一组数据，只改 series 的 smooth、step、areaStyle。</p>
+  <div class="compare-grid four">
+    <div class="compare-card">
+      <h3>普通折线</h3>
+      <div id="line-normal" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>smooth: true</h3>
+      <div id="line-smooth" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>step: "middle"</h3>
+      <div id="line-step" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>areaStyle</h3>
+      <div id="line-area" class="compare-chart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="bar-compare">
+  <h2 class="demo-title">bar：竖向 / 横向 / 分组 / 堆叠</h2>
+  <p class="demo-desc">bar 的方向由坐标轴类型决定，分组和堆叠由 series 的 stack 决定。</p>
+  <div class="compare-grid four">
+    <div class="compare-card">
+      <h3>竖向</h3>
+      <div id="bar-vertical" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>横向</h3>
+      <div id="bar-horizontal" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>分组</h3>
+      <div id="bar-group" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>堆叠 stack</h3>
+      <div id="bar-stack" class="compare-chart"></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="pie-compare">
+  <h2 class="demo-title">pie：饼图 / 环形 / 玫瑰图</h2>
+  <p class="demo-desc">radius 控制内外半径，roseType 控制是否按数值改变扇形半径。</p>
+  <div class="compare-grid three">
+    <div class="compare-card">
+      <h3>普通饼图</h3>
+      <div id="pie-normal" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>环形：radius: ["45%", "70%"]</h3>
+      <div id="pie-donut" class="compare-chart"></div>
+    </div>
+    <div class="compare-card">
+      <h3>玫瑰：roseType: "radius"</h3>
+      <div id="pie-rose" class="compare-chart"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const baseAxis = {
+    type: "category",
+    data: ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00"]
+  };
+  const baseValues = [22, 24, 23, 26, 28, 27];
+  const baseValuesB = [18, 20, 21, 22, 24, 23];
+  const chartList = [];
+  const init = (id) => {
+    const chart = echarts.init(document.getElementById(id));
+    chartList.push(chart);
+    return chart;
+  };
+  const baseOption = (name, data) => ({
+    tooltip: { trigger: "axis" },
+    grid: { left: 38, right: 14, top: 26, bottom: 30 },
+    xAxis: { ...baseAxis },
+    yAxis: { type: "value", splitLine: { lineStyle: { color: "#eef2f7" } } },
+    series: [{ name, type: "line", smooth: true, showSymbol: false, data }]
+  });
+
+  /* title */
+  init("title-default").setOption({
+    ...baseOption("温度", baseValues),
+    title: { text: "设备温度趋势" }
+  });
+  init("title-styled").setOption({
+    ...baseOption("温度", baseValues),
+    title: {
+      text: "设备温度趋势",
+      subtext: "2026-11-16 · A 线",
+      left: "center",
+      top: 4,
+      textStyle: { color: "#0f766e", fontSize: 14 },
+      subtextStyle: { color: "#94a3b8", fontSize: 10 },
+      borderColor: "#dbe3ef",
+      borderWidth: 1,
+      backgroundColor: "#f8fafc",
+      padding: [4, 10],
+      shadowBlur: 4,
+      shadowColor: "rgba(15,23,42,.12)"
+    },
+    grid: { left: 38, right: 14, top: 52, bottom: 30 }
+  });
+
+  /* tooltip trigger */
+  const tooltipOption = {
+    grid: { left: 38, right: 14, top: 26, bottom: 30 },
+    xAxis: { ...baseAxis },
+    yAxis: { type: "value", splitLine: { lineStyle: { color: "#eef2f7" } } },
+    series: [
+      { name: "温度", type: "line", smooth: true, showSymbol: false, data: baseValues },
+      { name: "压力", type: "line", smooth: true, showSymbol: false, data: baseValuesB }
+    ]
+  };
+  const itemChart = init("tooltip-item");
+  itemChart.setOption({
+    ...tooltipOption,
+    tooltip: {
+      trigger: "item",
+      renderMode: "richText",
+      alwaysShowContent: true,
+      confine: true,
+      position: [8, 8]
+    }
+  });
+  const axisChart = init("tooltip-axis");
+  axisChart.setOption({ ...tooltipOption, tooltip: { trigger: "axis" } });
+
+  /* axisPointer */
+  const pointerOption = (type) => ({
+    tooltip: { trigger: "axis", axisPointer: { type } },
+    grid: { left: 38, right: 14, top: 26, bottom: 30 },
+    xAxis: { ...baseAxis },
+    yAxis: { type: "value", splitLine: { lineStyle: { color: "#eef2f7" } } },
+    series: [{ name: "温度", type: "line", smooth: true, showSymbol: false, data: baseValues }]
+  });
+  const pointerLine = init("pointer-line");
+  const pointerShadow = init("pointer-shadow");
+  const pointerCross = init("pointer-cross");
+  pointerLine.setOption(pointerOption("line"));
+  pointerShadow.setOption(pointerOption("shadow"));
+  pointerCross.setOption(pointerOption("cross"));
+
+  /* legend */
+  const legendData = {
+    tooltip: { trigger: "axis" },
+    grid: { left: 38, right: 14, top: 42, bottom: 30 },
+    xAxis: { ...baseAxis },
+    yAxis: { type: "value", splitLine: { lineStyle: { color: "#eef2f7" } } },
+    series: [
+      { name: "A 线", type: "line", smooth: true, showSymbol: false, data: baseValues },
+      { name: "B 线", type: "line", smooth: true, showSymbol: false, data: baseValuesB }
+    ]
+  };
+  init("legend-horizontal").setOption({
+    ...legendData,
+    legend: { top: 4, left: "center", itemWidth: 10, itemHeight: 8 },
+    grid: { left: 38, right: 14, top: 42, bottom: 30 }
+  });
+  init("legend-vertical").setOption({
+    ...legendData,
+    legend: {
+      right: 4,
+      top: "middle",
+      orient: "vertical",
+      itemWidth: 10,
+      itemHeight: 8,
+      selected: { "B 线": false }
+    },
+    grid: { left: 38, right: 92, top: 26, bottom: 30 }
+  });
+
+  /* axis labels */
+  const longAxis = ["一号设备温度", "二号设备温度", "三号设备温度", "四号设备温度"];
+  const axisBase = {
+    tooltip: { trigger: "axis" },
+    yAxis: { type: "value" },
+    series: [{ name: "温度", type: "bar", data: [24, 26, 23, 28] }]
+  };
+  init("axis-default").setOption({
+    ...axisBase,
+    grid: { left: 38, right: 14, top: 22, bottom: 30 },
+    xAxis: { type: "category", data: longAxis }
+  });
+  init("axis-rotated").setOption({
+    ...axisBase,
+    grid: { left: 38, right: 14, top: 22, bottom: 62, containLabel: true },
+    xAxis: {
+      type: "category",
+      data: longAxis,
+      axisLabel: { rotate: 45, fontSize: 10 }
+    }
+  });
+
+  /* line variants */
+  const lineBase = (id, extra) => {
+    init(id).setOption({
+      grid: { left: 32, right: 10, top: 18, bottom: 26 },
+      xAxis: { type: "category", data: ["1", "2", "3", "4", "5", "6"], axisLabel: { fontSize: 9 } },
+      yAxis: { type: "value", axisLabel: { fontSize: 9 }, splitLine: { show: false } },
+      series: [{ name: "温度", type: "line", data: [22, 24, 23, 26, 28, 27], ...extra }]
+    });
+  };
+  lineBase("line-normal", {});
+  lineBase("line-smooth", { smooth: true });
+  lineBase("line-step", { step: "middle" });
+  lineBase("line-area", { smooth: true, areaStyle: { opacity: 0.18 } });
+
+  /* bar variants */
+  const smallBar = (id, extra, swap = false) => {
+    const category = { type: "category", data: ["A", "B", "C"], axisLabel: { fontSize: 9 } };
+    const value = { type: "value", axisLabel: { fontSize: 9 }, splitLine: { show: false } };
+    init(id).setOption({
+      grid: { left: 34, right: 10, top: 18, bottom: 26 },
+      xAxis: swap ? value : category,
+      yAxis: swap ? category : value,
+      series: extra
+    });
+  };
+  smallBar("bar-vertical", [{ name: "温度", type: "bar", data: [24, 26, 23], barWidth: 18 }]);
+  smallBar("bar-horizontal", [{ name: "温度", type: "bar", data: [24, 26, 23], barWidth: 14 }], true);
+  smallBar("bar-group", [
+    { name: "A", type: "bar", data: [24, 26, 23], barWidth: 10 },
+    { name: "B", type: "bar", data: [20, 22, 21], barWidth: 10 }
+  ]);
+  smallBar("bar-stack", [
+    { name: "A", type: "bar", stack: "total", data: [24, 26, 23] },
+    { name: "B", type: "bar", stack: "total", data: [20, 22, 21] }
+  ]);
+
+  /* pie variants */
+  const pieData = [
+    { name: "温度", value: 42 },
+    { name: "压力", value: 28 },
+    { name: "振动", value: 18 },
+    { name: "其他", value: 12 }
+  ];
+  const pieBase = { tooltip: { trigger: "item" }, legend: { bottom: 0, itemWidth: 8, itemHeight: 8, textStyle: { fontSize: 9 } } };
+  init("pie-normal").setOption({
+    ...pieBase,
+    series: [{ type: "pie", radius: "62%", center: ["50%", "45%"], data: pieData, label: { fontSize: 9 } }]
+  });
+  init("pie-donut").setOption({
+    ...pieBase,
+    series: [{ type: "pie", radius: ["42%", "68%"], center: ["50%", "45%"], data: pieData, label: { fontSize: 9 } }]
+  });
+  init("pie-rose").setOption({
+    ...pieBase,
+    series: [{ type: "pie", radius: ["18%", "70%"], center: ["50%", "45%"], roseType: "radius", data: pieData, label: { fontSize: 9 } }]
+  });
+
+  /* 固定 tooltip，方便截图看差异 */
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      itemChart.dispatchAction({ type: "showTip", seriesIndex: 0, dataIndex: 3 });
+      axisChart.dispatchAction({ type: "showTip", seriesIndex: 0, dataIndex: 3 });
+      pointerLine.dispatchAction({ type: "showTip", seriesIndex: 0, dataIndex: 3 });
+      pointerShadow.dispatchAction({ type: "showTip", seriesIndex: 0, dataIndex: 3 });
+      pointerCross.dispatchAction({ type: "showTip", seriesIndex: 0, dataIndex: 3 });
+    }, 400);
+  });
+
+  window.addEventListener("resize", () => chartList.forEach((chart) => chart.resize()));
+</script>
+</body>
+</html>

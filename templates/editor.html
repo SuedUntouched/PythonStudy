@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}代码沙盒 · PythonStudy{% endblock %}
+{% block body_class %}editor-page{% endblock %}
+
+{% block content %}
+<div class="editor-shell" data-initial="{{ initial_file }}">
+  <aside class="file-sidebar">
+    <div class="file-head">
+      <div>
+        <p class="eyebrow">Workspace</p>
+        <h2>模拟目录</h2>
+      </div>
+      <button class="icon-btn" id="new-file" type="button" title="新建文件">＋</button>
+    </div>
+    <div class="file-actions">
+      <button class="btn btn-small btn-ghost" id="refresh-files" type="button">刷新</button>
+      <span id="file-count" class="muted">--</span>
+    </div>
+    <div id="file-tree" class="file-tree" aria-label="文件列表"></div>
+    <div class="workspace-note">
+      <b>多个文件如何配合？</b>
+      <p><code>web/index.html</code> 会自动加载同目录的 <code>style.css</code> 与 <code>app.js</code>；Python 文件可以 <code>import helpers</code>。</p>
+    </div>
+  </aside>
+
+  <main class="editor-main">
+    <div class="editor-topbar">
+      <div id="tabs" class="tabs" role="tablist"></div>
+      <div class="editor-actions">
+        <span id="save-state" class="save-state">已保存</span>
+        <button class="btn btn-small btn-ghost" id="save-file" type="button">保存 <kbd>Ctrl+S</kbd></button>
+        <button class="btn btn-small btn-ghost" id="delete-file" type="button">删除</button>
+        <button class="btn btn-small btn-ghost" id="format-json" type="button">格式化 JSON</button>
+        <button class="btn btn-small btn-primary" id="run-code" type="button">▶ 运行 <kbd>Ctrl+Enter</kbd></button>
+      </div>
+    </div>
+
+    <div class="editor-body">
+      <section class="code-pane">
+        <div class="code-toolbar">
+          <span id="active-path" class="active-path">hello.py</span>
+          <span id="cursor-info" class="muted">Ln 1, Col 1</span>
+        </div>
+        <div class="code-wrap">
+          <pre id="line-numbers" class="line-numbers" aria-hidden="true">1</pre>
+          <div class="code-editor-wrap">
+            <pre id="syntax-highlight" class="syntax-highlight" aria-hidden="true"></pre>
+            <textarea id="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="代码编辑器"></textarea>
+            <div id="autocomplete" class="autocomplete" role="listbox" aria-label="代码补全" hidden></div>
+          </div>
+        </div>
+        <div class="code-status">
+          <span id="status-kind">Python</span>
+          <span id="status-size">0 字符</span>
+          <span id="status-hint">Ctrl+S 保存 · Ctrl+Enter 运行 · Tab 缩进 · Ctrl+Space 补全 · Ctrl+Z 撤销</span>
+        </div>
+      </section>
+
+      <section class="output-pane">
+        <div class="output-head">
+          <div class="output-tabs">
+            <button class="output-tab is-active" data-output="console" type="button">控制台</button>
+            <button class="output-tab" data-output="preview" type="button">预览</button>
+          </div>
+          <a id="open-preview" class="muted-link" href="#" target="_blank" rel="noreferrer" hidden>新窗口打开 ↗</a>
+        </div>
+        <div id="console-view" class="console-view">
+          <div class="console-empty">
+            <span>▷</span>
+            <p>点击“运行”执行当前文件。<br>Python 输出、错误和图片会显示在这里。</p>
+          </div>
+        </div>
+        <div id="preview-view" class="preview-view" hidden>
+          <iframe id="preview-frame" title="运行预览" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
+          <div id="image-output" class="image-output"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/editor.js?v=20261236"></script>
+{% endblock %}

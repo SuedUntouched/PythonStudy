@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}设备监控平台{% endblock %}</title>
+  <!-- 外部样式表：所有页面共用 -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- 顶部导航：<nav> 是语义化标签 -->
+  <nav class="nav">
+    <a class="nav__brand" href="/">🏭 设备监控平台</a>
+    <div class="nav__links">
+      <a href="/">仪表盘</a>
+      <a href="/data">数据可视化</a>
+      <a href="/basics/html">HTML</a>
+      <a href="/basics/css">CSS</a>
+      <a href="/basics/js">JS</a>
+      <a href="/docs" target="_blank" rel="noreferrer">API 文档</a>
+    </div>
+  </nav>
+
+  <!-- 子模板填充区 -->
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    FastAPI + Jinja2 + 原生 JavaScript 教学示例
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

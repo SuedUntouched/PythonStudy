@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} · PythonStudy{% endblock %}
+{% block body_class %}note-page{% endblock %}
+
+{% block content %}
+<div class="note-shell">
+  <aside class="note-toc">
+    <a class="back-link" href="/#notes">← 返回笔记列表</a>
+    <div class="toc-note-meta">
+      <span class="note-icon">{{ note.icon }}</span>
+      <div>
+        <strong>{{ note.short }}</strong>
+        <small>{{ note.category }}</small>
+      </div>
+    </div>
+    <h2>本页目录</h2>
+    <nav>
+      {% if toc %}
+        {% for item in toc %}
+          {% if item.level == 2 %}
+            <a href="#{{ item.id }}" class="toc-h2">{{ item.name }}</a>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <p class="muted">暂无目录</p>
+      {% endif %}
+    </nav>
+    <div class="toc-actions">
+      <a class="btn btn-small btn-ghost" href="/editor">打开代码沙盒</a>
+      <a class="btn btn-small btn-ghost" href="/#graph">回到图谱</a>
+    </div>
+  </aside>
+
+  <div class="note-resizer" id="note-resizer" role="separator" aria-orientation="vertical" title="拖动调整目录宽度"></div>
+
+  <article class="note-article">
+    <header class="note-header">
+      <div class="note-kicker">
+        <span>{{ note.category }}</span>
+        <span>{{ note.level }}</span>
+        <span>{{ "%.1f"|format(chars / 1000) }}k 字</span>
+      </div>
+      <h1>{{ note.title }}</h1>
+      <p>{{ note.desc }}</p>
+      <div class="note-tags">
+        {% for tag in note.tags %}<span>{{ tag }}</span>{% endfor %}
+      </div>
+    </header>
+    <div class="markdown-body">
+      {{ content|safe }}
+    </div>
+    <footer class="note-end">
+      <a class="btn btn-primary" href="/#graph">回到知识图谱</a>
+      <a class="btn btn-ghost" href="/#notes">浏览其他笔记</a>
+    </footer>
+  </article>
+</div>
+
+<button class="sandbox-toggle" id="sandbox-toggle" type="button" title="打开代码沙盒">⌨ 代码</button>
+<aside class="note-sandbox" id="note-sandbox" aria-label="笔记内代码沙盒">
+  <div class="drawer-head">
+    <div>
+      <span class="eyebrow">Sandbox</span>
+      <strong>边看边写</strong>
+    </div>
+    <button class="icon-btn" id="sandbox-close" type="button" aria-label="关闭">×</button>
+  </div>
+  <iframe id="note-sandbox-frame" title="笔记内代码沙盒" data-src="/sandbox?file=hello.py"></iframe>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // 阅读进度条
+  const bar = document.createElement('div');
+  bar.className = 'reading-progress';
+  document.body.appendChild(bar);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = h > 0 ? (scrollY / h * 100) + '%' : '0%';
+  }, { passive: true });
+
+  // 高亮当前目录
+  const tocLinks = [...document.querySelectorAll('.note-toc a[href^="#"]')]
+    .filter(a => (a.getAttribute('href') || '').length > 1);
+  const headings = tocLinks
+    .map(a => {
+      try { return document.querySelector(a.getAttribute('href')); }
+      catch { return null; }
+    })
+    .filter(Boolean);
+  if (headings.length) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    headings.forEach(h => obs.observe(h));
+  }
+
+  // 目录/正文分隔条
+  const shell = document.querySelector('.note-shell');
+  const resizer = document.getElementById('note-resizer');
+  const toc = document.querySelector('.note-toc');
+  const savedWidth = Number(localStorage.getItem('note-toc-width'));
+  if (savedWidth && shell) shell.style.setProperty('--toc-width', `${savedWidth}px`);
+  if (resizer && shell && toc) {
+    let startX = 0, startWidth = 0, dragging = false;
+    resizer.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startWidth = toc.getBoundingClientRect().width;
+      resizer.setPointerCapture?.(e.pointerId);
+      document.body.classList.add('is-resizing');
+    });
+    resizer.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const next = Math.max(170, Math.min(460, startWidth + e.clientX - startX));
+      shell.style.setProperty('--toc-width', `${next}px`);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('is-resizing');
+      localStorage.setItem('note-toc-width', String(Math.round(toc.getBoundingClientRect().width)));
+    };
+    resizer.addEventListener('pointerup', end);
+    resizer.addEventListener('pointercancel', end);
+  }
+
+  // 笔记内沙盒
+  const sandbox = document.getElementById('note-sandbox');
+  const sandboxFrame = document.getElementById('note-sandbox-frame');
+  const sandboxToggle = document.getElementById('sandbox-toggle');
+  const sandboxClose = document.getElementById('sandbox-close');
+  function openSandbox() {
+    if (!sandboxFrame.getAttribute('src')) sandboxFrame.src = sandboxFrame.dataset.src;
+    document.body.classList.add('sandbox-open');
+    sandboxToggle?.setAttribute('aria-expanded', 'true');
+  }
+  function closeSandbox() {
+    document.body.classList.remove('sandbox-open');
+    sandboxToggle?.setAttribute('aria-expanded', 'false');
+  }
+  sandboxToggle?.addEventListener('click', () => {
+    document.body.classList.contains('sandbox-open') ? closeSandbox() : openSandbox();
+  });
+  sandboxClose?.addEventListener('click', closeSandbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSandbox();
+  });
+</script>
+{% endblock %}

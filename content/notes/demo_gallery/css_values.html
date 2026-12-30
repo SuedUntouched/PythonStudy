@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 属性值对比</title>
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    .val-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+    .val-box {
+      padding: 12px 16px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .val-label { display: block; margin-top: 6px; color: #64748b; font-size: 12px; }
+    .val-panel { padding: 10px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+<section class="demo-block" id="val-display">
+  <h2 class="demo-title">display 的取值</h2>
+  <p class="demo-desc">block 独占一行；inline 不换行且宽高无效；inline-block 不换行但可设宽高；none 不显示也不占位。</p>
+  <div class="val-panel">
+    <div style="display:block;background:#dbeafe;padding:8px 12px;margin:4px 0;">block：独占一行（第一个）</div>
+    <div style="display:block;background:#dbeafe;padding:8px 12px;margin:4px 0;">block：独占一行（第二个）</div>
+    <span style="display:inline;background:#dcfce7;padding:6px 10px;">inline 不换行</span>
+    <span style="display:inline;background:#dcfce7;padding:6px 10px;">inline 第二个</span>
+    <div style="display:inline-block;width:160px;background:#fef3c7;padding:8px 12px;">inline-block 宽 160px</div>
+    <div style="display:none;background:red;">display:none 不会出现</div>
+    <p class="val-label">上面没有红色块 → display:none 被隐藏，也不占位置。</p>
+  </div>
+</section>
+
+<section class="demo-block" id="val-text-align">
+  <h2 class="demo-title">text-align 的取值</h2>
+  <p class="demo-desc">left 左对齐、center 居中、right 右对齐、justify 两端对齐（最后一行除外）。</p>
+  <p style="text-align:left;background:#f1f5f9;padding:6px;">left：这段文字左对齐。</p>
+  <p style="text-align:center;background:#f1f5f9;padding:6px;">center：这段文字居中。</p>
+  <p style="text-align:right;background:#f1f5f9;padding:6px;">right：这段文字右对齐。</p>
+  <p style="text-align:justify;background:#f1f5f9;padding:6px;">justify：这段文字会撑满整行，左右两边都对齐。为了看出效果，这里故意写长一点，让它换行。</p>
+</section>
+
+<section class="demo-block" id="val-font-weight">
+  <h2 class="demo-title">font-weight 的取值</h2>
+  <p class="demo-desc">100~900，400 正常，700 加粗；也可以写 normal / bold。</p>
+  <p style="font-weight:300;font-size:20px;">300：细体</p>
+  <p style="font-weight:400;font-size:20px;">400：正常</p>
+  <p style="font-weight:700;font-size:20px;">700：加粗</p>
+  <p style="font-weight:900;font-size:20px;">900：特粗</p>
+</section>
+
+<section class="demo-block" id="val-decoration">
+  <h2 class="demo-title">text-decoration 的取值</h2>
+  <p class="demo-desc">underline 下划线、overline 上划线、line-through 删除线、none 去掉线。</p>
+  <p style="text-decoration:underline;">underline：下划线</p>
+  <p style="text-decoration:overline;">overline：上划线</p>
+  <p style="text-decoration:line-through;">line-through：删除线</p>
+  <p style="text-decoration:none;">none：没有线（常用于去掉链接下划线）</p>
+</section>
+
+<section class="demo-block" id="val-text-transform">
+  <h2 class="demo-title">text-transform 的取值</h2>
+  <p class="demo-desc">uppercase 全大写、lowercase 全小写、capitalize 首字母大写、none 不变。</p>
+  <p style="text-transform:uppercase;">Hello World 2026</p>
+  <p style="text-transform:lowercase;">Hello World 2026</p>
+  <p style="text-transform:capitalize;">hello world 2026</p>
+  <p style="text-transform:none;">Hello World 2026</p>
+</section>
+
+<section class="demo-block" id="val-white-space">
+  <h2 class="demo-title">white-space 的取值</h2>
+  <p class="demo-desc">normal 自动换行、nowrap 不换行、pre 保留空格和换行、pre-wrap 保留并自动换行。</p>
+  <div class="val-row">
+    <div class="val-box" style="width:180px;white-space:normal;">normal：这段文字很长，会自动换行。</div>
+    <div class="val-box" style="width:180px;white-space:nowrap;overflow:hidden;">nowrap：这段文字不会换行，会溢出</div>
+    <div class="val-box" style="width:180px;white-space:pre;">pre：
+  保留空格   和换行</div>
+    <div class="val-box" style="width:180px;white-space:pre-wrap;">pre-wrap：
+  保留空格   并且自动换行，很长很长很长</div>
+  </div>
+</section>
+
+<section class="demo-block" id="val-overflow">
+  <h2 class="demo-title">overflow 的取值</h2>
+  <p class="demo-desc">visible 溢出显示、hidden 裁剪、scroll 总是滚动条、auto 需要时才滚动。</p>
+  <div class="val-row">
+    <div class="val-box" style="width:150px;height:80px;overflow:visible;">visible：超出的内容会显示出来</div>
+    <div class="val-box" style="width:150px;height:80px;overflow:hidden;">hidden：超出的内容被裁掉</div>
+    <div class="val-box" style="width:150px;height:80px;overflow:scroll;">scroll：总是有滚动条</div>
+    <div class="val-box" style="width:150px;height:80px;overflow:auto;">auto：内容多才出现滚动条，这段很长很长很长</div>
+  </div>
+</section>
+
+<section class="demo-block" id="val-border-style">
+  <h2 class="demo-title">border-style 的取值</h2>
+  <p class="demo-desc">solid 实线、dashed 虚线、dotted 点线、double 双线、groove 凹槽、ridge 凸起、inset 内嵌、outset 外凸。</p>
+  <div class="val-row">
+    <div class="val-box" style="border:5px solid #0f766e;">solid</div>
+    <div class="val-box" style="border:5px dashed #0f766e;">dashed</div>
+    <div class="val-box" style="border:5px dotted #0f766e;">dotted</div>
+    <div class="val-box" style="border:5px double #0f766e;">double</div>
+    <div class="val-box" style="border:8px groove #0f766e;">groove</div>
+    <div class="val-box" style="border:8px ridge #0f766e;">ridge</div>
+    <div class="val-box" style="border:8px inset #0f766e;">inset</div>
+    <div class="val-box" style="border:8px outset #0f766e;">outset</div>
+  </div>
+</section>
+
+<section class="demo-block" id="val-radius">
+  <h2 class="demo-title">border-radius 的取值</h2>
+  <p class="demo-desc">0 直角、8px 小圆角、50% 圆形、四个角可以分别设置。</p>
+  <div class="val-row">
+    <div class="val-box" style="width:110px;height:70px;border-radius:0;">0</div>
+    <div class="val-box" style="width:110px;height:70px;border-radius:8px;">8px</div>
+    <div class="val-box" style="width:110px;height:70px;border-radius:50%;">50%</div>
+    <div class="val-box" style="width:110px;height:70px;border-radius:24px 0 24px 0;">24px 0</div>
+  </div>
+</section>
+
+<section class="demo-block" id="val-bg-size">
+  <h2 class="demo-title">background-size 的取值</h2>
+  <p class="demo-desc">auto 原尺寸、cover 铺满（可能裁切）、contain 完整显示（可能留白）。</p>
+  <div class="val-row">
+    <div style="width:180px;height:110px;background:url('images/chart.png') no-repeat center/auto;border:1px solid #cbd5e1;">auto</div>
+    <div style="width:180px;height:110px;background:url('images/chart.png') no-repeat center/cover;border:1px solid #cbd5e1;">cover</div>
+    <div style="width:180px;height:110px;background:url('images/chart.png') no-repeat center/contain;border:1px solid #cbd5e1;">contain</div>
+  </div>
+</section>
+
+<section class="demo-block" id="val-bg-repeat">
+  <h2 class="demo-title">background-repeat 的取值</h2>
+  <p class="demo-desc">repeat 双向平铺、repeat-x 横向、repeat-y 纵向、no-repeat 不平铺。</p>
+  <div class="val-row">
+    <div style="width:180px;height:110px;background:url('images/logo.png') repeat;border:1px solid #cbd5e1;"></div>
+    <div style="width:180px;height:110px;background:url('images/logo.png') repeat-x;border:1px solid #cbd5e1;"></div>
+    <div style="width:180px;height:110px;background:url('images/logo.png') repeat-y;border:1px solid #cbd5e1;"></div>
+    <div style="width:180px;height:110px;background:url('images/logo.png') no-repeat center;border:1px solid #cbd5e1;"></div>
+  </div>
+  <p class="val-label">从左到右：repeat / repeat-x / repeat-y / no-repeat</p>
+</section>
+
+<section class="demo-block" id="val-flex-justify">
+  <h2 class="demo-title">justify-content 的取值</h2>
+  <p class="demo-desc">flex-start 靠左、center 居中、space-between 两端、space-around 两侧间隔、space-evenly 均分。</p>
+  <div style="display:flex;justify-content:flex-start;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;margin-bottom:6px;">
+    <div class="val-box">1</div><div class="val-box">2</div><div class="val-box">3</div>
+  </div>
+  <p class="val-label">flex-start</p>
+  <div style="display:flex;justify-content:center;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;margin-bottom:6px;">
+    <div class="val-box">1</div><div class="val-box">2</div><div class="val-box">3</div>
+  </div>
+  <p class="val-label">center</p>
+  <div style="display:flex;justify-content:space-between;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;margin-bottom:6px;">
+    <div class="val-box">1</div><div class="val-box">2</div><div class="val-box">3</div>
+  </div>
+  <p class="val-label">space-between</p>
+  <div style="display:flex;justify-content:space-around;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;margin-bottom:6px;">
+    <div class="val-box">1</div><div class="val-box">2</div><div class="val-box">3</div>
+  </div>
+  <p class="val-label">space-around</p>
+  <div style="display:flex;justify-content:space-evenly;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;">
+    <div class="val-box">1</div><div class="val-box">2</div><div class="val-box">3</div>
+  </div>
+  <p class="val-label">space-evenly</p>
+</section>
+
+<section class="demo-block" id="val-flex-align">
+  <h2 class="demo-title">align-items 的取值</h2>
+  <p class="demo-desc">flex-start 顶部、center 居中、flex-end 底部、stretch 拉伸填满高度。</p>
+  <div style="display:flex;align-items:flex-start;height:100px;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;margin-bottom:8px;">
+    <div class="val-box" style="height:30px;">1</div><div class="val-box" style="height:50px;">2</div>
+  </div>
+  <p class="val-label">flex-start</p>
+  <div style="display:flex;align-items:center;height:100px;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;margin-bottom:8px;">
+    <div class="val-box" style="height:30px;">1</div><div class="val-box" style="height:50px;">2</div>
+  </div>
+  <p class="val-label">center</p>
+  <div style="display:flex;align-items:flex-end;height:100px;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;margin-bottom:8px;">
+    <div class="val-box" style="height:30px;">1</div><div class="val-box" style="height:50px;">2</div>
+  </div>
+  <p class="val-label">flex-end</p>
+  <div style="display:flex;align-items:stretch;height:100px;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;">
+    <div class="val-box">1</div><div class="val-box">2</div>
+  </div>
+  <p class="val-label">stretch</p>
+</section>
+
+<section class="demo-block" id="val-flex-direction">
+  <h2 class="demo-title">flex-direction 的取值</h2>
+  <p class="demo-desc">row 横向（默认）、row-reverse 反向、column 纵向、column-reverse 反向纵向。</p>
+  <div class="val-row">
+    <div style="display:flex;flex-direction:row;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;">1 2 3</div>
+    <div style="display:flex;flex-direction:row-reverse;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;">1 2 3</div>
+    <div style="display:flex;flex-direction:column;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;">1 2 3</div>
+    <div style="display:flex;flex-direction:column-reverse;gap:8px;background:#f1f5f9;padding:8px;border-radius:8px;">1 2 3</div>
+  </div>
+</section>
+
+<section class="demo-block" id="val-grid-columns">
+  <h2 class="demo-title">grid-template-columns 的写法</h2>
+  <p class="demo-desc">1fr 1fr、1fr 2fr、repeat(3, 1fr)、200px 1fr 的区别。</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <div class="val-box">1fr</div><div class="val-box">1fr</div>
+  </div>
+  <p class="val-label">1fr 1fr（等宽两列）</p>
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:8px;">
+    <div class="val-box">1fr</div><div class="val-box">2fr</div>
+  </div>
+  <p class="val-label">1fr 2fr（第二列两倍）</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">
+    <div class="val-box">1</div><div class="val-box">2</div><div class="val-box">3</div>
+  </div>
+  <p class="val-label">repeat(3, 1fr)（三列）</p>
+</section>
+
+<section class="demo-block" id="val-shadow">
+  <h2 class="demo-title">box-shadow 的取值</h2>
+  <p class="demo-desc">none 无阴影；x y blur color 控制偏移、模糊和颜色；inset 是内阴影。</p>
+  <div class="val-row">
+    <div class="val-box" style="width:130px;height:70px;box-shadow:none;">none</div>
+    <div class="val-box" style="width:130px;height:70px;box-shadow:0 2px 6px rgba(0,0,0,.15);">0 2px 6px</div>
+    <div class="val-box" style="width:130px;height:70px;box-shadow:0 10px 24px rgba(0,0,0,.22);">0 10px 24px</div>
+    <div class="val-box" style="width:130px;height:70px;box-shadow:inset 0 0 0 4px #38bdf8;">inset</div>
+  </div>
+</section>
+
+<section class="demo-block" id="val-opacity">
+  <h2 class="demo-title">opacity 的取值</h2>
+  <p class="demo-desc">1 不透明、0.7 轻微透明、0.4 半透明、0.1 几乎看不见。</p>
+  <div class="val-row">
+    <div class="val-box" style="width:130px;height:70px;opacity:1;">opacity: 1</div>
+    <div class="val-box" style="width:130px;height:70px;opacity:.7;">opacity: .7</div>
+    <div class="val-box" style="width:130px;height:70px;opacity:.4;">opacity: .4</div>
+    <div class="val-box" style="width:130px;height:70px;opacity:.1;">opacity: .1</div>
+  </div>
+</section>
+
+<section class="demo-block" id="val-transform">
+  <h2 class="demo-title">transform 的取值</h2>
+  <p class="demo-desc">translate 位移、scale 缩放、rotate 旋转、skew 倾斜。</p>
+  <div class="val-row">
+    <div class="val-box" style="width:110px;height:70px;transform:translate(12px,6px);">translate</div>
+    <div class="val-box" style="width:110px;height:70px;transform:scale(1.15);">scale</div>
+    <div class="val-box" style="width:110px;height:70px;transform:rotate(12deg);">rotate</div>
+    <div class="val-box" style="width:110px;height:70px;transform:skew(10deg);">skew</div>
+  </div>
+</section>
+
+</body>
+</html>

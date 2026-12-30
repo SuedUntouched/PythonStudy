@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonStudy 综合化学习站：知识图谱、Markdown 笔记、案例与代码沙盒">
+  <title>第7章 · 大数据存储与管理 · PythonStudy</title>
+  <link rel="stylesheet" href="static/css/app.css?v=20261239">
+  
+</head>
+<body class="note-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PS</span>
+      <span class="brand-text">
+        <strong>PythonStudy</strong>
+        <small>综合化学习站</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">学习 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="index.html#graph">知识图谱</a>
+          <a href="index.html#notes">全部笔记</a>
+          <a href="index.html#cases">案例</a>
+          <a href="progress.html">学习进度</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">实验室 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="weblab.html">Web 综合实验室</a>
+          <a href="algolab.html">算法实验室</a>
+          <a href="dslab.html">数据结构实验室</a>
+          <a href="gitlab.html">Git 工作流</a>
+          <a href="asynclab.html">异步 / OPC UA</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">工具 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="editor.html">代码沙盒</a>
+          <a class="nav-external" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">虚拟实验 ↗</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-account">
+      <button class="account-btn" id="login-entry" type="button" data-login-open>登录</button>
+      <div class="account-chip" id="account-chip" hidden>
+        <span class="account-dot"></span>
+        <b id="account-name">Sued</b>
+        <button id="logout-entry" type="button">退出</button>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="打开导航">☰</button>
+  </header>
+
+  
+<div class="note-shell">
+  <aside class="note-toc">
+    <a class="back-link" href="index.html#notes">← 返回笔记列表</a>
+    <div class="toc-note-meta">
+      <span class="note-icon">🗄️</span>
+      <div>
+        <strong>HDFS / NoSQL / HBase / MongoDB / Neo4j</strong>
+        <small>大数据平台</small>
+      </div>
+    </div>
+    <h2>本页目录</h2>
+    <nav>
+      
+        
+          
+            <a href="#70" class="toc-h2">7.0 这一章在解决什么问题</a>
+          
+        
+          
+            <a href="#71-hdfs" class="toc-h2">7.1 分布式文件系统 HDFS</a>
+          
+        
+          
+            <a href="#72-nosql" class="toc-h2">7.2 非关系型数据库 NoSQL</a>
+          
+        
+          
+            <a href="#73-hbase" class="toc-h2">7.3 列存储数据库 HBase</a>
+          
+        
+          
+            <a href="#74-mongodb" class="toc-h2">7.4 文档数据库 MongoDB</a>
+          
+        
+          
+            <a href="#75-neo4j" class="toc-h2">7.5 图形数据库 Neo4j</a>
+          
+        
+          
+            <a href="#76" class="toc-h2">7.6 四种存储方案怎么选</a>
+          
+        
+          
+            <a href="#77" class="toc-h2">7.7 和实验二串起来</a>
+          
+        
+          
+            <a href="#78" class="toc-h2">7.8 本章速查</a>
+          
+        
+          
+            <a href="#79" class="toc-h2">7.9 练习</a>
+          
+        
+      
+    </nav>
+    <div class="toc-actions">
+      <a class="btn btn-small btn-ghost" href="editor.html">打开代码沙盒</a>
+      <a class="btn btn-small btn-ghost" href="index.html#graph">回到图谱</a>
+    </div>
+  </aside>
+
+  <div class="note-resizer" id="note-resizer" role="separator" aria-orientation="vertical" title="拖动调整目录宽度"></div>
+
+  <article class="note-article">
+    <header class="note-header">
+      <div class="note-kicker">
+        <span>大数据平台</span>
+        <span>进阶</span>
+        <span>12.4k 字</span>
+      </div>
+      <h1>第7章 · 大数据存储与管理</h1>
+      <p>从 HDFS 的 Block/Replica/NameNode 读写流程，到 NoSQL 四大类型、HBase 列族模型、MongoDB 文档模型与 Neo4j 属性图，并与实验二链路对照。</p>
+      <div class="note-tags">
+        <span>HDFS</span><span>NoSQL</span><span>HBase</span><span>MongoDB</span><span>Neo4j</span>
+      </div>
+    </header>
+    <div class="markdown-body">
+      <blockquote>
+<p>课程：大数据技术 · 大数据存储与管理<br />
+参考课件：第7章（课件内小节按 6.x 标注，本笔记统一按第7章编号）<br />
+配套实验：大数据实验二（HDFS / Hive / DataX / Presto）</p>
+</blockquote>
+<hr />
+<h2 id="70">7.0 这一章在解决什么问题</h2>
+<p>前面的章节解决：</p>
+<div class="codehilite"><pre><span></span><code>数据怎么读、怎么算、怎么分析、怎么建模
+</code></pre></div>
+
+<p>这一章解决更底层的问题：</p>
+<div class="codehilite"><pre><span></span><code>数据放在哪里？
+一台机器放不下怎么办？
+数据坏了怎么办？
+关系型数据库撑不住怎么办？
+</code></pre></div>
+
+<p>一句话概括：</p>
+<div class="codehilite"><pre><span></span><code>大数据存储 = 分布式文件系统 + NoSQL 数据库
+</code></pre></div>
+
+<p>和实验二的对应关系：</p>
+<div class="codehilite"><pre><span></span><code>实验二：
+  MySQL 业务库
+  → DataX 同步
+  → HDFS 分布式存储
+  → Hive 建表/查询
+  → Presto 低延迟查询
+  → Metabase 可视化
+</code></pre></div>
+
+<p>本章的 HDFS、NoSQL、HBase、MongoDB、Neo4j 是这条链路的理论基础和扩展方案。</p>
+<hr />
+<h2 id="71-hdfs">7.1 分布式文件系统 HDFS</h2>
+<h3 id="711">7.1.1 从单机文件系统说起</h3>
+<p>文件系统是操作系统的一部分：</p>
+<div class="codehilite"><pre><span></span><code>存储设备（硬盘/U盘/光盘）
+→ 文件系统管理空间、目录、文件读写
+→ 用户通过文件名访问数据
+</code></pre></div>
+
+<p>常见单机文件系统：</p>
+<div class="codehilite"><pre><span></span><code>NTFS、FAT、CDFS、Ext4、HFS
+</code></pre></div>
+
+<p>单机存储的两种扩展方式：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>做法</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>垂直扩展</td>
+<td>换更大硬盘、加 CPU/内存</td>
+<td>容量有限、一坏全坏、并发有限</td>
+</tr>
+<tr>
+<td>水平扩展</td>
+<td>增加更多机器</td>
+<td>需要分布式管理</td>
+</tr>
+</tbody>
+</table>
+<p>HDFS 选择的是<strong>水平扩展</strong>：</p>
+<div class="codehilite"><pre><span></span><code>多台普通服务器
+→ 通过网络组成一个文件系统
+→ 对外像一个巨大的文件系统
+</code></pre></div>
+
+<h3 id="712-hdfs">7.1.2 HDFS 是什么</h3>
+<p>HDFS：</p>
+<div class="codehilite"><pre><span></span><code>Hadoop Distributed File System
+Hadoop 分布式文件系统
+</code></pre></div>
+
+<p>它是 Hadoop 的底层存储组件，核心思想是：</p>
+<div class="codehilite"><pre><span></span><code>HDFS 是一个抽象层
+底层有很多独立服务器
+用户只和 HDFS 打交道
+不需要关心文件具体在哪台机器
+</code></pre></div>
+
+<p>例如用户读取：</p>
+<div class="codehilite"><pre><span></span><code>hdfs:///data/abc.mp4
+</code></pre></div>
+
+<p>HDFS 负责找到对应数据块所在的 DataNode，再把数据返回给用户。</p>
+<h3 id="713-hdfs">7.1.3 HDFS 的四个设计目标</h3>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>兼容廉价硬件</td>
+<td>普通 PC 服务器就能组成集群</td>
+</tr>
+<tr>
+<td>流数据读写</td>
+<td>适合一次写入、多次顺序读取</td>
+</tr>
+<tr>
+<td>大数据集</td>
+<td>单文件可以远大于单机磁盘</td>
+</tr>
+<tr>
+<td>简单文件模型</td>
+<td>目录、文件、一次写入，模型简单</td>
+</tr>
+<tr>
+<td>跨平台</td>
+<td>不依赖特定操作系统</td>
+</tr>
+</tbody>
+</table>
+<h3 id="714-hdfs">7.1.4 HDFS 的局限</h3>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不适合低延迟访问</td>
+<td>HDFS 面向吞吐量，不是毫秒级随机读写</td>
+</tr>
+<tr>
+<td>不适合大量小文件</td>
+<td>每个文件/块都有元数据，NameNode 内存压力大</td>
+</tr>
+<tr>
+<td>不支持多用户写入</td>
+<td>同一文件同一时刻通常只允许一个写者</td>
+</tr>
+<tr>
+<td>不支持任意修改</td>
+<td>以追加为主，不是数据库行级更新</td>
+</tr>
+</tbody>
+</table>
+<p>所以：</p>
+<div class="codehilite"><pre><span></span><code>HDFS 适合：日志、离线批处理、大量顺序扫描
+HDFS 不适合：在线交易、频繁随机更新、海量小文件
+</code></pre></div>
+
+<h3 id="715">7.1.5 核心概念</h3>
+<h4 id="1-block">1. 块 Block</h4>
+<p>文件不是整块存放，而是切成固定大小的块：</p>
+<div class="codehilite"><pre><span></span><code>abc.mp4
+→ Block A、Block B、Block C、Block D
+→ 分散到不同 DataNode
+</code></pre></div>
+
+<p>常见块大小：</p>
+<div class="codehilite"><pre><span></span><code>64 MB 或 128 MB
+</code></pre></div>
+
+<p>块的好处：</p>
+<div class="codehilite"><pre><span></span><code>一个文件可以大于单台机器磁盘
+块大小固定，方便计算和管理
+块可以复制到多个节点，提高容错
+</code></pre></div>
+
+<h4 id="2-replication">2. 副本 Replication</h4>
+<p>每个块默认有 3 个副本：</p>
+<div class="codehilite"><pre><span></span><code>dfs.replication = 3
+</code></pre></div>
+
+<p>含义：</p>
+<div class="codehilite"><pre><span></span><code>1 个原始块 + 2 个副本
+</code></pre></div>
+
+<p>副本放置策略：</p>
+<div class="codehilite"><pre><span></span><code>第 1 个副本：随机选一个不太满的 DataNode
+第 2 个副本：放在不同机架的节点
+第 3 个副本：放在与第 2 个副本相同机架的另一节点
+更多副本：随机
+</code></pre></div>
+
+<p>目的：</p>
+<div class="codehilite"><pre><span></span><code>速度 + 可靠性
+</code></pre></div>
+
+<h4 id="3-namenode">3. NameNode</h4>
+<p>NameNode 是主节点，负责：</p>
+<div class="codehilite"><pre><span></span><code>管理命名空间（目录、文件、块）
+记录每个文件由哪些块组成
+记录每个块在哪些 DataNode 上
+处理客户端的创建、删除、重命名
+</code></pre></div>
+
+<p>NameNode 不直接存文件内容，只存<strong>元数据</strong>。</p>
+<h4 id="4-datanode">4. DataNode</h4>
+<p>DataNode 是工作节点，负责：</p>
+<div class="codehilite"><pre><span></span><code>真正存储块
+响应客户端的读/写请求
+定期向 NameNode 发送心跳和块报告
+</code></pre></div>
+
+<h4 id="5-client">5. Client</h4>
+<p>客户端负责：</p>
+<div class="codehilite"><pre><span></span><code>把文件切块后上传
+向 NameNode 请求文件位置
+向 DataNode 读写数据
+执行 hdfs dfs 命令
+</code></pre></div>
+
+<h3 id="716-hdfs">7.1.6 HDFS 体系结构</h3>
+<div class="codehilite"><pre><span></span><code>                 NameNode（主）
+                /             \
+       元数据、块位置        管理
+          /                     \
+Client ── DataNode 1   DataNode 2   DataNode 3
+          本地磁盘       本地磁盘       本地磁盘
+</code></pre></div>
+
+<p>特点：</p>
+<div class="codehilite"><pre><span></span><code>主从架构 Master/Slave
+一个 NameNode + 多个 DataNode
+NameNode 是中心，DataNode 是工作节点
+</code></pre></div>
+
+<p>单 NameNode 的局限：</p>
+<table>
+<thead>
+<tr>
+<th>局限</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命名空间限制</td>
+<td>NameNode 元数据放内存，文件/块数量受内存限制</td>
+</tr>
+<tr>
+<td>性能瓶颈</td>
+<td>整个集群吞吐受单 NameNode 限制</td>
+</tr>
+<tr>
+<td>隔离问题</td>
+<td>只有一个命名空间，难以隔离不同应用</td>
+</tr>
+<tr>
+<td>可用性</td>
+<td>NameNode 故障会导致整个集群不可用</td>
+</tr>
+</tbody>
+</table>
+<p>实际生产会用 HA（高可用）、联邦等方案，但本节重点是理解单 NameNode 模型。</p>
+<h3 id="717-hdfs">7.1.7 HDFS 写数据过程</h3>
+<p>以写入 <code>ABC.mp4</code> 为例：</p>
+<div class="codehilite"><pre><span></span><code>1. Client 向 NameNode 请求上传 ABC.mp4
+2. NameNode 检查路径、权限、是否已存在
+3. NameNode 响应可以上传
+4. Client 请求上传第一个块（例如 128MB）
+5. NameNode 返回该块的 DataNode 列表：DN1、DN2、DN3
+6. Client 把块打包，写入 DN1；DN1 再复制给 DN2、DN3
+7. DataNode 返回 ACK；Client 继续写下一个块
+</code></pre></div>
+
+<p>重点：</p>
+<div class="codehilite"><pre><span></span><code>客户端按块上传
+NameNode 只分配位置，不传数据
+DataNode 负责实际写入和副本复制
+</code></pre></div>
+
+<h3 id="718-hdfs">7.1.8 HDFS 读数据过程</h3>
+<div class="codehilite"><pre><span></span><code>1. Client 请求读取 ABC.mp4
+2. NameNode 检查权限和文件是否存在
+3. NameNode 返回文件块及所在 DataNode
+4. Client 请求第一个块
+5. NameNode 返回 DN1、DN2、DN3
+6. Client 从最近的 DataNode 读取
+7. 读完一个块，再读下一个块，最后 Close
+</code></pre></div>
+
+<p>如果某个 DataNode 故障，客户端可以换另一个副本读取。</p>
+<h3 id="719-hdfs">7.1.9 HDFS 常用命令</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 查看</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span>/
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span>/user
+
+<span class="c1"># 创建目录</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-mkdir<span class="w"> </span>-p<span class="w"> </span>/data/experiment2
+
+<span class="c1"># 上传</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-put<span class="w"> </span>local.csv<span class="w"> </span>/data/experiment2/
+
+<span class="c1"># 下载</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-get<span class="w"> </span>/data/experiment2/local.csv<span class="w"> </span>./
+
+<span class="c1"># 查看内容</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-cat<span class="w"> </span>/data/experiment2/local.csv
+
+<span class="c1"># 复制</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-cp<span class="w"> </span>/data/a.csv<span class="w"> </span>/data/b.csv
+
+<span class="c1"># 删除</span>
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-rm<span class="w"> </span>/data/b.csv
+
+<span class="c1"># 查看磁盘/副本</span>
+hdfs<span class="w"> </span>fsck<span class="w"> </span>/data/experiment2<span class="w"> </span>-files<span class="w"> </span>-blocks<span class="w"> </span>-locations
+</code></pre></div>
+
+<p>实验二里常见链路：</p>
+<div class="codehilite"><pre><span></span><code>本地 CSV
+→ hdfs dfs -put
+→ Hive 外部表/内部表
+→ HiveQL 查询
+→ Presto 查询
+</code></pre></div>
+
+<h3 id="7110-hdfs">7.1.10 HDFS 和实验二怎么对应</h3>
+<table>
+<thead>
+<tr>
+<th>实验二操作</th>
+<th>HDFS 概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上传数据到 HDFS</td>
+<td>Block + DataNode</td>
+</tr>
+<tr>
+<td>建 Hive 表</td>
+<td>HDFS 目录映射成表</td>
+</tr>
+<tr>
+<td>LOAD DATA</td>
+<td>把文件放进表目录</td>
+</tr>
+<tr>
+<td>副本</td>
+<td><code>dfs.replication</code></td>
+</tr>
+<tr>
+<td>节点故障</td>
+<td>副本自动恢复</td>
+</tr>
+<tr>
+<td>Presto 查询</td>
+<td>读 HDFS/Hive 数据</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="72-nosql">7.2 非关系型数据库 NoSQL</h2>
+<h3 id="721">7.2.1 关系数据库的瓶颈</h3>
+<p>关系数据库：</p>
+<div class="codehilite"><pre><span></span><code>二维表 + 行 + 列
+SQL 查询
+ACID 事务
+</code></pre></div>
+
+<p>优点：</p>
+<div class="codehilite"><pre><span></span><code>操作方便
+完整性约束强
+生态成熟
+</code></pre></div>
+
+<p>但在 Web2.0/大数据场景下：</p>
+<div class="codehilite"><pre><span></span><code>海量数据
+高并发
+半结构化/非结构化
+水平扩展
+</code></pre></div>
+
+<p>关系数据库会吃力：</p>
+<div class="codehilite"><pre><span></span><code>二维表不适合多维/嵌套数据
+高并发读写容易锁冲突
+扩容以纵向为主
+复杂 JOIN 成本高
+</code></pre></div>
+
+<h3 id="722-nosql">7.2.2 NoSQL 是什么</h3>
+<p>NoSQL：</p>
+<div class="codehilite"><pre><span></span><code>Not Only SQL
+不是“不要 SQL”，而是“不只是 SQL”
+</code></pre></div>
+
+<p>它不一定遵循：</p>
+<div class="codehilite"><pre><span></span><code>固定表结构
+SQL 标准
+ACID 强事务
+</code></pre></div>
+
+<p>更准确地说：</p>
+<div class="codehilite"><pre><span></span><code>NoSQL 是分布式数据管理系统
+重点是分布式存储和灵活数据模型
+</code></pre></div>
+
+<h3 id="723-nosql">7.2.3 NoSQL 的四个特点</h3>
+<table>
+<thead>
+<tr>
+<th>特点</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>灵活的可扩展性</td>
+<td>通过增加节点横向扩展</td>
+</tr>
+<tr>
+<td>灵活的数据模型</td>
+<td>不需要预先定义所有字段</td>
+</tr>
+<tr>
+<td>高可用</td>
+<td>副本、分片、故障转移</td>
+</tr>
+<tr>
+<td>大数据量高性能</td>
+<td>简单结构、少 JOIN、并发读写</td>
+</tr>
+</tbody>
+</table>
+<h3 id="724-vs-nosql">7.2.4 关系数据库 vs NoSQL</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>关系数据库</th>
+<th>NoSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储方式</td>
+<td>表格</td>
+<td>键值/列族/文档/图</td>
+</tr>
+<tr>
+<td>结构</td>
+<td>固定 schema</td>
+<td>动态 schema</td>
+</tr>
+<tr>
+<td>规范</td>
+<td>强规范</td>
+<td>较弱</td>
+</tr>
+<tr>
+<td>扩展</td>
+<td>纵向为主</td>
+<td>横向为主</td>
+</tr>
+<tr>
+<td>查询</td>
+<td>SQL</td>
+<td>各自查询语言</td>
+</tr>
+<tr>
+<td>事务</td>
+<td>ACID</td>
+<td>多数 BASE/最终一致</td>
+</tr>
+<tr>
+<td>典型</td>
+<td>MySQL、Oracle</td>
+<td>Redis、HBase、MongoDB、Neo4j</td>
+</tr>
+</tbody>
+</table>
+<p>ACID：</p>
+<div class="codehilite"><pre><span></span><code>Atomicity   原子性
+Consistency 一致性
+Isolation   隔离性
+Durability  持久性
+</code></pre></div>
+
+<p>BASE：</p>
+<div class="codehilite"><pre><span></span><code>Basically Available  基本可用
+Soft state           软状态
+Eventually consistent 最终一致
+</code></pre></div>
+
+<p>NoSQL 不是完全替代关系数据库，而是：</p>
+<div class="codehilite"><pre><span></span><code>关系数据库 + NoSQL 混合架构
+</code></pre></div>
+
+<p>例如电商：</p>
+<div class="codehilite"><pre><span></span><code>购物车/会话 → Redis
+订单/支付   → MySQL
+商品详情     → MongoDB
+关系图谱     → Neo4j
+</code></pre></div>
+
+<h3 id="725-nosql">7.2.5 NoSQL 四大类型</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>代表</th>
+<th>数据模型</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>键值数据库</td>
+<td>Redis、Memcached</td>
+<td>Key → Value</td>
+<td>缓存、会话、购物车</td>
+</tr>
+<tr>
+<td>列族数据库</td>
+<td>HBase、Cassandra</td>
+<td>行键 + 列族 + 列</td>
+<td>海量稀疏数据、日志</td>
+</tr>
+<tr>
+<td>文档数据库</td>
+<td>MongoDB、CouchDB</td>
+<td>JSON/BSON 文档</td>
+<td>商品、博客、半结构化数据</td>
+</tr>
+<tr>
+<td>图形数据库</td>
+<td>Neo4j、OrientDB</td>
+<td>节点 + 关系</td>
+<td>社交、推荐、路径</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_1">键值数据库</h4>
+<div class="codehilite"><pre><span></span><code>Key_1 → Value_1
+Key_2 → Value_2
+</code></pre></div>
+
+<p>特点：</p>
+<div class="codehilite"><pre><span></span><code>结构简单
+读写快
+扩展性好
+</code></pre></div>
+
+<p>缺点：</p>
+<div class="codehilite"><pre><span></span><code>只能按 key 查
+不擅长复杂条件查询
+不擅长关系
+</code></pre></div>
+
+<h4 id="_2">列族数据库</h4>
+<div class="codehilite"><pre><span></span><code>RowKey → Column Family 1 / Column Family 2
+              ↓
+        多个列（列族内列可以动态增加）
+</code></pre></div>
+
+<p>特点：</p>
+<div class="codehilite"><pre><span></span><code>按列族存储
+稀疏数据不占空间
+适合海量数据
+</code></pre></div>
+
+<h4 id="_3">文档数据库</h4>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1001&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;张三&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;scores&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;city&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;西安&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;zip&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;710049&quot;</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>特点：</p>
+<div class="codehilite"><pre><span></span><code>文档自包含
+可以嵌套
+不需要固定表结构
+</code></pre></div>
+
+<h4 id="_4">图形数据库</h4>
+<div class="codehilite"><pre><span></span><code>节点 --关系--&gt; 节点
+</code></pre></div>
+
+<p>特点：</p>
+<div class="codehilite"><pre><span></span><code>关系是一等公民
+多跳查询快
+适合社交网络、推荐、路径分析
+</code></pre></div>
+
+<hr />
+<h2 id="73-hbase">7.3 列存储数据库 HBase</h2>
+<h3 id="731-hbase">7.3.1 HBase 是什么</h3>
+<p>HBase：</p>
+<div class="codehilite"><pre><span></span><code>高可靠、高性能、面向列、可伸缩的分布式数据库
+Google BigTable 的开源实现
+</code></pre></div>
+
+<p>它建立在 HDFS 之上：</p>
+<div class="codehilite"><pre><span></span><code>HBase 负责随机读写/索引
+HDFS 负责底层存储
+</code></pre></div>
+
+<p>适合：</p>
+<div class="codehilite"><pre><span></span><code>PB 级海量数据
+稀疏数据
+需要按 RowKey 快速随机读写
+</code></pre></div>
+
+<h3 id="732-hbase">7.3.2 HBase 的特点</h3>
+<table>
+<thead>
+<tr>
+<th>特点</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>海量存储</td>
+<td>基于 HDFS，水平扩展</td>
+</tr>
+<tr>
+<td>列式存储</td>
+<td>按列族存储，列可以动态增加</td>
+</tr>
+<tr>
+<td>极易扩展</td>
+<td>RegionServer 和 HDFS 都可扩展</td>
+</tr>
+<tr>
+<td>高并发</td>
+<td>随机读写能力强</td>
+</tr>
+<tr>
+<td>稀疏</td>
+<td>空列不占存储空间</td>
+</tr>
+</tbody>
+</table>
+<h3 id="733-hbase">7.3.3 HBase 数据模型</h3>
+<p>逻辑视图：</p>
+<div class="codehilite"><pre><span></span><code>Table
+├── RowKey
+├── Column Family 1
+│   ├── Column 1
+│   ├── Column 2
+│   └── Column 3
+└── Column Family 2
+    ├── Column 1
+    └── Column 2
+</code></pre></div>
+
+<p>核心概念：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RowKey</td>
+<td>行键，HBase 的主键，按字典序排序</td>
+</tr>
+<tr>
+<td>Column Family</td>
+<td>列族，创建表时必须指定</td>
+</tr>
+<tr>
+<td>Column Qualifier</td>
+<td>列族下的列名</td>
+</tr>
+<tr>
+<td>Cell</td>
+<td><code>{RowKey, ColumnFamily:Qualifier, Version}</code> 唯一确定</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>每个 Cell 的版本时间戳</td>
+</tr>
+</tbody>
+</table>
+<p>示例：</p>
+<div class="codehilite"><pre><span></span><code>RowKey 00001
+  personal:name   = 张三
+  personal:city   = 北京
+  personal:phone  = 13111111111
+  office:tel      = 11111111
+  office:address  = 国贸大厦-16A-01
+</code></pre></div>
+
+<p>注意：</p>
+<div class="codehilite"><pre><span></span><code>HBase 表只定义列族，列可以随时增加
+空单元格不占空间
+同一 Cell 可以保存多个版本
+</code></pre></div>
+
+<h3 id="734-hbase">7.3.4 HBase 物理视图</h3>
+<p>HBase 把逻辑表按行键、列族、时间戳拆成 Key-Value：</p>
+<div class="codehilite"><pre><span></span><code>{RowKey, ColumnFamily:Qualifier, Timestamp} → Value
+</code></pre></div>
+
+<p>例如：</p>
+<div class="codehilite"><pre><span></span><code>00008 personal:name  T01 → 郑十
+00008 personal:city  T01 → 武汉
+00008 personal:phone T01 → 19999999999
+00008 personal:phone T02 → 18888888888
+</code></pre></div>
+
+<p>同一个 Cell 的多个版本按时间倒序排列。</p>
+<h3 id="735-hbase">7.3.5 HBase 常用命令</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 进入 HBase shell</span>
+hbase<span class="w"> </span>shell
+
+<span class="c1"># 建表：表名 student，列族 personal、office</span>
+create<span class="w"> </span><span class="s1">&#39;student&#39;</span>,<span class="w"> </span><span class="s1">&#39;personal&#39;</span>,<span class="w"> </span><span class="s1">&#39;office&#39;</span>
+
+<span class="c1"># 插入</span>
+put<span class="w"> </span><span class="s1">&#39;student&#39;</span>,<span class="w"> </span><span class="s1">&#39;00001&#39;</span>,<span class="w"> </span><span class="s1">&#39;personal:name&#39;</span>,<span class="w"> </span><span class="s1">&#39;张三&#39;</span>
+put<span class="w"> </span><span class="s1">&#39;student&#39;</span>,<span class="w"> </span><span class="s1">&#39;00001&#39;</span>,<span class="w"> </span><span class="s1">&#39;personal:city&#39;</span>,<span class="w"> </span><span class="s1">&#39;北京&#39;</span>
+put<span class="w"> </span><span class="s1">&#39;student&#39;</span>,<span class="w"> </span><span class="s1">&#39;00001&#39;</span>,<span class="w"> </span><span class="s1">&#39;office:tel&#39;</span>,<span class="w"> </span><span class="s1">&#39;11111111&#39;</span>
+
+<span class="c1"># 按 RowKey 查</span>
+get<span class="w"> </span><span class="s1">&#39;student&#39;</span>,<span class="w"> </span><span class="s1">&#39;00001&#39;</span>
+
+<span class="c1"># 扫描</span>
+scan<span class="w"> </span><span class="s1">&#39;student&#39;</span>
+scan<span class="w"> </span><span class="s1">&#39;student&#39;</span>,<span class="w"> </span><span class="o">{</span><span class="nv">LIMIT</span><span class="w"> </span><span class="o">=</span>&gt;<span class="w"> </span><span class="m">5</span><span class="o">}</span>
+
+<span class="c1"># 删除列</span>
+delete<span class="w"> </span><span class="s1">&#39;student&#39;</span>,<span class="w"> </span><span class="s1">&#39;00001&#39;</span>,<span class="w"> </span><span class="s1">&#39;personal:city&#39;</span>
+
+<span class="c1"># 删除表</span>
+disable<span class="w"> </span><span class="s1">&#39;student&#39;</span>
+drop<span class="w"> </span><span class="s1">&#39;student&#39;</span>
+</code></pre></div>
+
+<h3 id="736-hbase-hivemysql">7.3.6 HBase 与 Hive、MySQL 的区别</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>MySQL</th>
+<th>Hive</th>
+<th>HBase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>OLTP 关系库</td>
+<td>数据仓库 SQL</td>
+<td>分布式列族库</td>
+</tr>
+<tr>
+<td>查询延迟</td>
+<td>低</td>
+<td>高（批处理）</td>
+<td>低（按 RowKey）</td>
+</tr>
+<tr>
+<td>数据更新</td>
+<td>行级更新</td>
+<td>追加/覆盖为主</td>
+<td>随机读写</td>
+</tr>
+<tr>
+<td>事务</td>
+<td>强 ACID</td>
+<td>较弱</td>
+<td>单行强一致</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>业务交易</td>
+<td>离线分析</td>
+<td>海量稀疏随机读写</td>
+</tr>
+</tbody>
+</table>
+<p>一句话：</p>
+<div class="codehilite"><pre><span></span><code>Hive 适合“扫全表做分析”
+HBase 适合“按 RowKey 快速查/写”
+MySQL 适合“事务型业务”
+</code></pre></div>
+
+<hr />
+<h2 id="74-mongodb">7.4 文档数据库 MongoDB</h2>
+<h3 id="741-mongodb">7.4.1 MongoDB 是什么</h3>
+<p>MongoDB 是开源的文档型数据库：</p>
+<div class="codehilite"><pre><span></span><code>面向文档 Document-oriented
+无模式 Schema-less
+高性能 High-performance
+</code></pre></div>
+
+<p>数据单位是文档，格式类似 JSON，实际存储为 BSON。</p>
+<h3 id="742">7.4.2 文档、集合、数据库</h3>
+<table>
+<thead>
+<tr>
+<th>SQL 概念</th>
+<th>MongoDB 概念</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>database</td>
+<td>database</td>
+<td>数据库</td>
+</tr>
+<tr>
+<td>table</td>
+<td>collection</td>
+<td>集合</td>
+</tr>
+<tr>
+<td>row</td>
+<td>document</td>
+<td>文档</td>
+</tr>
+<tr>
+<td>column</td>
+<td>field</td>
+<td>字段</td>
+</tr>
+<tr>
+<td>index</td>
+<td>index</td>
+<td>索引</td>
+</tr>
+<tr>
+<td>primary key</td>
+<td><code>_id</code></td>
+<td>自动主键</td>
+</tr>
+<tr>
+<td>join</td>
+<td>不支持/聚合替代</td>
+<td>文档内嵌</td>
+</tr>
+</tbody>
+</table>
+<p>示例文档：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1001&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;张三&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;age&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;scores&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">88</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;city&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;西安&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;zip&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;710049&quot;</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>特点：</p>
+<div class="codehilite"><pre><span></span><code>每个文档可以有不同字段
+字段可以嵌套
+数组可以直接存
+</code></pre></div>
+
+<h3 id="743-mongodb">7.4.3 MongoDB 常用命令</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 进入</span>
+mongosh
+
+<span class="c1"># 建库/切库</span>
+use<span class="w"> </span>school
+
+<span class="c1"># 插入</span>
+db.student.insertOne<span class="o">({</span>
+<span class="w">  </span>name:<span class="w"> </span><span class="s2">&quot;张三&quot;</span>,
+<span class="w">  </span>age:<span class="w"> </span><span class="m">20</span>,
+<span class="w">  </span>scores:<span class="w"> </span><span class="o">[</span><span class="m">95</span>,<span class="w"> </span><span class="m">88</span>,<span class="w"> </span><span class="m">91</span><span class="o">]</span>,
+<span class="w">  </span>address:<span class="w"> </span><span class="o">{</span>city:<span class="w"> </span><span class="s2">&quot;西安&quot;</span><span class="o">}</span>
+<span class="o">})</span>
+
+db.student.insertMany<span class="o">([</span>
+<span class="w">  </span><span class="o">{</span>name:<span class="w"> </span><span class="s2">&quot;李四&quot;</span>,<span class="w"> </span>age:<span class="w"> </span><span class="m">21</span><span class="o">}</span>,
+<span class="w">  </span><span class="o">{</span>name:<span class="w"> </span><span class="s2">&quot;王五&quot;</span>,<span class="w"> </span>age:<span class="w"> </span><span class="m">19</span><span class="o">}</span>
+<span class="o">])</span>
+
+<span class="c1"># 查询</span>
+db.student.find<span class="o">({</span>age:<span class="w"> </span><span class="o">{</span><span class="nv">$gte</span>:<span class="w"> </span><span class="m">20</span><span class="o">}})</span>
+db.student.find<span class="o">({}</span>,<span class="w"> </span><span class="o">{</span>name:<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>age:<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>_id:<span class="w"> </span><span class="m">0</span><span class="o">})</span>
+
+<span class="c1"># 更新</span>
+db.student.updateOne<span class="o">(</span>
+<span class="w">  </span><span class="o">{</span>name:<span class="w"> </span><span class="s2">&quot;张三&quot;</span><span class="o">}</span>,
+<span class="w">  </span><span class="o">{</span><span class="nv">$set</span>:<span class="w"> </span><span class="o">{</span>age:<span class="w"> </span><span class="m">21</span><span class="o">}}</span>
+<span class="o">)</span>
+
+<span class="c1"># 删除</span>
+db.student.deleteOne<span class="o">({</span>name:<span class="w"> </span><span class="s2">&quot;李四&quot;</span><span class="o">})</span>
+
+<span class="c1"># 聚合</span>
+db.student.aggregate<span class="o">([</span>
+<span class="w">  </span><span class="o">{</span><span class="nv">$group</span>:<span class="w"> </span><span class="o">{</span>_id:<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$age</span><span class="s2">&quot;</span>,<span class="w"> </span>count:<span class="w"> </span><span class="o">{</span><span class="nv">$sum</span>:<span class="w"> </span><span class="m">1</span><span class="o">}}}</span>,
+<span class="w">  </span><span class="o">{</span><span class="nv">$sort</span>:<span class="w"> </span><span class="o">{</span>count:<span class="w"> </span>-1<span class="o">}}</span>
+<span class="o">])</span>
+</code></pre></div>
+
+<h3 id="744-mongodb">7.4.4 MongoDB 适用与不适用</h3>
+<p>适合：</p>
+<div class="codehilite"><pre><span></span><code>网站实时数据
+缓存层
+JSON/半结构化数据
+商品详情、博客、评论
+水平扩展的集群
+</code></pre></div>
+
+<p>不适合：</p>
+<div class="codehilite"><pre><span></span><code>强事务的银行结算
+复杂多表 JOIN
+高度优化的 BI 报表
+</code></pre></div>
+
+<h3 id="745">7.4.5 和实验二的对应</h3>
+<p>实验二主链路是：</p>
+<div class="codehilite"><pre><span></span><code>MySQL → DataX → HDFS → Hive → Presto
+</code></pre></div>
+
+<p>MongoDB 不在这条链路中，但它是：</p>
+<div class="codehilite"><pre><span></span><code>业务数据/半结构化数据的另一种存储选择
+</code></pre></div>
+
+<p>例如：</p>
+<div class="codehilite"><pre><span></span><code>商品详情、评论、日志 → MongoDB
+订单、支付 → MySQL
+分析结果 → Hive/Presto
+</code></pre></div>
+
+<hr />
+<h2 id="75-neo4j">7.5 图形数据库 Neo4j</h2>
+<h3 id="751">7.5.1 图数据库是什么</h3>
+<p>图数据库不是存图片，而是用图结构存数据：</p>
+<div class="codehilite"><pre><span></span><code>节点 Node
+关系 Relationship
+属性 Property
+</code></pre></div>
+
+<p>示例：</p>
+<div class="codehilite"><pre><span></span><code>张三 --朋友--&gt; 李四
+李四 --购买--&gt; 商品A
+商品A --属于--&gt; 数码
+</code></pre></div>
+
+<p>适合：</p>
+<div class="codehilite"><pre><span></span><code>社交网络
+推荐系统
+知识图谱
+路径分析
+依赖分析
+欺诈检测
+</code></pre></div>
+
+<h3 id="752">7.5.2 属性图模型</h3>
+<p>Neo4j 使用属性图：</p>
+<div class="codehilite"><pre><span></span><code>节点：可以有多个标签（Label）和属性
+关系：有方向、类型、属性
+路径：节点和关系的有序组合
+</code></pre></div>
+
+<p>示例：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="p">(</span><span class="n">p1</span><span class="p">:</span><span class="n">Person</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;张三&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">:</span><span class="w"> </span><span class="m">20</span><span class="p">})</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="p">(</span><span class="n">p2</span><span class="p">:</span><span class="n">Person</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;李四&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">:</span><span class="w"> </span><span class="m">21</span><span class="p">})</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="p">(</span><span class="n">p1</span><span class="p">)</span><span class="o">-[</span><span class="p">:</span><span class="n">FRIEND</span><span class="w"> </span><span class="p">{</span><span class="n">since</span><span class="p">:</span><span class="w"> </span><span class="m">2020</span><span class="p">}</span><span class="o">]-&gt;</span><span class="p">(</span><span class="n">p2</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="753-cypher">7.5.3 Cypher 常用命令</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 创建</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="n">Person</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;王五&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">:</span><span class="w"> </span><span class="m">19</span><span class="p">})</span>
+
+<span class="c1">// 查询</span>
+<span class="k">MATCH</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="n">Person</span><span class="p">)</span>
+<span class="k">RETURN</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">age</span>
+
+<span class="c1">// 按条件</span>
+<span class="k">MATCH</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="n">Person</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;张三&quot;</span><span class="p">})</span>
+<span class="k">RETURN</span><span class="w"> </span><span class="n">p</span>
+
+<span class="c1">// 关系查询</span>
+<span class="k">MATCH</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="n">Person</span><span class="p">)</span><span class="o">-[</span><span class="p">:</span><span class="n">FRIEND</span><span class="o">]-&gt;</span><span class="p">(</span><span class="n">b</span><span class="p">:</span><span class="n">Person</span><span class="p">)</span>
+<span class="k">RETURN</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">name</span>
+
+<span class="c1">// 多跳</span>
+<span class="k">MATCH</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="n">Person</span><span class="p">)</span><span class="o">-[</span><span class="p">:</span><span class="n">FRIEND</span><span class="p">*</span><span class="m">1</span><span class="p">..</span><span class="m">3</span><span class="o">]-&gt;</span><span class="p">(</span><span class="n">b</span><span class="p">:</span><span class="n">Person</span><span class="p">)</span>
+<span class="k">RETURN</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">name</span>
+
+<span class="c1">// 更新</span>
+<span class="k">MATCH</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="n">Person</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;张三&quot;</span><span class="p">})</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">age</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="m">21</span>
+
+<span class="c1">// 删除</span>
+<span class="k">MATCH</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="n">Person</span><span class="w"> </span><span class="p">{</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;王五&quot;</span><span class="p">})</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="n">p</span>
+</code></pre></div>
+
+<h3 id="754-vs">7.5.4 图数据库 vs 关系数据库</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>关系数据库</th>
+<th>图数据库</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关系表示</td>
+<td>外键 + JOIN 表</td>
+<td>原生关系</td>
+</tr>
+<tr>
+<td>多跳查询</td>
+<td>JOIN 多，成本高</td>
+<td>沿关系遍历，快</td>
+</tr>
+<tr>
+<td>数据模型</td>
+<td>固定表结构</td>
+<td>灵活属性图</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>事务型业务</td>
+<td>关系密集、路径分析</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="76">7.6 四种存储方案怎么选</h2>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>首选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事务、订单、支付</td>
+<td>MySQL</td>
+</tr>
+<tr>
+<td>海量文件、离线批处理</td>
+<td>HDFS</td>
+</tr>
+<tr>
+<td>海量稀疏、按 RowKey 随机读写</td>
+<td>HBase</td>
+</tr>
+<tr>
+<td>半结构化文档、JSON</td>
+<td>MongoDB</td>
+</tr>
+<tr>
+<td>社交/推荐/路径/知识图谱</td>
+<td>Neo4j</td>
+</tr>
+<tr>
+<td>缓存、会话、购物车</td>
+<td>Redis</td>
+</tr>
+<tr>
+<td>数据仓库 SQL 分析</td>
+<td>Hive</td>
+</tr>
+<tr>
+<td>跨源低延迟查询</td>
+<td>Presto</td>
+</tr>
+</tbody>
+</table>
+<p>综合选型：</p>
+<div class="codehilite"><pre><span></span><code>先问数据形态：
+  表格/事务 → MySQL
+  文件/日志 → HDFS
+  稀疏宽表 → HBase
+  JSON 文档 → MongoDB
+  关系网络 → Neo4j
+
+再问访问模式：
+  按主键随机读写 → HBase/MongoDB
+  全表扫描分析 → Hive/Presto
+  多跳关系 → Neo4j
+  强事务 → MySQL
+</code></pre></div>
+
+<hr />
+<h2 id="77">7.7 和实验二串起来</h2>
+<p>实验二的数据链路：</p>
+<div class="codehilite"><pre><span></span><code>MySQL（业务库）
+  ↓ DataX
+HDFS（原始/清洗数据）
+  ↓ Hive 建表
+Hive（数据仓库）
+  ↓ Presto
+Presto（查询）
+  ↓
+Metabase（可视化）
+</code></pre></div>
+
+<p>本章知识在链路中的位置：</p>
+<table>
+<thead>
+<tr>
+<th>本章知识</th>
+<th>实验二对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HDFS Block/Replica/NameNode</td>
+<td>数据上传、副本、节点</td>
+</tr>
+<tr>
+<td>HDFS 读写流程</td>
+<td><code>hdfs dfs -put/-cat</code></td>
+</tr>
+<tr>
+<td>Hive 表</td>
+<td>HDFS 目录映射</td>
+</tr>
+<tr>
+<td>DataX</td>
+<td>MySQL → HDFS</td>
+</tr>
+<tr>
+<td>Presto</td>
+<td>查询 Hive</td>
+</tr>
+<tr>
+<td>NoSQL</td>
+<td>MySQL 之外的存储选择</td>
+</tr>
+<tr>
+<td>HBase</td>
+<td>海量稀疏随机读写</td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td>半结构化业务数据</td>
+</tr>
+<tr>
+<td>Neo4j</td>
+<td>关系图谱/推荐</td>
+</tr>
+</tbody>
+</table>
+<p>一句话：</p>
+<div class="codehilite"><pre><span></span><code>HDFS 解决“存得下”
+Hive/Presto 解决“查得动”
+NoSQL 解决“关系型数据库不适合的场景”
+</code></pre></div>
+
+<hr />
+<h2 id="78">7.8 本章速查</h2>
+<div class="codehilite"><pre><span></span><code>HDFS：
+  Block、Replica、NameNode、DataNode、Client
+  一次写入、多次读取
+  适合大文件、离线批处理
+  不适合低延迟、小文件、频繁修改
+
+NoSQL：
+  键值、列族、文档、图
+  灵活 schema、横向扩展、BASE
+
+HBase：
+  RowKey、Column Family、Cell、Timestamp
+  按 RowKey 随机读写
+  基于 HDFS
+
+MongoDB：
+  Database、Collection、Document、BSON
+  JSON 风格、嵌套、聚合
+
+Neo4j：
+  Node、Relationship、Property、Label
+  Cypher
+  多跳关系查询
+
+实验二：
+  MySQL → DataX → HDFS → Hive → Presto
+</code></pre></div>
+
+<hr />
+<h2 id="79">7.9 练习</h2>
+<ol>
+<li>画出一个文件被切成 4 个块、副本数为 3 时，块在 4 个 DataNode 上的可能分布。</li>
+<li>说明 HDFS 为什么不适合大量小文件。</li>
+<li>对比 HBase 和 Hive：同样存一张学生表，查询方式有什么不同？</li>
+<li>用 MongoDB 设计一个“博客 + 评论”文档，评论作为内嵌数组。</li>
+<li>用 Cypher 查询“张三的朋友的朋友”。</li>
+<li>画出实验二的数据链路，并标出 HDFS、Hive、Presto 的位置。</li>
+<li>给出一个场景，说明为什么关系数据库和 NoSQL 需要混合使用。</li>
+</ol>
+    </div>
+    <footer class="note-end">
+      <a class="btn btn-primary" href="index.html#graph">回到知识图谱</a>
+      <a class="btn btn-ghost" href="index.html#notes">浏览其他笔记</a>
+    </footer>
+  </article>
+</div>
+<footer class="site-footer">
+    <div>
+      <strong>PythonStudy · 综合化学习站</strong>
+      <p>把笔记、案例和可以运行的代码放在同一个入口里。</p>
+      <p>本网站由 AI 制作，内容与代码由 Sued 整理。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI 制作</span>
+      <span>FastAPI + Markdown</span>
+      <span>PythonStudy</span>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" data-auth-close aria-label="关闭登录">×</button>
+      <p class="eyebrow">Learning Profile</p>
+      <h2 id="auth-title">登录学习账号</h2>
+      <p class="auth-desc">不同账号的学习进度分别保存在当前浏览器。第一次输入新用户名会创建本地档案。</p>
+      <form id="auth-form" class="auth-form">
+        <label>用户名
+          <input id="auth-username" type="text" maxlength="32" autocomplete="username" placeholder="例如 Sued" required>
+        </label>
+        <label>密码
+          <input id="auth-password" type="password" maxlength="64" autocomplete="current-password" placeholder="至少 4 位" required minlength="4">
+        </label>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">登录 / 创建档案</button>
+      </form>
+      <button class="auth-guest" type="button" data-auth-close>以游客身份继续</button>
+    </section>
+  </div>
+
+  <script src="static/js/app.js?v=20261239"></script>
+  
+<script>
+  // 阅读进度条
+  const bar = document.createElement('div');
+  bar.className = 'reading-progress';
+  document.body.appendChild(bar);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = h > 0 ? (scrollY / h * 100) + '%' : '0%';
+  }, { passive: true });
+
+  // 高亮当前目录
+  const tocLinks = [...document.querySelectorAll('.note-toc a[href^="#"]')]
+    .filter(a => (a.getAttribute('href') || '').length > 1);
+  const headings = tocLinks
+    .map(a => {
+      try { return document.querySelector(a.getAttribute('href')); }
+      catch { return null; }
+    })
+    .filter(Boolean);
+  if (headings.length) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    headings.forEach(h => obs.observe(h));
+  }
+
+  // 目录/正文分隔条
+  const shell = document.querySelector('.note-shell');
+  const resizer = document.getElementById('note-resizer');
+  const toc = document.querySelector('.note-toc');
+  const savedWidth = Number(localStorage.getItem('note-toc-width'));
+  if (savedWidth && shell) shell.style.setProperty('--toc-width', `${savedWidth}px`);
+  if (resizer && shell && toc) {
+    let startX = 0, startWidth = 0, dragging = false;
+    resizer.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startWidth = toc.getBoundingClientRect().width;
+      resizer.setPointerCapture?.(e.pointerId);
+      document.body.classList.add('is-resizing');
+    });
+    resizer.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const next = Math.max(170, Math.min(460, startWidth + e.clientX - startX));
+      shell.style.setProperty('--toc-width', `${next}px`);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('is-resizing');
+      localStorage.setItem('note-toc-width', String(Math.round(toc.getBoundingClientRect().width)));
+    };
+    resizer.addEventListener('pointerup', end);
+    resizer.addEventListener('pointercancel', end);
+  }
+
+  // 笔记内沙盒
+  const sandbox = document.getElementById('note-sandbox');
+  const sandboxFrame = document.getElementById('note-sandbox-frame');
+  const sandboxToggle = document.getElementById('sandbox-toggle');
+  const sandboxClose = document.getElementById('sandbox-close');
+  function openSandbox() {
+    if (!sandboxFrame.getAttribute('src')) sandboxFrame.src = sandboxFrame.dataset.src;
+    document.body.classList.add('sandbox-open');
+    sandboxToggle?.setAttribute('aria-expanded', 'true');
+  }
+  function closeSandbox() {
+    document.body.classList.remove('sandbox-open');
+    sandboxToggle?.setAttribute('aria-expanded', 'false');
+  }
+  sandboxToggle?.addEventListener('click', () => {
+    document.body.classList.contains('sandbox-open') ? closeSandbox() : openSandbox();
+  });
+  sandboxClose?.addEventListener('click', closeSandbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSandbox();
+  });
+</script>
+
+</body>
+</html>

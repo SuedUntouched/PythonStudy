@@ -1,0 +1,7 @@
+{
+  "devices": [
+    {"name": "温度", "value": 26.5, "unit": "℃"},
+    {"name": "压力", "value": 1.2, "unit": "MPa"},
+    {"name": "转速", "value": 1500, "unit": "rpm"}
+  ]
+}

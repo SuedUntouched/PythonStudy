@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 实战组件</title>
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    /* 1. 有线表格 */
+    .table-bordered {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .table-bordered th,
+    .table-bordered td {
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      text-align: left;
+    }
+    .table-bordered thead th {
+      background: #0f172a;
+      color: #fff;
+    }
+    .table-bordered tbody tr:nth-child(even) {
+      background: #f1f5f9;
+    }
+    .table-bordered tbody tr:hover {
+      background: #e0f2fe;
+    }
+
+    /* 2. 卡片 hover */
+    .hover-card {
+      width: 240px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .hover-card:hover,
+    .hover-card.is-hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, .18);
+    }
+
+    /* 3. 按钮 */
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      padding: 9px 18px;
+      border: 1px solid #0f766e;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn--ghost { background: #fff; color: #0f766e; }
+    .btn--disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b; cursor: not-allowed; }
+    .btn--loading::after {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-left: 8px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      vertical-align: -2px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 4. 吸顶导航 */
+    .sticky-demo {
+      height: 230px;
+      overflow-y: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .sticky-demo__head {
+      position: sticky;
+      top: 0;
+      padding: 10px 14px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      z-index: 2;
+    }
+    .sticky-demo__body { padding: 12px 14px; height: 500px; background: repeating-linear-gradient(0deg, #f8fafc, #f8fafc 36px, #eef2f7 36px, #eef2f7 72px); }
+
+    /* 5. 滚动吸附翻页 */
+    .snap-demo {
+      height: 260px;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+    }
+    .snap-page {
+      height: 260px;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .snap-page:nth-child(1) { background: #0f766e; }
+    .snap-page:nth-child(2) { background: #1d4ed8; }
+    .snap-page:nth-child(3) { background: #b45309; }
+    .snap-page small { font-weight: 400; font-size: 13px; opacity: .8; margin-top: 6px; }
+
+    /* 6. 开关 */
+    .switch-input { position: absolute; opacity: 0; pointer-events: none; }
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .switch-track {
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      position: relative;
+      transition: background .2s;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform .2s;
+    }
+    .switch-input:checked + .switch-label .switch-track {
+      background: #0f766e;
+    }
+    .switch-input:checked + .switch-label .switch-track::after {
+      transform: translateX(24px);
+    }
+
+    /* 7. 手风琴 */
+    .accordion {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .accordion details + details { border-top: 1px solid #cbd5e1; }
+    .accordion summary {
+      padding: 12px 14px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .accordion details[open] summary { background: #e0f2fe; }
+    .accordion p { margin: 0; padding: 12px 14px; font-size: 14px; color: #475569; }
+
+    /* 8. 标签页 */
+    .tabs input { position: absolute; opacity: 0; pointer-events: none; }
+    .tabs__nav { display: flex; gap: 4px; border-bottom: 1px solid #cbd5e1; }
+    .tabs__nav label {
+      padding: 9px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #64748b;
+      border-bottom: 2px solid transparent;
+    }
+    .tabs input:checked + label {
+      color: #0f766e;
+      border-bottom-color: #0f766e;
+      font-weight: 700;
+    }
+    .tabs__panel { display: none; padding: 14px 4px; font-size: 14px; }
+    #tab1:checked ~ .tabs__panels #panel1,
+    #tab2:checked ~ .tabs__panels #panel2,
+    #tab3:checked ~ .tabs__panels #panel3 { display: block; }
+
+    /* 9. 模态框 */
+    .dialog-demo {
+      border: 0;
+      border-radius: 14px;
+      padding: 0;
+      width: 360px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, .3);
+    }
+    .dialog-demo::backdrop { background: rgba(15, 23, 42, .45); }
+    .dialog-demo__head { padding: 14px 18px; background: #0f172a; color: #fff; font-weight: 700; }
+    .dialog-demo__body { padding: 18px; font-size: 14px; color: #334155; }
+    .dialog-demo__foot { padding: 0 18px 18px; text-align: right; }
+
+    /* 10. 工具提示 */
+    .tooltip { position: relative; display: inline-block; }
+    .tooltip__text {
+      position: absolute;
+      left: 50%;
+      bottom: 130%;
+      transform: translateX(-50%);
+      padding: 6px 10px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .15s;
+    }
+    .tooltip:hover .tooltip__text,
+    .tooltip.is-open .tooltip__text { opacity: 1; visibility: visible; }
+
+    /* 11. 响应式卡片 */
+    .auto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .auto-grid div {
+      padding: 18px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* 12. 渐变文字 */
+    .gradient-text {
+      font-size: 34px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #0f766e, #2563eb, #db2777);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 13. 骨架屏 */
+    .skeleton { display: flex; gap: 12px; align-items: center; }
+    .skeleton__avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    .skeleton__lines { flex: 1; }
+    .skeleton__line {
+      height: 12px; margin: 8px 0; border-radius: 6px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    .skeleton__line--short { width: 60%; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* 14. 时间线 */
+    .timeline { border-left: 3px solid #0f766e; padding-left: 18px; }
+    .timeline__item { position: relative; margin-bottom: 16px; }
+    .timeline__item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0f766e;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #0f766e;
+    }
+    .timeline__item strong { display: block; font-size: 14px; }
+    .timeline__item span { color: #64748b; font-size: 12px; }
+
+    /* 15. 通知 */
+    .toast {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 320px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #16a34a;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, .15);
+      font-size: 14px;
+    }
+    .toast strong { display: block; font-size: 14px; }
+    .toast span { color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<section class="demo-block" id="comp-table">
+  <h2 class="demo-title">有线表格 + 斑马纹 + 悬停</h2>
+  <p class="demo-desc">border-collapse 合并边框，th/td 加 border，nth-child(even) 做斑马纹，tr:hover 高亮。</p>
+  <table class="table-bordered">
+    <thead><tr><th>设备</th><th>数值</th><th>单位</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>温度</td><td>26.5</td><td>℃</td><td>正常</td></tr>
+      <tr><td>压力</td><td>1.20</td><td>MPa</td><td>正常</td></tr>
+      <tr><td>转速</td><td>1500</td><td>rpm</td><td>正常</td></tr>
+      <tr><td>振动</td><td>2.1</td><td>mm/s</td><td>告警</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="demo-block" id="comp-card-hover">
+  <h2 class="demo-title">卡片悬停抬升</h2>
+  <p class="demo-desc">transition 让 transform 和 box-shadow 平滑变化；右边是模拟 hover 状态。</p>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;">
+    <div class="hover-card"><strong>正常状态</strong><p>鼠标移上来会抬升。</p></div>
+    <div class="hover-card is-hover"><strong>悬停状态</strong><p>translateY(-6px) + 大阴影。</p></div>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-buttons">
+  <h2 class="demo-title">按钮的四种状态</h2>
+  <p class="demo-desc">主按钮、幽灵按钮、禁用按钮、加载按钮（::after 画旋转圈）。</p>
+  <div class="btn-row">
+    <button class="btn">主按钮</button>
+    <button class="btn btn--ghost">幽灵按钮</button>
+    <button class="btn btn--disabled" disabled>禁用</button>
+    <button class="btn btn--loading">提交中</button>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-sticky">
+  <h2 class="demo-title">sticky 吸顶导航</h2>
+  <p class="demo-desc">在下面的小滚动区域里滚动，顶部黑色导航会吸顶。</p>
+  <div class="sticky-demo">
+    <div class="sticky-demo__head">吸顶导航（滚动时始终在顶部）</div>
+    <div class="sticky-demo__body"></div>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-snap">
+  <h2 class="demo-title">滚动吸附翻页 scroll-snap</h2>
+  <p class="demo-desc">容器 scroll-snap-type: y mandatory；每一页 scroll-snap-align: start。滚动会一页一页吸附。</p>
+  <div class="snap-demo">
+    <div class="snap-page">第 1 页<small>滚动到下一页会吸附</small></div>
+    <div class="snap-page">第 2 页<small>scroll-snap-align: start</small></div>
+    <div class="snap-page">第 3 页<small>适合做全屏翻页</small></div>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-switch">
+  <h2 class="demo-title">纯 CSS 开关</h2>
+  <p class="demo-desc">checkbox 隐藏，:checked 时改轨道颜色和小球位置。</p>
+  <input type="checkbox" id="sw1" class="switch-input" checked>
+  <label for="sw1" class="switch-label">
+    <span class="switch-track"></span>
+    <span>启用告警</span>
+  </label>
+</section>
+
+<section class="demo-block" id="comp-accordion">
+  <h2 class="demo-title">手风琴 details / summary</h2>
+  <p class="demo-desc">不用 JS，details[open] 控制展开状态，summary 是标题。</p>
+  <div class="accordion">
+    <details open>
+      <summary>什么是 OPC UA？</summary>
+      <p>一种工业通信协议，客户端按 NodeId 读写服务器上的节点。</p>
+    </details>
+    <details>
+      <summary>为什么要写网页？</summary>
+      <p>浏览器不用安装客户端，手机、平板、大屏都能看。</p>
+    </details>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-tabs">
+  <h2 class="demo-title">纯 CSS 标签页</h2>
+  <p class="demo-desc">radio + :checked 控制显示哪个面板，不需要 JS。</p>
+  <div class="tabs">
+    <input type="radio" name="tab" id="tab1" checked>
+    <input type="radio" name="tab" id="tab2">
+    <input type="radio" name="tab" id="tab3">
+    <div class="tabs__nav">
+      <label for="tab1">实时数据</label>
+      <label for="tab2">历史趋势</label>
+      <label for="tab3">告警记录</label>
+    </div>
+    <div class="tabs__panels">
+      <div class="tabs__panel" id="panel1">当前温度 26.5 ℃，压力 1.20 MPa。</div>
+      <div class="tabs__panel" id="panel2">最近 24 小时温度整体平稳。</div>
+      <div class="tabs__panel" id="panel3">暂无未处理告警。</div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-dialog">
+  <h2 class="demo-title">模态框 dialog</h2>
+  <p class="demo-desc">原生 dialog + ::backdrop，打开时背景变暗。</p>
+  <dialog class="dialog-demo" open>
+    <div class="dialog-demo__head">确认下发？</div>
+    <div class="dialog-demo__body">即将把 X 速度设置为 3.6 m/s，请确认设备处于安全状态。</div>
+    <div class="dialog-demo__foot"><button class="btn">确认</button></div>
+  </dialog>
+</section>
+
+<section class="demo-block" id="comp-tooltip">
+  <h2 class="demo-title">工具提示 tooltip</h2>
+  <p class="demo-desc">默认隐藏，hover 或加 .is-open 时显示；用 absolute 定位在文字上方。</p>
+  <p>把鼠标移到 <span class="tooltip is-open">“告警阈值”<span class="tooltip__text">超过 29.5 ℃ 触发告警</span></span> 上看看。</p>
+</section>
+
+<section class="demo-block" id="comp-responsive">
+  <h2 class="demo-title">响应式卡片 auto-fit</h2>
+  <p class="demo-desc">repeat(auto-fit, minmax(160px, 1fr))：宽度够就多列，不够就自动换行。</p>
+  <div class="auto-grid">
+    <div>温度</div><div>压力</div><div>转速</div><div>振动</div><div>电流</div>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-text">
+  <h2 class="demo-title">渐变文字</h2>
+  <p class="demo-desc">background-clip: text + color: transparent，把背景裁进文字。</p>
+  <p class="gradient-text">OPC 监控平台</p>
+</section>
+
+<section class="demo-block" id="comp-skeleton">
+  <h2 class="demo-title">骨架屏 loading</h2>
+  <p class="demo-desc">渐变背景 + background-position 动画，做出“加载中”的微光效果。</p>
+  <div class="skeleton">
+    <div class="skeleton__avatar"></div>
+    <div class="skeleton__lines">
+      <div class="skeleton__line"></div>
+      <div class="skeleton__line skeleton__line--short"></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-timeline">
+  <h2 class="demo-title">时间线</h2>
+  <p class="demo-desc">左侧边框 + 绝对定位圆点，适合展示告警/操作记录。</p>
+  <div class="timeline">
+    <div class="timeline__item"><strong>21:00 采集启动</strong><span>9 个节点全部 Good</span></div>
+    <div class="timeline__item"><strong>21:05 温度告警</strong><span>温度 30.2 ℃，超过阈值</span></div>
+    <div class="timeline__item"><strong>21:08 恢复</strong><span>温度回落到 28.6 ℃</span></div>
+  </div>
+</section>
+
+<section class="demo-block" id="comp-toast">
+  <h2 class="demo-title">通知 toast</h2>
+  <p class="demo-desc">左侧色条 + 阴影 + 圆角，固定在页面角落（这里用普通布局展示）。</p>
+  <div class="toast">
+    <div>
+      <strong>下发成功</strong>
+      <span>X 速度已设置为 3.6 m/s</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

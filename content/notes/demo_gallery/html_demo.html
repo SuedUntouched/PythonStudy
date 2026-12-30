@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML 示例</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<section class="demo-block" id="demo-headings">
+  <h2 class="demo-title">标题 h1 / h2 / h3</h2>
+  <p class="demo-desc">数字越小，字号越大，层级越高。一个页面通常只用一个 h1。</p>
+  <h1>h1 一级标题</h1>
+  <h2>h2 二级标题</h2>
+  <h3>h3 三级标题</h3>
+</section>
+
+<section class="demo-block" id="demo-text">
+  <h2 class="demo-title">段落与行内标签</h2>
+  <p class="demo-desc">p 是段落；strong 加粗强调，em 斜体强调，mark 高亮，code 行内代码。</p>
+  <p>这是一段普通文字，浏览器会自动换行。HTML 只负责结构，颜色和字号由 CSS 决定。</p>
+  <p><strong>重要：</strong>请先断电。 <em>注意：</em>这是可选项。 <mark>高亮</mark> <code>pip install fastapi</code></p>
+</section>
+
+<section class="demo-block" id="demo-list">
+  <h2 class="demo-title">列表 ul / ol / dl</h2>
+  <p class="demo-desc">ul 无序（圆点），ol 有序（数字），dl 是“术语 + 描述”。</p>
+  <ul class="demo-list">
+    <li>温度传感器</li>
+    <li>压力传感器</li>
+    <li>电机转速</li>
+  </ul>
+  <ol class="demo-list">
+    <li>连接设备</li>
+    <li>读取数据</li>
+    <li>写入数据库</li>
+  </ol>
+  <dl class="demo-list">
+    <dt>温度</dt><dd>26.5 ℃</dd>
+    <dt>压力</dt><dd>1.20 MPa</dd>
+  </dl>
+</section>
+
+<section class="demo-block" id="demo-table">
+  <h2 class="demo-title">表格 table</h2>
+  <p class="demo-desc">thead 表头、tbody 表体、th 表头单元格、td 普通单元格。</p>
+  <table class="demo-table">
+    <thead>
+      <tr><th>设备</th><th>数值</th><th>单位</th><th>状态</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>温度</td><td>26.5</td><td>℃</td><td>正常</td></tr>
+      <tr><td>压力</td><td>1.20</td><td>MPa</td><td>正常</td></tr>
+      <tr><td>转速</td><td>1500</td><td>rpm</td><td>正常</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="demo-block" id="demo-form">
+  <h2 class="demo-title">表单 form</h2>
+  <p class="demo-desc">label 的 for 对应 input 的 id；name 是提交给后端的字段名。</p>
+  <form class="demo-form" onsubmit="return false;">
+    <label for="device">设备</label>
+    <input id="device" name="device" type="text" placeholder="例如：温度">
+    <label for="value">设定值</label>
+    <input id="value" name="value" type="number" min="0" max="100" value="30">
+    <select name="line">
+      <option>A 线</option>
+      <option>B 线</option>
+    </select>
+    <textarea name="note" rows="2" cols="20" placeholder="备注"></textarea>
+    <button type="submit">提交</button>
+  </form>
+</section>
+
+<section class="demo-block" id="demo-image">
+  <h2 class="demo-title">图片 img / figure</h2>
+  <p class="demo-desc">src 是图片地址，alt 是加载失败时的替代文字，figure + figcaption 是图文组合。</p>
+  <div class="demo-img-row">
+    <img src="images/logo.png" alt="公司 Logo" width="180">
+    <figure>
+      <img src="images/chart.png" alt="温度趋势图" width="360">
+      <figcaption>图 1：最近 24 小时温度</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="demo-block" id="demo-semantic">
+  <h2 class="demo-title">语义化标签</h2>
+  <p class="demo-desc">header / nav / main / footer 让结构更清晰，读屏软件也能理解。</p>
+  <div class="demo-semantic">
+    <header><strong>设备监控平台</strong></header>
+    <nav>首页　|　数据　|　设置</nav>
+    <main>这里是 main，页面唯一的主要内容。</main>
+    <footer>© 2026 示例页脚</footer>
+  </div>
+</section>
+
+</body>
+</html>

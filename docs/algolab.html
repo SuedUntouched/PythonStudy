@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonStudy 综合化学习站：知识图谱、Markdown 笔记、案例与代码沙盒">
+  <title>算法可视化实验室 · PythonStudy</title>
+  <link rel="stylesheet" href="static/css/app.css?v=20261239">
+  <link rel="stylesheet" href="static/css/algolab.css?v=20261237">
+</head>
+<body class="algolab-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PS</span>
+      <span class="brand-text">
+        <strong>PythonStudy</strong>
+        <small>综合化学习站</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">学习 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="index.html#graph">知识图谱</a>
+          <a href="index.html#notes">全部笔记</a>
+          <a href="index.html#cases">案例</a>
+          <a href="progress.html">学习进度</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">实验室 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="weblab.html">Web 综合实验室</a>
+          <a href="algolab.html">算法实验室</a>
+          <a href="dslab.html">数据结构实验室</a>
+          <a href="gitlab.html">Git 工作流</a>
+          <a href="asynclab.html">异步 / OPC UA</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">工具 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="editor.html">代码沙盒</a>
+          <a class="nav-external" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">虚拟实验 ↗</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-account">
+      <button class="account-btn" id="login-entry" type="button" data-login-open>登录</button>
+      <div class="account-chip" id="account-chip" hidden>
+        <span class="account-dot"></span>
+        <b id="account-name">Sued</b>
+        <button id="logout-entry" type="button">退出</button>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="打开导航">☰</button>
+  </header>
+
+  
+<section class="algo-hero">
+  <div>
+    <p class="eyebrow">ALGORITHM LAB · 第 3–5 章</p>
+    <h1>算法可视化<br><em>一步一步看懂它。</em></h1>
+    <p>把统计、机器学习、深度学习里的算法拆成“下一步做什么”。点“下一步”推进，公式、图形和代码一起变化。</p>
+  </div>
+  <div class="algo-hero-stats">
+    <div><b>11</b><span>个算法</span></div>
+    <div><b>3</b><span>大章节</span></div>
+    <div><b>1</b><span>步进式推演</span></div>
+  </div>
+</section>
+
+<div class="algo-shell">
+  <aside class="algo-rail">
+    <div class="rail-title"><span>ALGORITHMS</span><b>选择算法</b></div>
+    <nav class="algo-tabs">
+      <button class="algo-tab is-active" data-algo="stats" type="button"><b>01</b><span>描述统计</span><small>均值 / 方差 / 箱线图</small></button>
+      <button class="algo-tab" data-algo="regression" type="button"><b>02</b><span>线性回归</span><small>最小二乘</small></button>
+      <button class="algo-tab" data-algo="logistic" type="button"><b>03</b><span>逻辑回归</span><small>Sigmoid / 分类</small></button>
+      <button class="algo-tab" data-algo="knn" type="button"><b>04</b><span>KNN</span><small>距离 / 投票</small></button>
+      <button class="algo-tab" data-algo="bayes" type="button"><b>05</b><span>朴素贝叶斯</span><small>先验 / 似然 / 后验</small></button>
+      <button class="algo-tab" data-algo="tree" type="button"><b>06</b><span>决策树</span><small>熵 / 信息增益</small></button>
+      <button class="algo-tab" data-algo="kmeans" type="button"><b>07</b><span>K-means</span><small>分配 / 更新质心</small></button>
+      <button class="algo-tab" data-algo="perceptron" type="button"><b>08</b><span>感知机</span><small>错误驱动更新</small></button>
+      <button class="algo-tab" data-algo="bp" type="button"><b>09</b><span>BP 神经网络</span><small>前向 / 反向传播</small></button>
+      <button class="algo-tab" data-algo="cnn" type="button"><b>10</b><span>CNN 卷积</span><small>卷积核滑窗</small></button>
+      <button class="algo-tab" data-algo="rnn" type="button"><b>11</b><span>RNN</span><small>隐藏状态传递</small></button>
+    </nav>
+    <div class="rail-tip">
+      <b>操作</b>
+      <p>点“下一步”手动推进；也可以点“自动播放”看完整过程。每一步都对应一段公式和代码。</p>
+      <a href="index.html#notes">回到全部笔记 →</a>
+    </div>
+  </aside>
+
+  <main class="algo-main">
+    <header class="algo-head">
+      <div>
+        <p class="eyebrow" id="algo-kicker">CHAPTER 03 · 统计分析</p>
+        <h2 id="algo-title">描述统计</h2>
+        <p id="algo-intro">从一组数据中提取中心、离散程度和分布形状。</p>
+      </div>
+      <a class="btn btn-small btn-ghost" id="algo-note-link" href="note-stats.html">打开对应笔记 ↗</a>
+    </header>
+
+    <div class="algo-work">
+      <div class="algo-visual" id="algo-visual"></div>
+      <aside class="algo-stepbox">
+        <div class="step-counter"><span id="algo-step-count">STEP 1 / 5</span><span id="algo-step-total">5 steps</span></div>
+        <div class="step-progress" id="algo-progress"></div>
+        <h3 id="algo-step-title">收集样本</h3>
+        <p id="algo-step-desc"></p>
+        <div class="formula-card">
+          <span class="eyebrow">FORMULA / 原理</span>
+          <div id="algo-formula"></div>
+        </div>
+        <div class="algo-controls">
+          <button class="btn btn-small btn-ghost" id="algo-prev" type="button">← 上一步</button>
+          <button class="btn btn-small btn-primary" id="algo-next" type="button">下一步 →</button>
+          <button class="btn btn-small btn-ghost" id="algo-play" type="button">▶ 自动</button>
+          <button class="btn btn-small btn-ghost" id="algo-reset" type="button">重置</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="algo-bottom">
+      <div class="algo-code-card">
+        <div class="mini-head"><span>CODE / 伪代码</span><span id="algo-code-step">step 1</span></div>
+        <pre id="algo-code"></pre>
+      </div>
+      <div class="algo-note-card">
+        <div class="mini-head"><span>WHY / 这一步在做什么</span></div>
+        <div id="algo-notes"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+  <footer class="site-footer">
+    <div>
+      <strong>PythonStudy · 综合化学习站</strong>
+      <p>把笔记、案例和可以运行的代码放在同一个入口里。</p>
+      <p>本网站由 AI 制作，内容与代码由 Sued 整理。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI 制作</span>
+      <span>FastAPI + Markdown</span>
+      <span>PythonStudy</span>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" data-auth-close aria-label="关闭登录">×</button>
+      <p class="eyebrow">Learning Profile</p>
+      <h2 id="auth-title">登录学习账号</h2>
+      <p class="auth-desc">不同账号的学习进度分别保存在当前浏览器。第一次输入新用户名会创建本地档案。</p>
+      <form id="auth-form" class="auth-form">
+        <label>用户名
+          <input id="auth-username" type="text" maxlength="32" autocomplete="username" placeholder="例如 Sued" required>
+        </label>
+        <label>密码
+          <input id="auth-password" type="password" maxlength="64" autocomplete="current-password" placeholder="至少 4 位" required minlength="4">
+        </label>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">登录 / 创建档案</button>
+      </form>
+      <button class="auth-guest" type="button" data-auth-close>以游客身份继续</button>
+    </section>
+  </div>
+
+  <script src="static/js/app.js?v=20261239"></script>
+  <script src="static/js/algolab.js"></script>
+</body>
+</html>

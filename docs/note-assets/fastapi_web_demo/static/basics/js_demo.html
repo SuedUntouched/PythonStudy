@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript 基础示例</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 60px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 30px; }
+    .muted { color: #64748b; font-size: 14px; }
+    .panel {
+      margin-top: 20px;
+      padding: 20px 22px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 17px; }
+    button {
+      padding: 8px 18px;
+      color: #fff;
+      background: #0f766e;
+      border: 0;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #0d5f59; }
+    input {
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: #0f766e; }
+    #count { font-size: 36px; font-weight: 700; color: #0f766e; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { color: #64748b; font-size: 12px; text-transform: uppercase; }
+    pre {
+      margin: 12px 0 0;
+      padding: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>JavaScript 基础示例</h1>
+    <p class="muted">DOM 操作 / 事件监听 / fetch 请求 / JSON 渲染</p>
+
+    <!-- 示例 1：点击按钮，计数器 +1 -->
+    <section class="panel">
+      <h2>1. 事件监听：点击计数</h2>
+      <p>当前计数：<span id="count">0</span></p>
+      <button id="count-btn" type="button">点我 +1</button>
+    </section>
+
+    <!-- 示例 2：读取输入框内容并拼接文本 -->
+    <section class="panel">
+      <h2>2. 读取输入并更新页面</h2>
+      <div class="row">
+        <input id="name-input" type="text" placeholder="请输入你的名字">
+        <button id="greet-btn" type="button">打招呼</button>
+      </div>
+      <p id="greeting" class="muted">等待输入…</p>
+    </section>
+
+    <!-- 示例 3：调用 FastAPI 接口并渲染表格 -->
+    <section class="panel">
+      <h2>3. fetch 调用后端接口</h2>
+      <p class="muted">数据来自 <code>GET /api/status</code>，每 3 秒自动刷新。</p>
+      <table>
+        <thead>
+          <tr><th>设备</th><th>数值</th><th>单位</th><th>状态</th></tr>
+        </thead>
+        <tbody id="device-body">
+          <tr><td colspan="4" class="muted">加载中…</td></tr>
+        </tbody>
+      </table>
+      <pre id="raw-json">{}</pre>
+    </section>
+  </div>
+
+  <script>
+    // =====================================================================
+    // 1. 事件监听：把函数绑定到按钮的 click 事件
+    // =====================================================================
+    let count = 0;
+    const countEl = document.getElementById("count");
+
+    document.getElementById("count-btn").addEventListener("click", () => {
+      count += 1;                 // 修改变量
+      countEl.textContent = count; // 修改 DOM 文本
+    });
+
+    // =====================================================================
+    // 2. 读取 input 的值，写入另一个元素
+    // =====================================================================
+    document.getElementById("greet-btn").addEventListener("click", () => {
+      const name = document.getElementById("name-input").value.trim();
+      const greeting = document.getElementById("greeting");
+      greeting.textContent = name
+        ? `你好，${name}！欢迎使用设备监控平台。`
+        : "请先输入名字。";
+    });
+
+    // =====================================================================
+    // 3. fetch：请求 JSON，然后把数组渲染成表格
+    // =====================================================================
+    async function loadDevices() {
+      const response = await fetch("/api/status");   // 发 HTTP GET
+      const data = await response.json();            // 解析 JSON
+      const tbody = document.getElementById("device-body");
+
+      tbody.innerHTML = data.devices.map((device) => `
+        <tr>
+          <td>${device.name}</td>
+          <td>${device.value}</td>
+          <td>${device.unit}</td>
+          <td>${device.status === "normal" ? "正常" : "告警"}</td>
+        </tr>
+      `).join("");
+
+      // 把原始 JSON 也展示出来，方便对照接口返回结构
+      document.getElementById("raw-json").textContent =
+        JSON.stringify(data, null, 2);
+    }
+
+    loadDevices();                    // 页面打开先加载一次
+    setInterval(loadDevices, 3000);   // 每 3 秒刷新
+  </script>
+</body>
+</html>

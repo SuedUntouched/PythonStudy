@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}学习进度 · PythonStudy{% endblock %}
+{% block body_class %}progress-page{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/progress.css?v=20261231">
+{% endblock %}
+
+{% block content %}
+<section class="progress-hero">
+  <div>
+    <p class="eyebrow">Learning Progress · 学习进度</p>
+    <h1>把知识图谱<br><em>走成一条升级路线。</em></h1>
+    <p class="progress-lead">
+      每个能力维度按权重分配学分，总分 100。选一个学习程度，系统会自动折算当前分数和等级。
+      进度保存在当前浏览器，不会影响笔记和代码。
+    </p>
+  </div>
+  <div class="score-panel">
+    <div class="score-ring" id="score-ring" style="--pct:0">
+      <div>
+        <strong id="score-value">0.0</strong>
+        <span>/ 100</span>
+      </div>
+    </div>
+    <div class="rank-line">
+      <span class="rank-icon" id="rank-icon">🥉</span>
+      <div>
+        <b id="rank-name">Python 青铜</b>
+        <small id="rank-next">再得 20.0 分升白银</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="progress-dashboard">
+  <div class="progress-bar-wrap">
+    <div class="progress-bar"><i id="progress-bar"></i></div>
+    <div class="progress-meta">
+      <span id="progress-summary">0 / 7 个能力维度开始学习</span>
+      <span>总分 100</span>
+    </div>
+  </div>
+  <div class="progress-actions">
+    <span class="progress-save-hint">✓ 自动保存在本浏览器</span>
+    <button class="btn btn-ghost btn-small" type="button" id="progress-reset">重置进度</button>
+  </div>
+</section>
+
+<div class="progress-user-hint" id="progress-login-hint">
+  <span>当前使用游客进度。登录后，每个账号的学习进度会分别保存在当前浏览器。</span>
+  <button class="btn btn-small btn-ghost" type="button" data-login-open>登录 / 注册学习档案</button>
+</div>
+
+<section class="radar-section" aria-label="能力雷达图">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Capability Radar</p>
+      <h2>能力雷达</h2>
+      <p>蓝绿线是你的当前水平，灰色为普通学生参考基线，金色为行业大师参考基线。调整下方能力档位，雷达会实时变化。</p>
+    </div>
+    <span class="rank-total">当前水平 · 普通学生 · 行业大师</span>
+  </div>
+  <div class="radar-layout">
+    <div class="radar-chart" id="radar-chart" role="img" aria-label="能力雷达图"></div>
+    <div class="radar-side">
+      <div class="radar-legend">
+        <span><i class="radar-dot current"></i>我的当前水平</span>
+        <span><i class="radar-dot student"></i>普通学生基线</span>
+        <span><i class="radar-dot master"></i>行业大师基线</span>
+      </div>
+      <p class="radar-hint">
+        “当前水平”按本页 7 个能力维度的档位换算：<br>
+        一窍不通 0% · 初窥门径 30% · 炉火纯青 70% · 登堂入室 100%。<br>
+        普通学生 / 行业大师为经验示意，不是客观考试分数，可用来找差距。
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="progress-groups">
+  {% for group in groups %}
+  <section class="progress-group" data-group="{{ group.id }}" data-credit="{{ group.credit }}">
+    <div class="progress-group-head">
+      <div class="progress-group-title">
+        <h2>{{ group.name }}</h2>
+        <p>{{ group.sub }}</p>
+      </div>
+      <div class="group-score">
+        <b data-group-score>0.0</b>
+        <small>/ {{ group.credit }} 学分</small>
+        {% if group.note %}<a href="/note/{{ group.note }}">打开笔记 →</a>{% endif %}
+      </div>
+    </div>
+    <div class="progress-subgrid">
+      {% for module in group.children %}
+      <article class="progress-module progress-submodule" data-module="{{ module.id }}" data-parent="{{ group.id }}">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:{{ group.color }}"></span>
+          <div>
+            <h3>{{ module.name }}</h3>
+            <small>{{ module.sub }}</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<section class="rank-ladder">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Rank Ladder</p>
+      <h2>等级阶梯</h2>
+    </div>
+    <span class="rank-total">学分总分 100</span>
+  </div>
+  <div class="rank-list">
+    {% for rank in ranks %}
+    <div class="rank-item" data-rank-score="{{ rank.score }}">
+      <span>{{ rank.icon }}</span>
+      <b>{{ rank.name }}</b>
+      <small>{{ rank.score }} 分</small>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<script id="rank-data" type="application/json">{{ ranks | tojson }}</script>
+<script id="radar-data" type="application/json">{{ radar | tojson }}</script>
+<script id="default-progress" type="application/json">{{ defaults | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/progress.js?v=20261239"></script>
+{% endblock %}

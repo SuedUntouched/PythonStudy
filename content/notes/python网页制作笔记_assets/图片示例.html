@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图片与媒体示例</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 60px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; }
+    .muted { color: #64748b; font-size: 14px; }
+    .panel {
+      margin-top: 20px;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 17px; }
+    img { max-width: 100%; height: auto; border-radius: 8px; }
+    figure { margin: 0; }
+    figcaption { margin-top: 8px; color: #64748b; font-size: 13px; }
+    .bg-demo {
+      height: 180px;
+      border-radius: 10px;
+      background-image: url("images/bg.png");
+      background-size: cover;
+      background-position: center;
+      border: 1px solid #e2e8f0;
+    }
+    code {
+      padding: 2px 6px;
+      background: #e2e8f0;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>图片与媒体示例</h1>
+    <p class="muted">
+      这个文件和 <code>images/</code>、<code>media/</code> 在同一个目录。
+      双击打开即可看到图片；如果图片不显示，说明路径或文件位置不对。
+    </p>
+
+    <section class="panel">
+      <h2>1. 普通图片</h2>
+      <img src="images/logo.png" alt="公司 Logo" width="200" height="80">
+      <p class="muted">代码：<code>&lt;img src="images/logo.png" alt="公司 Logo"&gt;</code></p>
+    </section>
+
+    <section class="panel">
+      <h2>2. 图文组合</h2>
+      <figure>
+        <img src="images/chart.png" alt="温度趋势图">
+        <figcaption>图 1：最近 24 小时温度（示例图片）</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel">
+      <h2>3. 响应式图片 picture</h2>
+      <picture>
+        <source media="(min-width: 800px)" srcset="images/big.jpg">
+        <source media="(min-width: 400px)" srcset="images/mid.jpg">
+        <img src="images/small.jpg" alt="示例图片">
+      </picture>
+      <p class="muted">缩小/放大浏览器窗口，会切换不同尺寸的图片。</p>
+    </section>
+
+    <section class="panel">
+      <h2>4. CSS 背景图</h2>
+      <div class="bg-demo"></div>
+      <p class="muted">代码：<code>background-image: url("images/bg.png");</code></p>
+    </section>
+
+    <section class="panel">
+      <h2>5. 音频与视频</h2>
+      <audio controls src="media/bell.wav"></audio>
+      <p class="muted">1 秒提示音，文件在 <code>media/bell.wav</code>。</p>
+
+      <video controls width="480" poster="images/cover.jpg" muted>
+        <source src="media/demo.mp4" type="video/mp4">
+        你的浏览器不支持 video。
+      </video>
+      <p class="muted">
+        视频源 <code>media/demo.mp4</code> 需要自己放一个 mp4；
+        没有视频时，封面 <code>images/cover.jpg</code> 仍然会显示。
+      </p>
+    </section>
+  </div>
+</body>
+</html>

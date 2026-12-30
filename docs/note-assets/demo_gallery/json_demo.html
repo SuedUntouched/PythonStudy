@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON 示例</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<section class="demo-block" id="json-parse">
+  <h2 class="demo-title">JSON.parse：字符串 → 对象</h2>
+  <p class="demo-desc">把一段 JSON 文本解析成 JavaScript 对象，然后读取字段。</p>
+  <pre class="demo-output" id="parse-output"></pre>
+</section>
+
+<section class="demo-block" id="json-stringify">
+  <h2 class="demo-title">JSON.stringify：对象 → 字符串</h2>
+  <p class="demo-desc">第三个参数 2 表示缩进 2 个空格，便于阅读。</p>
+  <pre class="demo-output" id="stringify-output"></pre>
+</section>
+
+<section class="demo-block" id="json-error">
+  <h2 class="demo-title">解析失败：try / catch</h2>
+  <p class="demo-desc">JSON 写错时 JSON.parse 会抛异常，必须用 try/catch 接住。</p>
+  <pre class="demo-output" id="error-output"></pre>
+</section>
+
+<script>
+  // 1. 解析
+  const text = '{"name":"张三","age":18,"tags":["python","web"]}';
+  const obj = JSON.parse(text);
+
+  document.getElementById("parse-output").textContent =
+    `原始文本:\n${text}\n\n` +
+    `obj.name = ${obj.name}\n` +
+    `obj.age = ${obj.age}\n` +
+    `obj.tags[0] = ${obj.tags[0]}`;
+
+  // 2. 序列化
+  const device = { name: "温度", value: 26.5, unit: "℃" };
+  document.getElementById("stringify-output").textContent =
+    JSON.stringify(device, null, 2);
+
+  // 3. 错误处理
+  const bad = '{"name": "张三",}';
+  try {
+    JSON.parse(bad);
+    document.getElementById("error-output").textContent = "竟然解析成功了";
+  } catch (error) {
+    document.getElementById("error-output").textContent =
+      `解析失败：${error.name}\n${error.message}`;
+  }
+</script>
+</body>
+</html>

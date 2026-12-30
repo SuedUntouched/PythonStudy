@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonStudy 综合化学习站：知识图谱、Markdown 笔记、案例与代码沙盒">
+  <title>请求旅程实验室 · PythonStudy</title>
+  <link rel="stylesheet" href="static/css/app.css?v=20261239">
+  <link rel="stylesheet" href="static/css/request.css?v=20261237">
+</head>
+<body class="request-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PS</span>
+      <span class="brand-text">
+        <strong>PythonStudy</strong>
+        <small>综合化学习站</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">学习 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="index.html#graph">知识图谱</a>
+          <a href="index.html#notes">全部笔记</a>
+          <a href="index.html#cases">案例</a>
+          <a href="progress.html">学习进度</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">实验室 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="weblab.html">Web 综合实验室</a>
+          <a href="algolab.html">算法实验室</a>
+          <a href="dslab.html">数据结构实验室</a>
+          <a href="gitlab.html">Git 工作流</a>
+          <a href="asynclab.html">异步 / OPC UA</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">工具 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="editor.html">代码沙盒</a>
+          <a class="nav-external" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">虚拟实验 ↗</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-account">
+      <button class="account-btn" id="login-entry" type="button" data-login-open>登录</button>
+      <div class="account-chip" id="account-chip" hidden>
+        <span class="account-dot"></span>
+        <b id="account-name">Sued</b>
+        <button id="logout-entry" type="button">退出</button>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="打开导航">☰</button>
+  </header>
+
+  
+<section class="request-hero">
+  <div>
+    <a class="back-link" href="weblab.html">← 返回 Web 实验室</a>
+    <p class="eyebrow">REQUEST JOURNEY · FETCH → RESPONSE</p>
+    <h1>一次请求，<br><em>到底经过了什么？</em></h1>
+    <p>从浏览器里的 <code>fetch()</code> 开始，经过 Request、事件循环、FastAPI、Pydantic，最后变成页面上的文字。点下一步，数据包会真的走一步。</p>
+  </div>
+  <div class="request-hero-badge"><b>9</b><span>个阶段</span><small>手动推进</small></div>
+</section>
+
+<div class="request-shell">
+  <main class="request-main">
+    <div class="request-toolbar">
+      <div class="request-step-info">
+        <span class="eyebrow" id="rj-kicker">STAGE 01</span>
+        <b id="rj-count">1 / 9</b>
+      </div>
+      <div class="request-actions">
+        <button class="btn btn-small btn-ghost" id="rj-prev" type="button">← 上一步</button>
+        <button class="btn btn-primary" id="rj-next" type="button">下一步 →</button>
+        <button class="btn btn-small btn-ghost" id="rj-play" type="button">▶ 自动播放</button>
+        <button class="btn btn-small btn-ghost" id="rj-reset" type="button">重置</button>
+      </div>
+    </div>
+
+    <div class="request-diagram" id="request-diagram">
+      <div class="request-zone zone-browser"><span>BROWSER</span></div>
+      <div class="request-zone zone-network"><span>NETWORK / EVENT LOOP</span></div>
+      <div class="request-zone zone-server"><span>FASTAPI SERVER</span></div>
+
+      <div class="request-track">
+        <div class="request-node" data-rj-stage="0"><i>01</i><b>fetch()</b><small>JavaScript 调用</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="1"><i>02</i><b>Request</b><small>method / url / body</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="2"><i>03</i><b>Event Loop</b><small>异步等待</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="3"><i>04</i><b>FastAPI</b><small>路由匹配</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="4"><i>05</i><b>Pydantic</b><small>参数校验</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="5"><i>06</i><b>Handler</b><small>业务处理</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="6"><i>07</i><b>Response</b><small>status + body</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="7"><i>08</i><b>.json()</b><small>解析 JSON</small></div>
+        <div class="request-arrow"></div>
+        <div class="request-node" data-rj-stage="8"><i>09</i><b>DOM</b><small>更新页面</small></div>
+      </div>
+
+      <div class="request-packet" id="rj-packet"><span>GET /hello</span><i>●</i></div>
+      <div class="request-statebar">
+        <span class="promise-pill" data-rj-promise="pending">pending</span>
+        <span class="promise-pill" data-rj-promise="fulfilled">fulfilled</span>
+        <span class="promise-pill" data-rj-promise="rejected">rejected</span>
+        <span id="rj-state">状态：idle</span>
+      </div>
+    </div>
+
+    <div class="request-panels">
+      <div class="request-panel">
+        <div class="request-panel-head"><span>BROWSER STATE</span><i id="rj-browser-dot"></i></div>
+        <b id="rj-browser-title">Promise · pending</b>
+        <pre id="rj-browser-code">fetch(url)\n// Promise { &lt;pending&gt; }</pre>
+      </div>
+      <div class="request-panel request-panel-wire">
+        <div class="request-panel-head"><span>WIRE</span><i id="rj-wire-dot"></i></div>
+        <div class="wire-track"><span class="wire-node"></span><i class="wire-pulse" id="rj-wire-pulse"></i><span class="wire-node"></span></div>
+        <b id="rj-wire-title">GET /api/weblab/hello</b>
+        <small id="rj-wire-note">浏览器 → 网络 → FastAPI</small>
+      </div>
+      <div class="request-panel request-panel-server">
+        <div class="request-panel-head"><span>FASTAPI RESPONSE</span><i id="rj-server-dot"></i></div>
+        <b id="rj-server-title">200 OK</b>
+        <pre id="rj-server-code">{ "message": "Hello, PythonStudy!" }</pre>
+      </div>
+    </div>
+
+    <div class="request-detail">
+      <div class="request-detail-copy">
+        <p class="eyebrow" id="rj-stage-label">STAGE 01 · BROWSER</p>
+        <h2 id="rj-title">调用 fetch()</h2>
+        <p id="rj-desc"></p>
+        <div class="request-progress" id="rj-progress"></div>
+      </div>
+      <pre class="request-code" id="rj-code"></pre>
+    </div>
+
+    <div class="request-real">
+      <div>
+        <p class="eyebrow">TRY IT FOR REAL</p>
+        <h3>让本站 FastAPI 真的返回一次</h3>
+        <p>上面的图是原理动画；这里发出真实请求，观察状态码和响应 JSON。</p>
+      </div>
+      <button class="btn btn-primary" id="rj-real" type="button">发送真实请求 ↗</button>
+      <pre id="rj-real-output">等待请求…</pre>
+    </div>
+  </main>
+
+  <aside class="request-side">
+    <div class="request-side-card">
+      <p class="eyebrow">STAGE MAP</p>
+      <div id="rj-side-steps"></div>
+    </div>
+    <div class="request-side-card">
+      <p class="eyebrow">THE BIG PICTURE</p>
+      <div class="request-side-flow">
+        <span>fetch()</span><i>→</i><span>Promise</span><i>→</i><span>FastAPI</span><i>→</i><span>JSON</span><i>→</i><span>DOM</span>
+      </div>
+      <p>记住：`fetch` 只负责把请求交出去；它返回的 Promise 要等响应回来才 fulfilled。`response.json()` 是第二次异步读取。</p>
+    </div>
+    <a class="request-task-link" href="request-task.html">
+      <span>下一步：自己写一遍</span>
+      <b>打开动手任务 →</b>
+    </a>
+  </aside>
+</div>
+
+
+  <footer class="site-footer">
+    <div>
+      <strong>PythonStudy · 综合化学习站</strong>
+      <p>把笔记、案例和可以运行的代码放在同一个入口里。</p>
+      <p>本网站由 AI 制作，内容与代码由 Sued 整理。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI 制作</span>
+      <span>FastAPI + Markdown</span>
+      <span>PythonStudy</span>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" data-auth-close aria-label="关闭登录">×</button>
+      <p class="eyebrow">Learning Profile</p>
+      <h2 id="auth-title">登录学习账号</h2>
+      <p class="auth-desc">不同账号的学习进度分别保存在当前浏览器。第一次输入新用户名会创建本地档案。</p>
+      <form id="auth-form" class="auth-form">
+        <label>用户名
+          <input id="auth-username" type="text" maxlength="32" autocomplete="username" placeholder="例如 Sued" required>
+        </label>
+        <label>密码
+          <input id="auth-password" type="password" maxlength="64" autocomplete="current-password" placeholder="至少 4 位" required minlength="4">
+        </label>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">登录 / 创建档案</button>
+      </form>
+      <button class="auth-guest" type="button" data-auth-close>以游客身份继续</button>
+    </section>
+  </div>
+
+  <script src="static/js/app.js?v=20261239"></script>
+  <script src="static/js/request-journey.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}请求动手任务 · PythonStudy{% endblock %}
+{% block body_class %}request-page task-page{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/request.css?v=20261237">{% endblock %}
+
+{% block content %}
+<section class="request-hero task-hero">
+  <div>
+    <a class="back-link" href="/weblab">← 返回 Web 实验室</a>
+    <p class="eyebrow">GUIDED TASK · WRITE IT YOURSELF</p>
+    <h1>把请求链路<br><em>自己写一遍。</em></h1>
+    <p>代码区是空的。按步骤写；不会就看伪代码，再不会就看答案。每一步通过“检查”后才能推进。</p>
+  </div>
+  <a class="btn btn-primary" href="/request-journey">先看原理动画 →</a>
+</section>
+
+<div class="task-layout">
+  <aside class="task-rail">
+    <div class="task-rail-head"><p class="eyebrow">TASK STEPS</p><b id="task-count">0 / 8</b></div>
+    <div id="task-step-list" class="task-step-list"></div>
+    <div class="task-rail-progress"><i id="task-progress-bar"></i></div>
+    <div class="task-rail-note">完成标准：代码里出现关键语句，点击“检查”通过。答案不是唯一写法。</div>
+  </aside>
+
+  <main class="task-workspace">
+    <div class="task-prompt">
+      <div class="task-prompt-head"><span class="eyebrow" id="task-kicker">STEP 1</span><span class="task-prompt-status" id="task-status">未完成</span></div>
+      <h2 id="task-title">先放好按钮和输出容器</h2>
+      <p id="task-desc"></p>
+    </div>
+
+    <textarea id="task-code" spellcheck="false" placeholder="在这里写代码……"></textarea>
+
+    <div class="task-actions">
+      <button class="btn btn-ghost" id="task-hint" type="button">💡 看伪代码</button>
+      <button class="btn btn-ghost" id="task-answer" type="button">👁 看答案</button>
+      <button class="btn btn-ghost" id="task-fill-answer" type="button">填入答案</button>
+      <button class="btn btn-primary" id="task-check" type="button">检查这一步</button>
+      <button class="btn btn-ghost" id="task-next" type="button">下一步 →</button>
+    </div>
+    <div class="task-feedback" id="task-feedback">写完后点“检查这一步”。</div>
+
+    <div class="task-help-grid">
+      <div class="task-help-card">
+        <div class="mini-head"><span>PSEUDOCODE / 提示</span></div>
+        <pre id="task-hint-box" hidden></pre>
+      </div>
+      <div class="task-help-card answer-card">
+        <div class="mini-head"><span>ANSWER / 参考</span></div>
+        <pre id="task-answer-box" hidden></pre>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="/static/js/request-task.js"></script>{% endblock %}

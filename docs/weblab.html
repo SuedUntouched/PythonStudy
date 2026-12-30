@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonStudy 综合化学习站：知识图谱、Markdown 笔记、案例与代码沙盒">
+  <title>Web 综合模拟实验室 · PythonStudy</title>
+  <link rel="stylesheet" href="static/css/app.css?v=20261239">
+  
+<link rel="stylesheet" href="static/css/weblab.css?v=20261237">
+
+</head>
+<body class="weblab-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PS</span>
+      <span class="brand-text">
+        <strong>PythonStudy</strong>
+        <small>综合化学习站</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">学习 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="index.html#graph">知识图谱</a>
+          <a href="index.html#notes">全部笔记</a>
+          <a href="index.html#cases">案例</a>
+          <a href="progress.html">学习进度</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">实验室 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="weblab.html">Web 综合实验室</a>
+          <a href="algolab.html">算法实验室</a>
+          <a href="dslab.html">数据结构实验室</a>
+          <a href="gitlab.html">Git 工作流</a>
+          <a href="asynclab.html">异步 / OPC UA</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">工具 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="editor.html">代码沙盒</a>
+          <a class="nav-external" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">虚拟实验 ↗</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-account">
+      <button class="account-btn" id="login-entry" type="button" data-login-open>登录</button>
+      <div class="account-chip" id="account-chip" hidden>
+        <span class="account-dot"></span>
+        <b id="account-name">Sued</b>
+        <button id="logout-entry" type="button">退出</button>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="打开导航">☰</button>
+  </header>
+
+  
+<section class="weblab-hero">
+  <div class="weblab-hero-copy">
+    <p class="eyebrow">WEB PLAYGROUND · HTML → CSS → JS → ECharts → JSON → FastAPI</p>
+    <h1>Web 综合模拟实验室</h1>
+    <p>像老师的虚拟实验平台一样，左边选模块，右边动手调。既能看每个属性“改了什么”，也能写自己的代码，再把结果通过 FastAPI 拿回来。</p>
+    <div class="weblab-pills">
+      <span>HTML 标签</span><span>CSS 盒模型</span><span>Flex / Grid</span>
+      <span>JavaScript</span><span>Promise / Fetch</span><span>ECharts</span><span>JSON</span><span>FastAPI</span>
+    </div>
+  </div>
+  <div class="weblab-hero-orbit" aria-hidden="true">
+    <div class="wl-orbit wl-o1"></div><div class="wl-orbit wl-o2"></div>
+    <div class="wl-core">&lt;/&gt;<small>live lab</small></div>
+    <span class="wl-chip wl-c1">&lt;html&gt;</span>
+    <span class="wl-chip wl-c2">display:flex</span>
+    <span class="wl-chip wl-c3">fetch()</span>
+    <span class="wl-chip wl-c4">setOption</span>
+  </div>
+</section>
+
+<div class="weblab-shell">
+  <aside class="weblab-rail">
+    <div class="rail-title"><span>LAB MENU</span><b>选择实验</b></div>
+    <nav class="lab-tabs">
+      <button class="lab-tab is-active" data-lab="html" type="button"><b>01</b><span>HTML 结构</span><small>标签与属性</small></button>
+      <button class="lab-tab" data-lab="box" type="button"><b>02</b><span>CSS 盒模型</span><small>margin / padding</small></button>
+      <button class="lab-tab" data-lab="layout" type="button"><b>03</b><span>Display / Flex / Grid</span><small>布局变化</small></button>
+      <button class="lab-tab" data-lab="js" type="button"><b>04</b><span>JavaScript</span><small>DOM 与事件</small></button>
+      <button class="lab-tab" data-lab="async" type="button"><b>05</b><span>Promise / Fetch</span><small>异步动画</small></button>
+      <button class="lab-tab" data-lab="journey" type="button"><b>05A</b><span>请求旅程</span><small>手动推进</small></button>
+      <button class="lab-tab" data-lab="task" type="button"><b>05B</b><span>动手任务</span><small>空白代码 / 提示</small></button>
+      <button class="lab-tab" data-lab="echarts" type="button"><b>06</b><span>ECharts</span><small>配置图表</small></button>
+      <button class="lab-tab" data-lab="json" type="button"><b>07</b><span>JSON</span><small>校验与格式化</small></button>
+      <button class="lab-tab" data-lab="fastapi" type="button"><b>08</b><span>FastAPI</span><small>请求与响应</small></button>
+      <button class="lab-tab" data-lab="workshop" type="button"><b>09</b><span>代码工坊</span><small>自己写</small></button>
+    </nav>
+    <div class="rail-tip">
+      <b>怎么用</b>
+      <p>先改一个属性，观察右侧变化；再点“复制代码/打开笔记”，把例子带回自己的项目。</p>
+    </div>
+  </aside>
+
+  <main class="weblab-stage">
+    <section class="lab-panel is-active" data-lab-panel="html">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">01 · HTML</p><h2>标签、属性与结构</h2><p>添加一个标签，再改 class、id、href、src 或 style，右侧实时渲染。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">打开完整网页笔记 ↗</a>
+      </header>
+      <div class="lab-work">
+        <div class="lab-controls">
+          <label class="field">标签
+            <select id="html-tag">
+              <option value="h2">h2 标题</option><option value="p">p 段落</option><option value="button">button 按钮</option>
+              <option value="a">a 链接</option><option value="img">img 图片</option><option value="ul">ul 列表</option>
+            </select>
+          </label>
+          <label class="field">文本 / 提示
+            <input id="html-text" value="我新加的元素">
+          </label>
+          <label class="field">属性名
+            <input id="html-attr-name" value="class">
+          </label>
+          <label class="field">属性值
+            <input id="html-attr-value" value="demo-item">
+          </label>
+          <div class="control-buttons">
+            <button class="btn btn-small btn-primary" id="html-add" type="button">添加标签</button>
+            <button class="btn btn-small btn-ghost" id="html-reset" type="button">恢复样例</button>
+          </div>
+          <p class="control-hint">提示：给 `a` 加 `href`，给 `img` 加 `src`，给任意元素加 `style` 试试。</p>
+        </div>
+        <div class="lab-preview">
+          <div class="preview-bar"><span></span><span></span><span></span><b>html preview</b></div>
+          <iframe id="html-frame" title="HTML 预览"></iframe>
+        </div>
+      </div>
+      <div class="lab-code-grid">
+        <label class="code-field">生成的 HTML
+          <textarea id="html-code" spellcheck="false"></textarea>
+        </label>
+        <div class="knowledge-card">
+          <b>HTML 要点</b>
+          <ul>
+            <li>`html/head/body` 是页面骨架，`title` 出现在标签页。</li>
+            <li>`h1–h6` 是标题层级，`p` 是段落，`ul/ol/li` 是列表。</li>
+            <li>`a` 的 `href` 是目标地址；`img` 的 `src` 是图片地址，`alt` 是替代文字。</li>
+            <li>`class` 可复用，`id` 页内唯一；`style` 是行内样式。</li>
+            <li>`table` 用于表格，`form/input/button` 用于表单。</li>
+            <li>`header/nav/main/section/footer` 是语义化标签。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="box">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">02 · CSS</p><h2>盒模型：内容、内边距、边框、外边距</h2><p>拖动数值，观察盒子变大/变小，以及 `content-box` 与 `border-box` 的计算差异。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">CSS 笔记 ↗</a>
+      </header>
+      <div class="lab-work">
+        <div class="lab-controls">
+          <label class="field">width <strong><span id="box-width-value">180</span>px</strong>
+            <input id="box-width" type="range" min="80" max="280" value="180"></label>
+          <label class="field">padding <strong><span id="box-padding-value">16</span>px</strong>
+            <input id="box-padding" type="range" min="0" max="40" value="16"></label>
+          <label class="field">border <strong><span id="box-border-value">2</span>px</strong>
+            <input id="box-border" type="range" min="0" max="12" value="2"></label>
+          <label class="field">margin <strong><span id="box-margin-value">12</span>px</strong>
+            <input id="box-margin" type="range" min="0" max="40" value="12"></label>
+          <label class="check"><input id="box-border-box" type="checkbox" checked> `box-sizing: border-box`</label>
+          <div class="measure-readout" id="box-readout"></div>
+        </div>
+        <div class="lab-preview">
+          <div class="preview-bar"><span></span><span></span><span></span><b>box preview</b></div>
+          <iframe id="box-frame" title="CSS 盒模型预览"></iframe>
+        </div>
+      </div>
+      <div class="lab-code-grid">
+        <label class="code-field">当前 CSS
+          <textarea id="box-code" spellcheck="false"></textarea>
+        </label>
+        <div class="knowledge-card">
+          <b>盒模型公式</b>
+          <ul>
+            <li>`content-box` 总宽度 = width + padding×2 + border×2。</li>
+            <li>`border-box` 总宽度 = width（padding 和 border 包含在 width 内）。</li>
+            <li>`margin` 控制盒子与其他元素的距离，不参与背景绘制。</li>
+            <li>`padding` 在边框内，背景会延伸进去。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="layout">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">03 · CSS</p><h2>Display / Flex / Grid</h2><p>同一个父容器，切换 `block`、`flex`、`grid`，再调方向、对齐和间距。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">布局笔记 ↗</a>
+      </header>
+      <div class="lab-work">
+        <div class="lab-controls">
+          <label class="field">父容器 display
+            <select id="layout-display"><option value="block">block</option><option value="inline">inline</option><option value="inline-block">inline-block</option><option value="flex" selected>flex</option><option value="grid">grid</option><option value="none">none</option></select>
+          </label>
+          <label class="field">flex-direction
+            <select id="layout-direction"><option>row</option><option>column</option><option>row-reverse</option><option>column-reverse</option></select>
+          </label>
+          <label class="field">flex-wrap
+            <select id="layout-wrap"><option>nowrap</option><option selected>wrap</option><option>wrap-reverse</option></select>
+          </label>
+          <label class="field">justify-content
+            <select id="layout-justify"><option>flex-start</option><option>center</option><option>space-between</option><option>space-around</option><option>space-evenly</option><option>flex-end</option></select>
+          </label>
+          <label class="field">align-items
+            <select id="layout-align"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option></select>
+          </label>
+          <label class="field">gap <strong><span id="layout-gap-value">10</span>px</strong>
+            <input id="layout-gap" type="range" min="0" max="30" value="10"></label>
+          <label class="field">grid 列数
+            <select id="layout-columns"><option value="2">2 列</option><option value="3" selected>3 列</option><option value="4">4 列</option></select>
+          </label>
+          <div class="control-buttons">
+            <button class="btn btn-small btn-primary" id="layout-run" type="button">更新预览</button>
+            <button class="btn btn-small btn-ghost" id="layout-flex" type="button">Flex 样例</button>
+            <button class="btn btn-small btn-ghost" id="layout-grid" type="button">Grid 样例</button>
+          </div>
+        </div>
+        <div class="lab-preview">
+          <div class="preview-bar"><span></span><span></span><span></span><b>layout preview</b></div>
+          <iframe id="layout-frame" title="布局预览"></iframe>
+        </div>
+      </div>
+      <div class="lab-code-grid">
+        <label class="code-field">当前 CSS
+          <textarea id="layout-code" spellcheck="false"></textarea>
+        </label>
+        <div class="knowledge-card">
+          <b>布局速记</b>
+          <ul>
+            <li>`block` 独占一行；`inline-block` 可并排但保留宽高。</li>
+            <li>`flex` 一维布局，主轴由 `flex-direction` 决定。</li>
+            <li>`justify-content` 管主轴，`align-items` 管交叉轴。</li>
+            <li>`grid` 二维布局，`grid-template-columns` 定义列。</li>
+            <li>`gap` 同时控制 flex/grid 子项间距。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="js">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">04 · JavaScript</p><h2>DOM、事件与函数</h2><p>点击按钮、修改文本、切换颜色，观察 DOM 和事件如何改变页面。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">JavaScript 笔记 ↗</a>
+      </header>
+      <div class="js-lab">
+        <div class="js-demo-card">
+          <p class="eyebrow">LIVE DOM</p>
+          <h3 id="js-title">你好，JavaScript</h3>
+          <p class="js-message" id="js-message">在下面输入名字，再点击按钮。</p>
+          <label class="field">你的名字<input id="js-name" value="PythonStudy"></label>
+          <label class="field">主题色
+            <select id="js-color"><option value="#2dd4bf">teal</option><option value="#60a5fa">blue</option><option value="#f5b942">amber</option><option value="#fb7185">rose</option></select>
+          </label>
+          <div class="control-buttons">
+            <button class="btn btn-small btn-primary" id="js-hello" type="button">打招呼</button>
+            <button class="btn btn-small btn-ghost" id="js-count" type="button">点击计数 <b id="js-count-value">0</b></button>
+            <button class="btn btn-small btn-ghost" id="js-clear" type="button">清空</button>
+          </div>
+        </div>
+        <div class="js-console-card">
+          <div class="preview-bar"><span></span><span></span><span></span><b>javascript console</b></div>
+          <pre id="js-console">// 事件会写在这里</pre>
+        </div>
+      </div>
+      <div class="lab-code-grid">
+        <div class="knowledge-card">
+          <b>JS 主线</b>
+          <ul>
+            <li>`let/const` 声明变量；`document.querySelector()` 取元素。</li>
+            <li>`addEventListener('click', fn)` 绑定事件。</li>
+            <li>`textContent` 改文字，`style` 改样式，`classList` 改类名。</li>
+            <li>函数可以接收参数、返回值；数组常用 `map/filter/reduce`。</li>
+            <li>异步用 `Promise`、`async/await`、`fetch`，错误用 `try/catch`。</li>
+          </ul>
+        </div>
+        <label class="code-field">示例代码
+          <textarea id="js-code" spellcheck="false">const title = document.querySelector("#js-title");
+const input = document.querySelector("#js-name");
+
+document.querySelector("#js-hello").addEventListener("click", () => {
+  title.textContent = `你好，${input.value}！`;
+  console.log("greeting:", input.value);
+});</textarea>
+        </label>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="async">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">05 · ASYNC</p><h2>Promise 与 Fetch 原理动画</h2><p>点击发送请求，观察 pending → fulfilled/rejected，以及 Request / Response 的流动。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">异步笔记 ↗</a>
+      </header>
+      <div class="request-launch">
+        <div><span class="eyebrow">FULL-SCREEN LAB</span><b>把请求旅程放大看</b><p>9 个阶段、大画布、数据包移动；还有一份从空白开始的动手任务。</p></div>
+        <a class="btn btn-primary" href="request-journey.html">打开请求旅程 →</a>
+        <a class="btn btn-ghost" href="request-task.html">打开动手任务 →</a>
+      </div>
+      <div class="async-lab">
+        <div class="async-controls">
+          <label class="field">请求方法
+            <select id="async-method"><option>GET</option><option>POST</option></select>
+          </label>
+          <label class="field">接口
+            <select id="async-endpoint"><option value="/api/weblab/hello">/api/weblab/hello</option><option value="/api/weblab/echo">/api/weblab/echo</option><option value="/api/weblab/status">/api/weblab/status</option></select>
+          </label>
+          <label class="field">请求体 JSON
+            <textarea id="async-body" spellcheck="false">{"name":"PythonStudy","n":3}</textarea>
+          </label>
+          <button class="btn btn-primary" id="async-send" type="button">发送请求 →</button>
+          <div class="async-state" id="async-state">状态：idle</div>
+        </div>
+        <div class="async-stage">
+          <div class="async-flow">
+            <div class="async-node" data-node="call">调用 fetch</div><i>→</i>
+            <div class="async-node" data-node="request">Request</div><i>→</i>
+            <div class="async-node" data-node="server">FastAPI</div><i>→</i>
+            <div class="async-node" data-node="response">Response</div><i>→</i>
+            <div class="async-node" data-node="json">.json()</div>
+          </div>
+          <div class="promise-track" id="promise-track">
+            <span class="promise-pill" data-promise="pending">pending</span>
+            <span class="promise-pill" data-promise="fulfilled">fulfilled</span>
+            <span class="promise-pill" data-promise="rejected">rejected</span>
+          </div>
+          <pre id="async-output" class="async-output">点击“发送请求”开始。</pre>
+        </div>
+      </div>
+      <div class="lab-code-grid">
+        <label class="code-field">fetch + async/await
+          <textarea id="async-code" spellcheck="false">async function loadData() {
+  try {
+    const response = await fetch("/api/weblab/hello?name=PythonStudy");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error("请求失败", error);
+  }
+}</textarea>
+        </label>
+        <div class="knowledge-card">
+          <b>Promise 三态</b>
+          <ul>
+            <li>`pending`：请求还没有结果。</li>
+            <li>`fulfilled`：成功，进入 `.then()` 或 `await` 的下一行。</li>
+            <li>`rejected`：失败，进入 `.catch()` 或 `try/catch`。</li>
+            <li>`fetch` 返回 Response，`response.json()` 也是一个 Promise。</li>
+            <li>`response.ok` 为 false 时不会自动 reject，要自己抛错。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="journey">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">05A · REQUEST JOURNEY</p><h2>fetch 到 response：完整请求旅程</h2><p>点击“下一步”，看请求在浏览器、事件循环、FastAPI、Pydantic 和 DOM 之间如何流动。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">异步笔记 ↗</a>
+      </header>
+      <div class="journey-card">
+        <div class="journey-toolbar">
+          <div><span class="journey-step" id="journey-step">STEP 1 / 9</span><span class="journey-state" id="journey-state">idle</span></div>
+          <div class="control-buttons">
+            <button class="btn btn-small btn-ghost" id="journey-prev" type="button">← 上一步</button>
+            <button class="btn btn-small btn-primary" id="journey-next" type="button">下一步 →</button>
+            <button class="btn btn-small btn-ghost" id="journey-play" type="button">▶ 自动</button>
+            <button class="btn btn-small btn-ghost" id="journey-reset" type="button">重置</button>
+          </div>
+        </div>
+        <div class="journey-track" id="journey-track">
+          <div class="journey-node" data-stage="0"><b>fetch()</b><small>JS 调用</small></div><i>→</i>
+          <div class="journey-node" data-stage="1"><b>Request</b><small>method / url</small></div><i>→</i>
+          <div class="journey-node" data-stage="2"><b>Event Loop</b><small>网络任务</small></div><i>→</i>
+          <div class="journey-node" data-stage="3"><b>FastAPI</b><small>路由匹配</small></div><i>→</i>
+          <div class="journey-node" data-stage="4"><b>Pydantic</b><small>参数校验</small></div><i>→</i>
+          <div class="journey-node" data-stage="5"><b>业务处理</b><small>生成数据</small></div><i>→</i>
+          <div class="journey-node" data-stage="6"><b>Response</b><small>status / headers</small></div><i>→</i>
+          <div class="journey-node" data-stage="7"><b>.json()</b><small>解析响应体</small></div><i>→</i>
+          <div class="journey-node" data-stage="8"><b>DOM</b><small>更新页面</small></div>
+        </div>
+        <div class="journey-detail">
+          <div>
+            <p class="eyebrow" id="journey-kicker">STAGE 01</p>
+            <h3 id="journey-title">调用 fetch()</h3>
+            <p id="journey-desc"></p>
+          </div>
+          <pre id="journey-code"></pre>
+        </div>
+        <div class="promise-strip">
+          <span class="promise-pill" data-journey-promise="pending">Promise: pending</span>
+          <span class="promise-pill" data-journey-promise="fulfilled">fulfilled</span>
+          <span class="promise-pill" data-journey-promise="rejected">rejected</span>
+          <span class="journey-note">每一步都可以手动暂停；最后才进入 .then/await 的下一步。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="task">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">05B · GUIDED TASK</p><h2>动手任务：自己写一个请求链路</h2><p>代码区是空的。先自己想；不会点“伪代码”，再不会点“答案”，写好后点“检查”。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">JS / FastAPI 笔记 ↗</a>
+      </header>
+      <div class="task-shell">
+        <aside class="task-steps">
+          <p class="eyebrow">TASK STEPS</p>
+          <div id="task-step-list"></div>
+          <div class="task-progress"><i id="task-progress-bar"></i></div>
+          <small id="task-count">0 / 9</small>
+        </aside>
+        <div class="task-main">
+          <div class="task-prompt">
+            <span class="eyebrow" id="task-kicker">STEP 1</span>
+            <h3 id="task-title">先放好按钮和输出容器</h3>
+            <p id="task-desc"></p>
+          </div>
+          <textarea id="task-code" spellcheck="false" placeholder="在这里写代码……"></textarea>
+          <div class="task-actions">
+            <button class="btn btn-small btn-ghost" id="task-hint" type="button">💡 看伪代码</button>
+            <button class="btn btn-small btn-ghost" id="task-answer" type="button">👁 看答案</button>
+            <button class="btn btn-small btn-primary" id="task-check" type="button">检查这一步</button>
+            <button class="btn btn-small btn-ghost" id="task-next" type="button">下一步 →</button>
+          </div>
+          <div class="task-feedback" id="task-feedback">写完后点“检查这一步”。</div>
+          <pre class="task-hint-box" id="task-hint-box" hidden></pre>
+          <pre class="task-answer-box" id="task-answer-box" hidden></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="echarts">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">06 · ECHARTS</p><h2>用 option 控制一张图</h2><p>切换图表类型、颜色、平滑和点数，观察 `option` 的变化。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">ECharts 笔记 ↗</a>
+      </header>
+      <div class="echarts-lab">
+        <div class="lab-controls">
+          <label class="field">图表类型
+            <select id="chart-type"><option value="line">折线图</option><option value="bar">柱状图</option><option value="pie">饼图</option><option value="scatter">散点图</option></select>
+          </label>
+          <label class="field">标题<input id="chart-title" value="实时监测趋势"></label>
+          <label class="field">主题色<input id="chart-color" type="color" value="#2dd4bf"></label>
+          <label class="check"><input id="chart-smooth" type="checkbox" checked> 平滑曲线</label>
+          <label class="field">数据点 <strong><span id="chart-points-value">12</span></strong>
+            <input id="chart-points" type="range" min="5" max="24" value="12"></label>
+          <button class="btn btn-small btn-primary" id="chart-update" type="button">更新图表</button>
+        </div>
+        <div class="chart-stage"><div id="echarts-stage"></div></div>
+      </div>
+      <div class="lab-code-grid">
+        <label class="code-field">option（节选）
+          <textarea id="echarts-code" spellcheck="false">const option = {
+  title: { text: "实时监测趋势" },
+  tooltip: { trigger: "axis" },
+  xAxis: { type: "category", data: [...] },
+  yAxis: { type: "value" },
+  series: [{ type: "line", smooth: true, data: [...] }]
+};
+chart.setOption(option);</textarea>
+        </label>
+        <div class="knowledge-card">
+          <b>ECharts 五件套</b>
+          <ul>
+            <li>`title`：标题；`tooltip`：悬停提示。</li>
+            <li>`xAxis/yAxis`：坐标轴；`series`：真正数据和图形。</li>
+            <li>`type` 可为 `line/bar/pie/scatter`。</li>
+            <li>`init` 创建实例，`setOption` 更新，`dispose` 销毁。</li>
+            <li>容器必须有高度，否则图表高度为 0。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="json">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">07 · JSON</p><h2>校验、格式化与接口数据</h2><p>自己改 JSON，点击校验；错误会指出位置，正确会格式化。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">JSON 笔记 ↗</a>
+      </header>
+      <div class="json-lab">
+        <label class="code-field">JSON 输入
+          <textarea id="json-input" spellcheck="false">{
+  "name": "PythonStudy",
+  "ok": true,
+  "version": 1,
+  "modules": ["html", "css", "js", "echarts"],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765
+  }
+}</textarea>
+        </label>
+        <div class="json-side">
+          <div class="control-buttons">
+            <button class="btn btn-primary" id="json-validate" type="button">校验 / 格式化</button>
+            <button class="btn btn-ghost" id="json-minify" type="button">压缩</button>
+          </div>
+          <pre id="json-result" class="json-result">点击“校验 / 格式化”</pre>
+        </div>
+      </div>
+      <div class="knowledge-card">
+        <b>JSON 规则</b>
+        <ul>
+          <li>键必须是双引号字符串；字符串也必须双引号。</li>
+          <li>值可以是字符串、数字、布尔、null、对象、数组。</li>
+          <li>不能有注释，不能有尾随逗号。</li>
+          <li>浏览器用 `JSON.parse()` 解析，`JSON.stringify()` 序列化。</li>
+          <li>FastAPI 接收 JSON 后通常用 Pydantic 模型校验。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="fastapi">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">08 · FASTAPI</p><h2>请求、响应与自动文档</h2><p>构造一个请求，发给本站真实的 FastAPI 接口，观察状态码和 JSON 响应。</p></div>
+        <a class="btn btn-small btn-ghost" href="note-web.html">FastAPI 笔记 ↗</a>
+      </header>
+      <div class="api-lab">
+        <div class="api-builder">
+          <label class="field">方法
+            <select id="api-method"><option>GET</option><option>POST</option></select>
+          </label>
+          <label class="field">路径<input id="api-path" value="/api/weblab/hello?name=PythonStudy"></label>
+          <label class="field">请求体
+            <textarea id="api-body" spellcheck="false">{"name": "PythonStudy", "n": 3}</textarea>
+          </label>
+          <button class="btn btn-primary" id="api-send" type="button">发送请求</button>
+          <div class="api-status" id="api-status">status: —</div>
+        </div>
+        <div class="api-result">
+          <div class="api-result-head"><b>Response</b><span id="api-time"></span></div>
+          <pre id="api-output">等待请求…</pre>
+        </div>
+      </div>
+      <div class="lab-code-grid">
+        <label class="code-field">FastAPI 对应代码
+          <textarea id="api-code" spellcheck="false">from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Echo(BaseModel):
+    name: str = "PythonStudy"
+    n: int = 3
+
+@app.get("/api/weblab/hello")
+def hello(name: str = "PythonStudy"):
+    return {"message": f"Hello, {name}"}
+
+@app.post("/api/weblab/echo")
+def echo(payload: Echo):
+    return {"received": payload.model_dump()}</textarea>
+        </label>
+        <div class="knowledge-card">
+          <b>FastAPI 要点</b>
+          <ul>
+            <li>`@app.get/@app.post` 定义方法；路径参数/查询参数/请求体分开。</li>
+            <li>Pydantic 模型负责校验 JSON，并生成 OpenAPI 文档。</li>
+            <li>`JSONResponse`、`FileResponse` 控制响应类型。</li>
+            <li>前后端通过 `fetch` + JSON 交互，注意状态码。</li>
+            <li>本站 `/docs` 关闭了自动文档，但真实项目可打开。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-panel" data-lab-panel="workshop">
+      <header class="lab-panel-head">
+        <div><p class="eyebrow">09 · WORKSHOP</p><h2>代码工坊：自己写，马上看</h2><p>顶部选文件，中间写代码，底部看输出；也可以打开完整代码沙盒。</p></div>
+        <a class="btn btn-small btn-primary" href="editor.html?file=web/index.html" target="_blank">打开完整沙盒 ↗</a>
+      </header>
+      <div class="workshop-frame">
+        <iframe id="workshop-frame" title="代码工坊" data-src="sandbox.html?file=web/index.html"></iframe>
+      </div>
+      <div class="workshop-samples">
+        <a href="editor.html?file=web/index.html" target="_blank">HTML + CSS + JS</a>
+        <a href="editor.html?file=data/demo.json" target="_blank">JSON 样例</a>
+        <a href="editor.html?file=fastapi_demo.py" target="_blank">FastAPI 样例</a>
+        <a href="editor.html?file=hello.py" target="_blank">Python 入口</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="section weblab-index">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">FULL NOTE INDEX</p>
+      <h2>这 8 个模块，对应网页笔记的全部主线</h2>
+      <p>下面是每个模块的知识清单；想看完整解释、代码和截图，点卡片右上角的“完整笔记”。</p>
+    </div>
+  </div>
+  <div class="index-grid">
+    <article class="index-card">
+      <span class="index-no">01</span><h3>HTML 结构</h3>
+      <ul><li>文档骨架：doctype、html、head、body、title</li><li>标题、段落、列表、链接、图片、媒体</li><li>table 表格与 form 表单</li><li>语义化标签与无障碍属性</li><li>head、meta、字符实体</li></ul>
+      <a href="note-web.html">完整笔记 →</a>
+    </article>
+    <article class="index-card">
+      <span class="index-no">02</span><h3>CSS 基础</h3>
+      <ul><li>选择器、组合器、优先级、层叠</li><li>px/em/rem/%、颜色、背景</li><li>盒模型、box-sizing、margin 折叠</li><li>字体、阴影、圆角、渐变</li><li>变量、响应式媒体查询</li></ul>
+      <a href="note-web.html">完整笔记 →</a>
+    </article>
+    <article class="index-card">
+      <span class="index-no">03</span><h3>布局</h3>
+      <ul><li>display：block/inline/inline-block/none</li><li>position：relative/absolute/fixed/sticky</li><li>Flex：方向、主轴、交叉轴、换行</li><li>Grid：列、行、gap、区域</li><li>常见布局错误与调试</li></ul>
+      <a href="note-web.html">完整笔记 →</a>
+    </article>
+    <article class="index-card">
+      <span class="index-no">04</span><h3>JavaScript</h3>
+      <ul><li>变量、类型、运算符、流程控制</li><li>函数、作用域、对象、数组</li><li>DOM 查询、修改、事件监听</li><li>localStorage、模块、异常处理</li><li>Promise、async/await、fetch</li></ul>
+      <a href="note-web.html">完整笔记 →</a>
+    </article>
+    <article class="index-card">
+      <span class="index-no">05</span><h3>Promise / Fetch</h3>
+      <ul><li>同步/异步、事件循环</li><li>pending/fulfilled/rejected 三态</li><li>then/catch/finally 与链式调用</li><li>fetch Request/Response/status/json</li><li>错误处理与加载状态</li></ul>
+      <a href="note-web.html">完整笔记 →</a>
+    </article>
+    <article class="index-card">
+      <span class="index-no">06</span><h3>ECharts</h3>
+      <ul><li>init/setOption/resize/dispose</li><li>title、tooltip、legend、grid、axis</li><li>line/bar/pie/scatter 的 option</li><li>动态数据与 FastAPI JSON</li><li>与 matplotlib 的取舍</li></ul>
+      <a href="note-web.html">完整笔记 →</a>
+    </article>
+    <article class="index-card">
+      <span class="index-no">07</span><h3>JSON</h3>
+      <ul><li>对象、数组、字符串、数字、布尔、null</li><li>嵌套结构、缩进、尾逗号错误</li><li>JSON.parse / JSON.stringify</li><li>Python dict 与 FastAPI 响应</li><li>接口调试与错误定位</li></ul>
+      <a href="note-web.html">完整笔记 →</a>
+    </article>
+    <article class="index-card">
+      <span class="index-no">08</span><h3>FastAPI</h3>
+      <ul><li>应用、路由、路径/查询参数</li><li>Pydantic 请求体与响应模型</li><li>状态码、异常、JSONResponse</li><li>Jinja2 模板、静态文件、表单</li><li>中间件、CORS、lifespan、测试</li></ul>
+      <a href="note-web.html">完整笔记 →</a>
+    </article>
+  </div>
+</section>
+
+
+  <footer class="site-footer">
+    <div>
+      <strong>PythonStudy · 综合化学习站</strong>
+      <p>把笔记、案例和可以运行的代码放在同一个入口里。</p>
+      <p>本网站由 AI 制作，内容与代码由 Sued 整理。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI 制作</span>
+      <span>FastAPI + Markdown</span>
+      <span>PythonStudy</span>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" data-auth-close aria-label="关闭登录">×</button>
+      <p class="eyebrow">Learning Profile</p>
+      <h2 id="auth-title">登录学习账号</h2>
+      <p class="auth-desc">不同账号的学习进度分别保存在当前浏览器。第一次输入新用户名会创建本地档案。</p>
+      <form id="auth-form" class="auth-form">
+        <label>用户名
+          <input id="auth-username" type="text" maxlength="32" autocomplete="username" placeholder="例如 Sued" required>
+        </label>
+        <label>密码
+          <input id="auth-password" type="password" maxlength="64" autocomplete="current-password" placeholder="至少 4 位" required minlength="4">
+        </label>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">登录 / 创建档案</button>
+      </form>
+      <button class="auth-guest" type="button" data-auth-close>以游客身份继续</button>
+    </section>
+  </div>
+
+  <script src="static/js/app.js?v=20261239"></script>
+  
+<script src="static/js/echarts.min.js"></script>
+<script src="static/js/weblab.js"></script>
+
+</body>
+</html>

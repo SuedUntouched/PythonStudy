@@ -1,0 +1,326 @@
+﻿{% extends "base.html" %}
+{% block title %}异步 / OPC UA 关系图 · PythonStudy{% endblock %}
+{% block body_class %}asyncopc-page{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/css/gitlab.css?v=20261233">
+<link rel="stylesheet" href="/static/css/asyncopc.css?v=20261233">
+{% endblock %}
+
+{% block content %}
+<section class="asyncopc-hero">
+  <div class="asyncopc-head">
+    <div>
+      <p class="eyebrow">AsyncIO · Event Loop · OPC UA Protocol Stack</p>
+      <h1>一张图看懂事件循环与 OPC UA</h1>
+      <p>
+        左边看 <code>await</code> 如何让 main 挂起、Task 进入 ready 队列、epoll 定时器如何唤醒 Future；右边看 OPC UA 的 SecureChannel → Session → Service → Address Space 和 asyncua 的对应关系。
+        点击图中的每个节点、每一层和每条箭头，右侧会显示代码、可能的输出和原理。
+      </p>
+    </div>
+    <span class="gitlab-badge">点击节点 / 箭头查看解释</span>
+  </div>
+
+  <div class="async-tabs" role="tablist">
+    <button class="async-tab is-active" type="button" data-async-tab="asyncio">asyncio 事件循环</button>
+    <button class="async-tab" type="button" data-async-tab="opcua">OPC UA 协议栈</button>
+    <button class="async-tab" type="button" data-async-tab="opcflow">OPC UA 请求流程</button>
+  </div>
+
+  <div class="async-layout">
+    <div class="async-panel">
+      <div class="async-view is-active" id="view-asyncio" data-view="asyncio">
+        <div class="gitlab-toolbar">
+          <strong>asyncio 一图流 · 分 Task</strong>
+          <span>await coroutine vs await Task · ready queue / time heap</span>
+        </div>
+        <p class="async-note">下面每一步都与代码行一一对应。重点是：<code>await t1()</code> 只是直接驱动 coroutine，<code>await task2</code> 才是等待一个已经创建的 Task。</p>
+        <div class="async-stepper" id="async-stepper">
+          <div class="step-toolbar">
+            <button type="button" class="step-btn" id="step-prev">← 上一步</button>
+            <button type="button" class="step-btn step-primary" id="step-next">下一步 →</button>
+            <button type="button" class="step-btn" id="step-play">▶ 播放</button>
+            <button type="button" class="step-btn" id="step-reset">↺ 重置</button>
+            <span class="step-counter" id="step-counter">0 / 0</span>
+          </div>
+          <div class="async-compare">
+            <div class="compare-card">
+              <b>await coroutine</b>
+              <code>await t1()</code>
+              <span>不创建 Task t1；当前 Task main 直接驱动 t1，t1 挂起时 main 也挂起。</span>
+            </div>
+            <div class="compare-card">
+              <b>await Task</b>
+              <code>await task2</code>
+              <span>task2 由 <code>create_task(t2())</code> 创建；main 只等待这个 Task 完成。</span>
+            </div>
+          </div>
+          <div class="task-grid">
+            <section class="task-card task-main">
+              <div class="task-card-head"><span>Task</span><b>Task main</b></div>
+              <p class="task-state" id="task-main-state">未开始</p>
+              <small id="task-main-detail">main 协程所在的 Task</small>
+            </section>
+            <section class="task-card task-t2">
+              <div class="task-card-head"><span>Task</span><b>Task t2</b></div>
+              <p class="task-state" id="task-t2-state">未创建</p>
+              <small id="task-t2-detail">由 create_task(t2()) 创建</small>
+            </section>
+            <section class="task-card task-coroutine">
+              <div class="task-card-head"><span>coroutine</span><b>t1</b></div>
+              <p class="task-state" id="task-t1-state">未开始</p>
+              <small id="task-t1-detail">不是独立 Task；由 Task main 直接驱动</small>
+            </section>
+          </div>
+          <div class="state-grid">
+            <section class="state-box">
+              <h3>ready queue <small>当前可运行</small></h3>
+              <div class="queue-items" id="ready-queue"></div>
+            </section>
+            <section class="state-box">
+              <h3>time heap <small>按到期时间排序</small></h3>
+              <div class="heap-items" id="time-heap"></div>
+            </section>
+          </div>
+          <div class="event-box">
+            <b>本步发生了什么</b>
+            <p id="step-event"></p>
+          </div>
+        </div>
+        <div class="async-code-wrap">
+          <div class="async-code-title">完整代码：main / t1 / t2（与图中步骤一一对应）</div>
+<pre class="async-code" id="async-code"><code><span class="code-line" data-line="1">01  import asyncio</span>
+<span class="code-line" data-line="2">02  </span>
+<span class="code-line" data-line="3">03  async def t1():</span>
+<span class="code-line" data-line="4">04      print("t1 start")</span>
+<span class="code-line" data-line="5">05      await asyncio.sleep(1)</span>
+<span class="code-line" data-line="6">06      print("t1 end")</span>
+<span class="code-line" data-line="7">07      return "t1 result"</span>
+<span class="code-line" data-line="8">08  </span>
+<span class="code-line" data-line="9">09  async def t2():</span>
+<span class="code-line" data-line="10">10      print("t2 start")</span>
+<span class="code-line" data-line="11">11      await asyncio.sleep(2)</span>
+<span class="code-line" data-line="12">12      print("t2 end")</span>
+<span class="code-line" data-line="13">13      return "t2 result"</span>
+<span class="code-line" data-line="14">14  </span>
+<span class="code-line" data-line="15">15  async def main():</span>
+<span class="code-line" data-line="16">16      print("main start")</span>
+<span class="code-line" data-line="17">17      task2 = asyncio.create_task(t2())</span>
+<span class="code-line" data-line="18">18      print("before await t1()")</span>
+<span class="code-line" data-line="19">19      r1 = await t1()</span>
+<span class="code-line" data-line="20">20      print("after await t1()", r1)</span>
+<span class="code-line" data-line="21">21      r2 = await task2</span>
+<span class="code-line" data-line="22">22      print("main done", r2)</span>
+<span class="code-line" data-line="23">23  </span>
+<span class="code-line" data-line="24">24  asyncio.run(main())</span></code></pre>
+        </div>
+      </div>
+
+      <div class="async-view" id="view-opcua" data-view="opcua">
+        <div class="gitlab-toolbar">
+          <strong>OPC UA 协议栈</strong>
+          <span>Client → SecureChannel → Session → Service → Transport → Server / AddressSpace / DataValue</span>
+        </div>
+        <p class="async-note">一次 Read / Write / Browse / Call 请求，底层会经过 SecureChannel、Session、Service、Transport；订阅还会落到 MonitoredItem 与 Publish。</p>
+        <div class="gitlab-svg-wrap">
+          <svg id="opcua-svg" viewBox="0 0 1240 700" role="img" aria-label="OPC UA 协议栈：客户端、SecureChannel、Session、Service、传输、服务端、地址空间、DataValue、订阅和方法调用">
+            <defs>
+              <marker id="o-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2dd4bf"/></marker>
+              <marker id="o-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#38bdf8"/></marker>
+              <marker id="o-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#f5b942"/></marker>
+              <marker id="o-arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#fb7185"/></marker>
+              <pattern id="o-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0 L0 0 0 28" fill="none" stroke="rgba(148,184,210,.06)"/></pattern>
+            </defs>
+            <rect width="1240" height="700" fill="url(#o-grid)"/>
+            <text x="30" y="30" fill="#8ea8bd" font-size="12" font-family="var(--mono)">CLIENT</text>
+            <text x="350" y="30" fill="#8ea8bd" font-size="12" font-family="var(--mono)">PROTOCOL STACK</text>
+            <text x="790" y="30" fill="#8ea8bd" font-size="12" font-family="var(--mono)">SERVER / ADDRESS SPACE</text>
+
+            <g class="git-node" data-key="clientapp" tabindex="0" role="button">
+              <rect class="node-box" x="30" y="80" width="150" height="92" rx="12" fill="#0b2236" stroke="#2dd4bf" stroke-width="1.7"/>
+              <text x="46" y="108" fill="#2dd4bf" font-size="12" font-weight="700">业务代码</text>
+              <text x="46" y="130" fill="#dcebf7" font-size="10" font-family="var(--mono)">await node</text>
+              <text x="46" y="150" fill="#dcebf7" font-size="10" font-family="var(--mono)">.read_value()</text>
+            </g>
+            <g class="git-node" data-key="asyncua" tabindex="0" role="button">
+              <rect class="node-box" x="190" y="80" width="140" height="92" rx="12" fill="#0b2236" stroke="#38bdf8" stroke-width="1.7"/>
+              <text x="206" y="108" fill="#38bdf8" font-size="12">asyncua</text>
+              <text x="206" y="130" fill="#dcebf7" font-size="10" font-family="var(--mono)">Client</text>
+              <text x="206" y="150" fill="#8ea8bd" font-size="10">连接/会话</text>
+            </g>
+            <g class="git-edge" data-key="clientapp"><path d="M180 126 H186" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#o-arrow-blue)"/></g>
+            <g class="git-edge" data-key="asyncua"><path d="M334 126 H348" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#o-arrow-blue)"/></g>
+            <g class="git-node" data-key="secure" tabindex="0" role="button">
+              <rect class="node-box" x="352" y="80" width="140" height="92" rx="12" fill="#10263a" stroke="#f5b942" stroke-width="1.7"/>
+              <text x="368" y="108" fill="#f5b942" font-size="12">Secure</text>
+              <text x="368" y="130" fill="#dcebf7" font-size="10" font-family="var(--mono)">Channel</text>
+              <text x="368" y="150" fill="#8ea8bd" font-size="10">签名/加密</text>
+            </g>
+            <g class="git-edge" data-key="secure"><path d="M496 126 H508" fill="none" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#o-arrow-teal)"/></g>
+            <g class="git-node" data-key="session" tabindex="0" role="button">
+              <rect class="node-box" x="512" y="80" width="140" height="92" rx="12" fill="#10263a" stroke="#a78bfa" stroke-width="1.7"/>
+              <text x="528" y="108" fill="#c4b5fd" font-size="12">Session</text>
+              <text x="528" y="130" fill="#dcebf7" font-size="10" font-family="var(--mono)">认证/订阅</text>
+              <text x="528" y="150" fill="#8ea8bd" font-size="10">上下文</text>
+            </g>
+            <g class="git-edge" data-key="session"><path d="M656 126 H668" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#o-arrow-blue)"/></g>
+            <g class="git-node" data-key="service" tabindex="0" role="button">
+              <rect class="node-box" x="672" y="80" width="140" height="92" rx="12" fill="#10263a" stroke="#2dd4bf" stroke-width="1.7"/>
+              <text x="688" y="108" fill="#2dd4bf" font-size="12">Service</text>
+              <text x="688" y="130" fill="#dcebf7" font-size="10" font-family="var(--mono)">Read/Write</text>
+              <text x="688" y="150" fill="#8ea8bd" font-size="10">Browse/Call</text>
+            </g>
+            <g class="git-edge" data-key="service"><path d="M816 126 H828" fill="none" stroke="#f5b942" stroke-width="1.8" marker-end="url(#o-arrow-amber)"/></g>
+            <g class="git-node" data-key="transport" tabindex="0" role="button">
+              <rect class="node-box" x="832" y="80" width="140" height="92" rx="12" fill="#10263a" stroke="#38bdf8" stroke-width="1.7"/>
+              <text x="848" y="108" fill="#38bdf8" font-size="12">Transport</text>
+              <text x="848" y="130" fill="#dcebf7" font-size="10" font-family="var(--mono)">opc.tcp</text>
+              <text x="848" y="150" fill="#8ea8bd" font-size="10">二进制/HTTPS</text>
+            </g>
+            <g class="git-edge" data-key="transport"><path d="M976 126 H992" fill="none" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#o-arrow-teal)"/></g>
+            <g class="git-node" data-key="server" tabindex="0" role="button">
+              <rect class="node-box" x="996" y="80" width="150" height="92" rx="12" fill="#171c2e" stroke="#f5b942" stroke-width="1.7"/>
+              <text x="1012" y="108" fill="#f5b942" font-size="12">OPC UA</text>
+              <text x="1012" y="130" fill="#dcebf7" font-size="11" font-family="var(--mono)">Server</text>
+              <text x="1012" y="150" fill="#8ea8bd" font-size="10">地址空间</text>
+            </g>
+
+            <!-- Server 向下对齐：Server → Address Space → Node → DataValue -->
+            <g class="git-edge" data-key="address"><path d="M1071 172 V206" fill="none" stroke="#f5b942" stroke-width="1.8" marker-end="url(#o-arrow-amber)"/></g>
+            <g class="git-node" data-key="address" tabindex="0" role="button">
+              <rect class="node-box" x="960" y="210" width="230" height="82" rx="12" fill="#171c2e" stroke="#a78bfa" stroke-width="1.7"/>
+              <text x="978" y="238" fill="#c4b5fd" font-size="13" font-family="var(--mono)">Address Space</text>
+              <text x="978" y="260" fill="#8ea8bd" font-size="10">Objects/Root → Device → Node</text>
+            </g>
+            <g class="git-edge" data-key="node"><path d="M1075 292 V326" fill="none" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#o-arrow-teal)"/></g>
+            <g class="git-node" data-key="node" tabindex="0" role="button">
+              <rect class="node-box" x="960" y="330" width="230" height="82" rx="12" fill="#171c2e" stroke="#38bdf8" stroke-width="1.7"/>
+              <text x="978" y="358" fill="#38bdf8" font-size="13" font-family="var(--mono)">Node / Attribute</text>
+              <text x="978" y="380" fill="#8ea8bd" font-size="10">NodeId / BrowseName / AccessLevel</text>
+            </g>
+            <g class="git-edge" data-key="datavalue"><path d="M1075 412 V446" fill="none" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#o-arrow-blue)"/></g>
+            <g class="git-node" data-key="datavalue" tabindex="0" role="button">
+              <rect class="node-box" x="960" y="450" width="230" height="82" rx="12" fill="#171c2e" stroke="#2dd4bf" stroke-width="1.7"/>
+              <text x="978" y="478" fill="#2dd4bf" font-size="13" font-family="var(--mono)">DataValue</text>
+              <text x="978" y="500" fill="#8ea8bd" font-size="10">Value / Status / SourceTimestamp</text>
+            </g>
+
+            <!-- Service 业务分支：Call 与 Subscription -->
+            <g class="git-edge" data-key="method">
+              <path d="M700 172 C700 250 485 250 485 326" fill="none" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#o-arrow-rose)"/>
+              <text x="548" y="246" fill="#fb7185">Call</text>
+            </g>
+            <g class="git-node" data-key="method" tabindex="0" role="button">
+              <rect class="node-box" x="360" y="330" width="250" height="82" rx="12" fill="#10263a" stroke="#fb7185" stroke-width="1.7"/>
+              <text x="378" y="358" fill="#fb7185" font-size="13" font-family="var(--mono)">Call Method</text>
+              <text x="378" y="380" fill="#8ea8bd" font-size="10">服务端执行 → 返回结果/状态</text>
+            </g>
+
+            <g class="git-edge" data-key="subscription">
+              <path d="M742 172 V566" fill="none" stroke="#f5b942" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#o-arrow-amber)"/>
+              <text x="752" y="300" fill="#f5b942">CreateSubscription</text>
+              <text x="752" y="316" fill="#f5b942">Publish</text>
+            </g>
+            <g class="git-node" data-key="subscription" tabindex="0" role="button">
+              <rect class="node-box" x="600" y="570" width="280" height="82" rx="12" fill="#171c2e" stroke="#f5b942" stroke-width="1.7"/>
+              <text x="618" y="598" fill="#f5b942" font-size="13" font-family="var(--mono)">Subscription</text>
+              <text x="618" y="620" fill="#8ea8bd" font-size="10">MonitoredItem → DataChange → Publish</text>
+            </g>
+
+            <g class="git-edge" data-key="security">
+              <path d="M430 178 C430 260 280 260 280 178" fill="none" stroke="#f5b942" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#o-arrow-amber)"/>
+              <text x="300" y="250" fill="#f5b942">证书 / 信任</text>
+            </g>
+          </svg>
+        </div>
+        <div class="async-quick" id="opcua-quick"></div>
+        <div class="gitlab-legend">
+          <span><i style="background:#38bdf8"></i>Client / Session</span>
+          <span><i style="background:#f5b942"></i>SecureChannel / 订阅</span>
+          <span><i style="background:#a78bfa"></i>Server / 地址空间</span>
+          <span><i style="background:#2dd4bf"></i>Service / DataValue</span>
+        </div>
+      </div>
+      <div class="async-view" id="view-opcflow" data-view="opcflow">
+        <div class="gitlab-toolbar">
+          <strong>OPC UA 请求流程</strong>
+          <span>连接 → Node → Read → Subscription → Publish → 关闭</span>
+        </div>
+        <p class="async-note">把 asyncua 的一次完整使用拆成步骤：Client 连接、Node 读取、DataValue、订阅和 Publish。每一步都会显示当前连接栈、服务调用和服务端状态。</p>
+        <div class="async-stepper" id="opcflow-stepper">
+          <div class="step-toolbar">
+            <button type="button" class="step-btn" data-opcflow-prev>← 上一步</button>
+            <button type="button" class="step-btn step-primary" data-opcflow-next>下一步 →</button>
+            <button type="button" class="step-btn" data-opcflow-play>▶ 播放</button>
+            <button type="button" class="step-btn" data-opcflow-reset>↺ 重置</button>
+            <span class="step-counter" data-opcflow-counter>0 / 0</span>
+          </div>
+          <div class="task-grid">
+            <section class="task-card task-main">
+              <div class="task-card-head"><span>CLIENT</span><b>连接栈</b></div>
+              <p class="task-state" id="opcflow-conn">未连接</p>
+              <small id="opcflow-conn-detail">TCP / SecureChannel / Session</small>
+            </section>
+            <section class="task-card task-t2">
+              <div class="task-card-head"><span>OPERATION</span><b>当前操作</b></div>
+              <p class="task-state" id="opcflow-op">—</p>
+              <small id="opcflow-op-detail">服务调用</small>
+            </section>
+            <section class="task-card task-coroutine">
+              <div class="task-card-head"><span>SERVER</span><b>服务端 / 结果</b></div>
+              <p class="task-state" id="opcflow-server">—</p>
+              <small id="opcflow-server-detail">Node / DataValue</small>
+            </section>
+          </div>
+          <div class="state-grid">
+            <section class="state-box">
+              <h3>请求 / 响应 <small>request / response</small></h3>
+              <div class="queue-items" id="opcflow-request"></div>
+            </section>
+            <section class="state-box">
+              <h3>订阅 / 通知 <small>Subscription / Publish</small></h3>
+              <div class="queue-items" id="opcflow-subscription"></div>
+            </section>
+          </div>
+          <div class="event-box">
+            <b>本步发生了什么</b>
+            <p id="opcflow-event"></p>
+          </div>
+        </div>
+        <div class="async-code-wrap">
+          <div class="async-code-title">完整代码：asyncua Client / Read / Subscription</div>
+<pre class="async-code" id="opcflow-code"><code><span class="code-line" data-line="1">01  import asyncio</span>
+<span class="code-line" data-line="2">02  from asyncua import Client</span>
+<span class="code-line" data-line="3">03  </span>
+<span class="code-line" data-line="4">04  async def handler(event):</span>
+<span class="code-line" data-line="5">05      print("changed:", event.monitored_item.Value.Value)</span>
+<span class="code-line" data-line="6">06  </span>
+<span class="code-line" data-line="7">07  async def main():</span>
+<span class="code-line" data-line="8">08      client = Client("opc.tcp://127.0.0.1:4840")</span>
+<span class="code-line" data-line="9">09      await client.connect()</span>
+<span class="code-line" data-line="10">10      node = client.get_node("ns=2;i=5")</span>
+<span class="code-line" data-line="11">11      dv = await node.read_data_value()</span>
+<span class="code-line" data-line="12">12      print(dv.Value.Value, dv.StatusCode)</span>
+<span class="code-line" data-line="13">13  </span>
+<span class="code-line" data-line="14">14      sub = await client.create_subscription(1000, handler)</span>
+<span class="code-line" data-line="15">15      await sub.subscribe_data_change(node)</span>
+<span class="code-line" data-line="16">16      await asyncio.sleep(3)</span>
+<span class="code-line" data-line="17">17      await client.disconnect()</span>
+<span class="code-line" data-line="18">18  </span>
+<span class="code-line" data-line="19">19  asyncio.run(main())</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <aside class="gitlab-detail" id="async-detail" aria-live="polite"></aside>
+  </div>
+
+  <p class="gitlab-footnote">
+    提示：点击节点/箭头查看代码、输出和原理；手机可左右滑动图区。
+    <a href="/note/async">→ 对应的实验一笔记</a>
+  </p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/asyncopc.js?v=20261233"></script>
+{% endblock %}

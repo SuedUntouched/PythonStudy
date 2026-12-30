@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonStudy 综合化学习站：知识图谱、Markdown 笔记、案例与代码沙盒">
+  <title>实验2 · 分布式计算 · PythonStudy</title>
+  <link rel="stylesheet" href="static/css/app.css?v=20261239">
+  
+</head>
+<body class="note-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PS</span>
+      <span class="brand-text">
+        <strong>PythonStudy</strong>
+        <small>综合化学习站</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">学习 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="index.html#graph">知识图谱</a>
+          <a href="index.html#notes">全部笔记</a>
+          <a href="index.html#cases">案例</a>
+          <a href="progress.html">学习进度</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">实验室 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="weblab.html">Web 综合实验室</a>
+          <a href="algolab.html">算法实验室</a>
+          <a href="dslab.html">数据结构实验室</a>
+          <a href="gitlab.html">Git 工作流</a>
+          <a href="asynclab.html">异步 / OPC UA</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">工具 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="editor.html">代码沙盒</a>
+          <a class="nav-external" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">虚拟实验 ↗</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-account">
+      <button class="account-btn" id="login-entry" type="button" data-login-open>登录</button>
+      <div class="account-chip" id="account-chip" hidden>
+        <span class="account-dot"></span>
+        <b id="account-name">Sued</b>
+        <button id="logout-entry" type="button">退出</button>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="打开导航">☰</button>
+  </header>
+
+  
+<div class="note-shell">
+  <aside class="note-toc">
+    <a class="back-link" href="index.html#notes">← 返回笔记列表</a>
+    <div class="toc-note-meta">
+      <span class="note-icon">🗄️</span>
+      <div>
+        <strong>HDFS / Hive / DataX / Presto</strong>
+        <small>大数据平台</small>
+      </div>
+    </div>
+    <h2>本页目录</h2>
+    <nav>
+      
+        
+          
+            <a href="#_1" class="toc-h2">目录</a>
+          
+        
+          
+            <a href="#0-python" class="toc-h2">0. 先看：和 Python 网页笔记的差别</a>
+          
+        
+          
+            <a href="#1" class="toc-h2">1. 分布式存储与计算到底在解决什么</a>
+          
+        
+          
+            <a href="#2" class="toc-h2">2. 虚拟实验环境准备</a>
+          
+        
+          
+            <a href="#3-linux-vim" class="toc-h2">3. Linux 终端与 vim：实验二的“手”</a>
+          
+        
+          
+            <a href="#4-hdfs" class="toc-h2">4. HDFS：把文件切成块存到多台机器</a>
+          
+        
+          
+            <a href="#5-hive-sql-hdfs" class="toc-h2">5. Hive：用 SQL 管理 HDFS 上的数据</a>
+          
+        
+          
+            <a href="#6-datax-mysql-hive" class="toc-h2">6. DataX：把 MySQL 数据搬到 Hive</a>
+          
+        
+          
+            <a href="#7-presto" class="toc-h2">7. Presto：跨数据源的低延迟查询</a>
+          
+        
+          
+            <a href="#8" class="toc-h2">8. 完整实验流程：从建库到可视化</a>
+          
+        
+          
+            <a href="#9" class="toc-h2">9. 练习题：把实验一的数据接进来</a>
+          
+        
+          
+            <a href="#10" class="toc-h2">10. 常见报错与排查表</a>
+          
+        
+          
+            <a href="#11_1" class="toc-h2">11. 语法速查表</a>
+          
+        
+          
+            <a href="#12" class="toc-h2">12. 术语表</a>
+          
+        
+      
+    </nav>
+    <div class="toc-actions">
+      <a class="btn btn-small btn-ghost" href="editor.html">打开代码沙盒</a>
+      <a class="btn btn-small btn-ghost" href="index.html#graph">回到图谱</a>
+    </div>
+  </aside>
+
+  <div class="note-resizer" id="note-resizer" role="separator" aria-orientation="vertical" title="拖动调整目录宽度"></div>
+
+  <article class="note-article">
+    <header class="note-header">
+      <div class="note-kicker">
+        <span>大数据平台</span>
+        <span>综合实战</span>
+        <span>26.6k 字</span>
+      </div>
+      <h1>实验2 · 分布式计算</h1>
+      <p>MySQL → DataX → HDFS → Hive → Presto 的离线分析链路，含 Linux/vim、虚拟实验环境、完整实验流程与排错。</p>
+      <div class="note-tags">
+        <span>HDFS</span><span>Hive</span><span>DataX</span><span>Presto</span>
+      </div>
+    </header>
+    <div class="markdown-body">
+      <p>这份笔记对应：</p>
+<ul>
+<li>《大数据技术实验指导书 Part 2（虚拟系统版 / 实体设备版）》：分布式存储、DataX、Hive、Presto、Metabase；</li>
+<li>《大数据技术实验指导书 Part 3：数据分析》与 2026 年《大数据技术实验：工业智能-数据分析》PPT：轴承振动信号、时频域特征、传统机器学习、PyTorch 与端到端诊断。</li>
+</ul>
+<p>实验二主线的学习目标是：</p>
+<div class="codehilite"><pre><span></span><code>MySQL 业务数据
+  → DataX 抽取
+  → HDFS 分布式存储
+  → Hive 数据仓库
+  → Presto 查询计算
+  → 统计结果 / 可视化
+</code></pre></div>
+
+<p>实验三则在“存得下、查得动”之后继续往前一步：</p>
+<div class="codehilite"><pre><span></span><code>轴承振动数据
+  → 数据质量检查
+  → 时域 / 频域 / 包络特征
+  → 传统机器学习分类
+  → PyTorch 端到端诊断
+  → 测试集预测与实验报告
+</code></pre></div>
+
+<p>和之前的《Python 网页制作笔记》相比，这份笔记补上了“数据仓库 + 分布式存储 + 离线计算 + 工业数据分析”这一段。</p>
+<p>之前的笔记解决的是：</p>
+<div class="codehilite"><pre><span></span><code>PLC / OPC UA → Python → MySQL → FastAPI → ECharts
+</code></pre></div>
+
+<p>这份笔记解决的是：</p>
+<div class="codehilite"><pre><span></span><code>MySQL → DataX → HDFS/Hive → Presto → 查询结果
+</code></pre></div>
+
+<p>两份笔记连起来，才是一条完整的工业数据链路：</p>
+<div class="codehilite"><pre><span></span><code>采集 → 存储 → 分布式仓库 → 分析 → 展示
+</code></pre></div>
+
+<hr />
+<h2 id="_1">目录</h2>
+<ul>
+<li><a href="#0-先看和-python-网页笔记的差别">0. 先看：和 Python 网页笔记的差别</a></li>
+<li><a href="#1-分布式存储与计算到底在解决什么">1. 分布式存储与计算到底在解决什么</a></li>
+<li><a href="#2-虚拟实验环境准备">2. 虚拟实验环境准备</a></li>
+<li><a href="#3-linux-终端与-vim实验二的手">3. Linux 终端与 vim：实验二的“手”</a></li>
+<li><a href="#4-hdfs把文件切成块存到多台机器">4. HDFS：把文件切成块存到多台机器</a></li>
+<li><a href="#5-hive用-sql-管理-hdfs-上的数据">5. Hive：用 SQL 管理 HDFS 上的数据</a></li>
+<li><a href="#6-datax把-mysql-数据搬到-hive">6. DataX：把 MySQL 数据搬到 Hive</a></li>
+<li><a href="#7-presto跨数据源的低延迟查询">7. Presto：跨数据源的低延迟查询</a></li>
+<li><a href="#8-完整实验流程从建库到可视化">8. 完整实验流程：从建库到可视化</a></li>
+<li><a href="#9-练习题把实验一的数据接进来">9. 练习题：把实验一的数据接进来</a></li>
+<li><a href="#10-常见报错与排查表">10. 常见报错与排查表</a></li>
+<li><a href="#11-语法速查表">11. 语法速查表</a></li>
+<li><a href="#12-术语表">12. 术语表</a></li>
+</ul>
+<hr />
+<h2 id="0-python">0. 先看：和 Python 网页笔记的差别</h2>
+<h3 id="01">0.1 两份笔记的知识地图</h3>
+<table>
+<thead>
+<tr>
+<th>知识</th>
+<th>Python 网页笔记</th>
+<th>本笔记</th>
+<th>关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML / CSS</td>
+<td>有</td>
+<td>不需要</td>
+<td>网页展示层，实验二不涉及</td>
+</tr>
+<tr>
+<td>JavaScript / fetch</td>
+<td>有</td>
+<td>少量</td>
+<td>后面做可视化时可用</td>
+</tr>
+<tr>
+<td>ECharts</td>
+<td>有</td>
+<td>可用</td>
+<td>查询结果最终可交给 ECharts</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>有</td>
+<td>重点</td>
+<td>DataX 任务文件就是 JSON</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>有</td>
+<td>少量</td>
+<td>DataX 启动命令是 Python</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>有</td>
+<td>复习 + 扩展</td>
+<td>实验二把 MySQL 当数据源</td>
+</tr>
+<tr>
+<td>Linux 终端</td>
+<td>没讲</td>
+<td>新讲</td>
+<td>实验二必须会 <code>cd</code>、<code>vim</code>、<code>pwd</code></td>
+</tr>
+<tr>
+<td>HDFS</td>
+<td>没讲</td>
+<td>新讲</td>
+<td>分布式文件存储</td>
+</tr>
+<tr>
+<td>Hive</td>
+<td>没讲</td>
+<td>新讲</td>
+<td>类 SQL 数据仓库</td>
+</tr>
+<tr>
+<td>DataX</td>
+<td>没讲</td>
+<td>新讲</td>
+<td>MySQL → HDFS 同步</td>
+</tr>
+<tr>
+<td>Presto</td>
+<td>没讲</td>
+<td>新讲</td>
+<td>跨数据源查询</td>
+</tr>
+<tr>
+<td>分布式计算原理</td>
+<td>没讲</td>
+<td>新讲</td>
+<td>为什么不用单机 MySQL 直接算</td>
+</tr>
+</tbody>
+</table>
+<h3 id="02">0.2 最明显的能力变化</h3>
+<p>之前写网页，核心是：</p>
+<div class="codehilite"><pre><span></span><code>把数据从 MySQL 查出来
+  → 用 FastAPI 返回 JSON
+  → 用 ECharts 画图
+</code></pre></div>
+
+<p>这次做分布式，核心是：</p>
+<div class="codehilite"><pre><span></span><code>把 MySQL 的数据抽到 HDFS
+  → 在 Hive 里建表
+  → 用 SQL 做聚合
+  → 用 Presto 查询
+</code></pre></div>
+
+<p>一个是“应用层”，一个是“数据层”。</p>
+<h3 id="03">0.3 之前会的，哪些能直接用</h3>
+<table>
+<thead>
+<tr>
+<th>已会知识</th>
+<th>在实验二里的用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL 的 <code>SELECT</code>、<code>WHERE</code>、<code>GROUP BY</code></td>
+<td>HiveQL / Presto SQL 基本通用</td>
+</tr>
+<tr>
+<td>MySQL 的库、表、字段、主键</td>
+<td>理解 Hive 库表的起点</td>
+</tr>
+<tr>
+<td>JSON 对象/数组</td>
+<td>写 DataX 的 <code>job.json</code></td>
+</tr>
+<tr>
+<td>Python 命令</td>
+<td>执行 <code>python datax/bin/datax.py ...</code></td>
+</tr>
+<tr>
+<td>数据可视化</td>
+<td>Presto 查询结果可以接到 ECharts/FastAPI</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>写 HQL、SQL、JSON，做代码管理</td>
+</tr>
+<tr>
+<td>浏览器 F12</td>
+<td>看虚拟实验页面请求和报错</td>
+</tr>
+</tbody>
+</table>
+<h3 id="04">0.4 之前没讲、这次必须补的</h3>
+<div class="codehilite"><pre><span></span><code>Linux 基本命令
+vim 的三种模式
+HDFS 的块、副本、NameNode、DataNode
+Hive 的库、表、分区、内部表/外部表
+HiveQL 和 MySQL SQL 的差异
+DataX 的 reader / writer / channel
+Presto 的 catalog / schema / MPP 查询
+虚拟实验系统的四个功能区
+</code></pre></div>
+
+<blockquote>
+<p>结论：实验二不是“再学一个 Python 库”，而是换了一套数据基础设施。<br />
+之前的 SQL、JSON、Python 是迁移能力；Linux、HDFS、Hive、DataX、Presto 是这次的新知识。</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 分布式存储与计算到底在解决什么</h2>
+<h3 id="11">1.1 先看单机的问题</h3>
+<p>假设一台机器只有 1 块 1 TB 硬盘，采集了 5 TB 数据：</p>
+<div class="codehilite"><pre><span></span><code>单机 MySQL：
+  - 硬盘放不下
+  - 查询越来越慢
+  - 一台机器坏了，数据可能全丢
+  - 只能纵向扩展：换更贵的 CPU、内存、磁盘
+</code></pre></div>
+
+<p>分布式要解决的是：</p>
+<div class="codehilite"><pre><span></span><code>把数据拆开，放到多台机器
+把计算拆开，让多台机器一起算
+某台机器坏了，还有其他副本
+</code></pre></div>
+
+<h3 id="12-vs">1.2 集中式 vs 分布式</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>集中式</th>
+<th>分布式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据位置</td>
+<td>一台机器</td>
+<td>多台机器</td>
+</tr>
+<tr>
+<td>存储扩展</td>
+<td>换更大的磁盘</td>
+<td>加机器</td>
+</tr>
+<tr>
+<td>计算扩展</td>
+<td>换更强的 CPU</td>
+<td>加机器并行算</td>
+</tr>
+<tr>
+<td>故障影响</td>
+<td>单点故障</td>
+<td>有副本、可容错</td>
+</tr>
+<tr>
+<td>管理复杂度</td>
+<td>低</td>
+<td>高</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>小数据、事务</td>
+<td>大数据、批处理、分析</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-hdfs">1.3 HDFS 的核心概念</h3>
+<p>HDFS（Hadoop Distributed File System）是分布式文件系统。</p>
+<p>它把一个大文件切成固定大小的 <strong>block</strong>，每个 block 存多份 <strong>replica</strong>。</p>
+<p>例如：</p>
+<div class="codehilite"><pre><span></span><code>文件大小：1 GB
+block 大小：128 MB
+副本数：3
+
+block 数 = ceil(1 GB / 128 MB) = 8 个
+实际占用 = 8 × 128 MB × 3 = 3 GB
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NameNode</td>
+<td>记录“文件 → block → 在哪台 DataNode”的元数据</td>
+</tr>
+<tr>
+<td>DataNode</td>
+<td>真正存 block 的机器</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>读写 HDFS 的程序</td>
+</tr>
+<tr>
+<td>Block</td>
+<td>HDFS 的存储单位，默认 128 MB</td>
+</tr>
+<tr>
+<td>Replica</td>
+<td>每个 block 的副本，默认 3 份</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注意：HDFS 适合“一次写入、多次读取”的大文件，不适合频繁修改的小文件。<br />
+所以它常用来做数据仓库的底层存储，而不是替代 MySQL 做业务库。</p>
+</blockquote>
+<h3 id="14-hive-hdfs">1.4 Hive 在 HDFS 上面做了什么</h3>
+<p>HDFS 只会存文件，不会理解“表”和“列”。</p>
+<p>Hive 在 HDFS 上加了一层：</p>
+<div class="codehilite"><pre><span></span><code>Hive 数据库 = HDFS 上的一个目录
+Hive 表     = HDFS 上的一个子目录
+Hive 列     = 读取文件时解析出来的字段
+</code></pre></div>
+
+<p>所以 Hive 常被称为：</p>
+<div class="codehilite"><pre><span></span><code>Schema on Read：读的时候才套用表结构
+</code></pre></div>
+
+<p>这和 MySQL 的“写的时候必须符合表结构”不一样。</p>
+<h3 id="15-presto">1.5 Presto 又是什么</h3>
+<p>Hive 适合离线批处理，但一条查询可能要等很久。</p>
+<p>Presto 是一个分布式 SQL 查询引擎：</p>
+<div class="codehilite"><pre><span></span><code>Presto 不存数据
+  → 它从 Hive/MySQL 等数据源读数据
+  → 用多台机器并行计算
+  → 快速返回查询结果
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>是否存数据</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HDFS</td>
+<td>存</td>
+<td>分布式文件存储</td>
+</tr>
+<tr>
+<td>Hive</td>
+<td>元数据 + 表定义</td>
+<td>把 HDFS 文件映射成表，执行 HiveQL</td>
+</tr>
+<tr>
+<td>Presto</td>
+<td>不存</td>
+<td>跨数据源查询、聚合、低延迟分析</td>
+</tr>
+<tr>
+<td>DataX</td>
+<td>不存</td>
+<td>数据同步/搬运</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>存</td>
+<td>业务库、实验一的数据源</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16">1.6 一张图记住</h3>
+<div class="codehilite"><pre><span></span><code>          ┌─────────────────────────────┐
+          │        Web / 可视化          │
+          │  ECharts、FastAPI、HUE       │
+          └─────────────┬───────────────┘
+                        │ SQL
+          ┌─────────────▼───────────────┐
+          │           Presto            │
+          │      跨数据源查询引擎        │
+          └─────────────┬───────────────┘
+                        │ 读 Hive 表
+          ┌─────────────▼───────────────┐
+          │            Hive             │
+          │  库 / 表 / 分区 / HiveQL     │
+          └─────────────┬───────────────┘
+                        │ 元数据映射
+          ┌─────────────▼───────────────┐
+          │            HDFS             │
+          │  NameNode + DataNode + Block │
+          └─────────────┬───────────────┘
+                        ▲
+                        │ DataX
+          ┌─────────────┴───────────────┐
+          │           MySQL             │
+          │  实验一采集的业务数据        │
+          └─────────────────────────────┘
+</code></pre></div>
+
+<hr />
+<h2 id="2">2. 虚拟实验环境准备</h2>
+<h3 id="21">2.1 你真正需要准备的东西</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要求</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浏览器</td>
+<td>Chrome / Edge</td>
+<td>推荐 1920×1080</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>能访问虚拟实验系统</td>
+<td>校园网/允许的网络</td>
+</tr>
+<tr>
+<td>账号</td>
+<td>学号 + 姓名</td>
+<td>按指导书登录</td>
+</tr>
+<tr>
+<td>虚拟实验地址</td>
+<td><code>http://39.107.27.192:8080/</code></td>
+<td>已测试可访问</td>
+</tr>
+<tr>
+<td>剪贴板</td>
+<td>允许复制粘贴</td>
+<td>从 VS Code 复制 SQL/JSON</td>
+</tr>
+<tr>
+<td>文件</td>
+<td><code>.dat</code>、<code>.sql</code>、<code>.json</code></td>
+<td>数据、SQL 导出、DataX 任务</td>
+</tr>
+</tbody>
+</table>
+<p>不需要在本机安装：</p>
+<div class="codehilite"><pre><span></span><code>Hadoop、HDFS、Hive、DataX、Presto、Java
+</code></pre></div>
+
+<p>这些都在虚拟系统里。</p>
+<h3 id="22">2.2 登录与入口</h3>
+<p>打开：</p>
+<div class="codehilite"><pre><span></span><code>http://39.107.27.192:8080/
+</code></pre></div>
+
+<p>输入学号和姓名，进入系统后会看到两个入口：</p>
+<div class="codehilite"><pre><span></span><code>案例演示
+  → 看分布式存储、集中式/分布式计算原理
+
+虚拟实验
+  → 真正动手：Hive / Linux / MySQL / Presto
+</code></pre></div>
+
+<p><img alt="虚拟实验入口" src="note-assets/distributed_note_images/lab_entry.png" /></p>
+<blockquote>
+<p>截图来源：实验指导书 Part 2。<br />
+进入“案例演示”后，先看分布式存储和计算演示，再进入“虚拟实验”。</p>
+</blockquote>
+<h3 id="23">2.3 虚拟实验界面的四个区域</h3>
+<p>进入虚拟实验后，页面中间有四个切换按钮：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>作用</th>
+<th>你会在这里做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hue / Hive</td>
+<td>图形化 Hive 操作</td>
+<td>建库、建表、加载数据、查询</td>
+</tr>
+<tr>
+<td>Linux 终端</td>
+<td>Linux 命令行</td>
+<td><code>vim</code> 写文件、运行 DataX</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>MySQL 操作</td>
+<td>建库、导入 <code>.sql</code>、验证数据</td>
+</tr>
+<tr>
+<td>Presto</td>
+<td>查询引擎</td>
+<td>聚合查询、结果验证</td>
+</tr>
+</tbody>
+</table>
+<p>左侧是指导书步骤，右侧是本地文件和 HDFS 文件列表。</p>
+<p><img alt="虚拟实验界面" src="note-assets/distributed_note_images/lab_ui.png" /></p>
+<h3 id="24-vs-code">2.4 VS Code 在实验二里的角色</h3>
+<p>可以写：</p>
+<div class="codehilite"><pre><span></span><code>.hql / .sql    HiveQL、Presto SQL
+.json          DataX 任务
+.py            辅助脚本
+.md            实验记录
+</code></pre></div>
+
+<p>但 VS Code 不能直接代替虚拟系统：</p>
+<div class="codehilite"><pre><span></span><code>VS Code 写的 Hive SQL
+  → 复制到 Hue/Hive 文本区运行
+
+VS Code 写的 DataX JSON
+  → 复制到虚拟 Linux 终端里的文件
+  → 再执行 python datax/bin/datax.py ...
+
+VS Code 写的 python 命令
+  → 本地没有 datax/bin/datax.py
+  → 必须在虚拟 Linux 里执行
+</code></pre></div>
+
+<p>推荐目录：</p>
+<div class="codehilite"><pre><span></span><code>exp2/
+├── 01_create_db.hql
+├── 02_create_table.hql
+├── 03_load_data.hql
+├── 04_query.sql
+├── data_job_ods_mes_operation.json
+└── notes.md
+</code></pre></div>
+
+<h3 id="25">2.5 浏览器使用建议</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复制 SQL</td>
+<td>先用 VS Code 写好，再整体粘贴</td>
+</tr>
+<tr>
+<td>看结果</td>
+<td>每次只运行一小段，避免一长串报错找不到位置</td>
+</tr>
+<tr>
+<td>截图</td>
+<td>建库、建表、加载、导入、DataX、查询各截一张</td>
+</tr>
+<tr>
+<td>刷新</td>
+<td>运行后刷新左侧目录，确认库/表/文件出现</td>
+</tr>
+<tr>
+<td>编码</td>
+<td>统一 UTF-8，避免中文列名/数据乱码</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-linux-vim">3. Linux 终端与 vim：实验二的“手”</h2>
+<h3 id="31-linux">3.1 为什么必须会 Linux</h3>
+<p>虚拟系统里的 DataX、本地文件、HDFS 路径都在 Linux 终端里操作。</p>
+<p>你至少要会：</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">pwd</span>
+ls
+<span class="nb">cd</span>
+mkdir
+vim
+cat
+wc
+</code></pre></div>
+
+<h3 id="32">3.2 命令示例与输出</h3>
+<h4 id="pwd"><code>pwd</code>：我现在在哪</h4>
+<div class="codehilite"><pre><span></span><code><span class="nb">pwd</span>
+</code></pre></div>
+
+<p>示例输出：</p>
+<div class="codehilite"><pre><span></span><code>/root
+</code></pre></div>
+
+<p>说明当前在 <code>/root</code> 目录。</p>
+<h4 id="ls"><code>ls</code>：当前目录有什么</h4>
+<div class="codehilite"><pre><span></span><code>ls<span class="w"> </span>-lh
+</code></pre></div>
+
+<p>示例输出：</p>
+<div class="codehilite"><pre><span></span><code>total 12K
+-rw-r--r-- 1 root root 6.9K Nov 18 10:00 ods_mes_operation.sql
+-rw-r--r-- 1 root root 1.6K Nov 18 10:05 data_job_ods_mes_operation.json
+</code></pre></div>
+
+<p><code>-l</code> 是长格式，<code>-h</code> 是把大小显示成 K/M/G。</p>
+<h4 id="cd"><code>cd</code>：切换目录</h4>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/root
+<span class="nb">pwd</span>
+</code></pre></div>
+
+<p>输出：</p>
+<div class="codehilite"><pre><span></span><code>/root
+</code></pre></div>
+
+<h4 id="mkdir"><code>mkdir</code>：新建目录</h4>
+<div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/root/exp2
+ls
+</code></pre></div>
+
+<p>输出中会出现：</p>
+<div class="codehilite"><pre><span></span><code>exp2
+</code></pre></div>
+
+<h4 id="cat"><code>cat</code>：查看文件内容</h4>
+<div class="codehilite"><pre><span></span><code>cat<span class="w"> </span>/root/name.dat
+</code></pre></div>
+
+<p>示例输出：</p>
+<div class="codehilite"><pre><span></span><code>1;张三;篮球,音乐;北京:海淀,上海:浦东
+2;李四;足球;西安:雁塔
+</code></pre></div>
+
+<h4 id="wc-l"><code>wc -l</code>：统计行数</h4>
+<div class="codehilite"><pre><span></span><code>wc<span class="w"> </span>-l<span class="w"> </span>/root/name.dat
+</code></pre></div>
+
+<p>输出：</p>
+<div class="codehilite"><pre><span></span><code>2 /root/name.dat
+</code></pre></div>
+
+<p>表示文件有 2 行。</p>
+<h3 id="33-vim">3.3 vim 的三种模式</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>进入方式</th>
+<th>能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通模式</td>
+<td>启动 vim 后默认</td>
+<td>移动光标、删除、复制</td>
+</tr>
+<tr>
+<td>插入模式</td>
+<td>按 <code>i</code></td>
+<td>输入文字</td>
+</tr>
+<tr>
+<td>命令模式</td>
+<td>按 <code>:</code></td>
+<td>保存、退出</td>
+</tr>
+</tbody>
+</table>
+<p>常用操作：</p>
+<div class="codehilite"><pre><span></span><code>i        进入插入模式
+Esc      回到普通模式
+:w       保存
+:q       退出
+:wq      保存并退出
+:q!      不保存，强制退出
+</code></pre></div>
+
+<h3 id="34-vim-dat">3.4 用 vim 写一个 <code>.dat</code> 文件</h3>
+<div class="codehilite"><pre><span></span><code>vim<span class="w"> </span>/root/name.dat
+</code></pre></div>
+
+<p>步骤：</p>
+<div class="codehilite"><pre><span></span><code>1. 按 i，左下角出现 -- INSERT --
+2. 输入两行数据
+3. 按 Esc
+4. 输入 :wq
+5. 回车
+</code></pre></div>
+
+<p>输入内容：</p>
+<div class="codehilite"><pre><span></span><code>1;张三;篮球,音乐;北京:海淀,上海:浦东
+2;李四;足球;西安:雁塔
+</code></pre></div>
+
+<p>保存后查看：</p>
+<div class="codehilite"><pre><span></span><code>cat<span class="w"> </span>/root/name.dat
+</code></pre></div>
+
+<p>输出：</p>
+<div class="codehilite"><pre><span></span><code>1;张三;篮球,音乐;北京:海淀,上海:浦东
+2;李四;足球;西安:雁塔
+</code></pre></div>
+
+<blockquote>
+<p>这一步的目的：准备一个“本地文件”，后面用 <code>LOAD DATA LOCAL INPATH</code> 装进 Hive。</p>
+</blockquote>
+<h3 id="35-vim-5">3.5 如果不会 vim，至少记住这 5 个键</h3>
+<div class="codehilite"><pre><span></span><code>i → 写
+Esc → 停
+:wq → 保存退出
+:q! → 不保存退出
+</code></pre></div>
+
+<hr />
+<h2 id="4-hdfs">4. HDFS：把文件切成块存到多台机器</h2>
+<h3 id="41-hdfs">4.1 HDFS 的目录长什么样</h3>
+<p>Hive 建库后，HDFS 上会出现：</p>
+<div class="codehilite"><pre><span></span><code>/user/hive/warehouse/数据库名.db/
+</code></pre></div>
+
+<p>Hive 建表后：</p>
+<div class="codehilite"><pre><span></span><code>/user/hive/warehouse/数据库名.db/表名/
+</code></pre></div>
+
+<p>例如：</p>
+<div class="codehilite"><pre><span></span><code>/user/hive/warehouse/zhangsan.db/t1/
+</code></pre></div>
+
+<h3 id="42-hdfs">4.2 常用 HDFS 命令</h3>
+<p>如果虚拟 Linux 终端支持 <code>hdfs</code> 命令，可以这样看：</p>
+<div class="codehilite"><pre><span></span><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span>/user/hive/warehouse
+</code></pre></div>
+
+<p>示例输出：</p>
+<div class="codehilite"><pre><span></span><code>Found 1 items
+drwxr-xr-x   - root supergroup          0 2026-11-18 10:10 /user/hive/warehouse/zhangsan.db
+</code></pre></div>
+
+<p>查看表目录：</p>
+<div class="codehilite"><pre><span></span><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span>/user/hive/warehouse/zhangsan.db
+</code></pre></div>
+
+<p>示例输出：</p>
+<div class="codehilite"><pre><span></span><code>Found 1 items
+drwxr-xr-x   - root supergroup          0 2026-11-18 10:12 /user/hive/warehouse/zhangsan.db/t1
+</code></pre></div>
+
+<p>查看文件：</p>
+<div class="codehilite"><pre><span></span><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span>/user/hive/warehouse/zhangsan.db/t1
+</code></pre></div>
+
+<p>示例输出：</p>
+<div class="codehilite"><pre><span></span><code>-rw-r--r--   3 root supergroup        104 2026-11-18 10:13 /user/hive/warehouse/zhangsan.db/t1/name.dat
+</code></pre></div>
+
+<h3 id="43-hdfs">4.3 HDFS 命令速查</h3>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hdfs dfs -ls 路径</code></td>
+<td>列出目录</td>
+</tr>
+<tr>
+<td><code>hdfs dfs -mkdir -p 路径</code></td>
+<td>创建目录</td>
+</tr>
+<tr>
+<td><code>hdfs dfs -put 本地文件 HDFS路径</code></td>
+<td>上传文件</td>
+</tr>
+<tr>
+<td><code>hdfs dfs -cat 文件</code></td>
+<td>查看文件内容</td>
+</tr>
+<tr>
+<td><code>hdfs dfs -du -h 路径</code></td>
+<td>查看大小</td>
+</tr>
+<tr>
+<td><code>hdfs dfs -rm 文件</code></td>
+<td>删除文件</td>
+</tr>
+<tr>
+<td><code>hdfs dfs -rm -r 目录</code></td>
+<td>递归删除目录</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-hive-mysql">4.4 一个容易混淆的点：Hive 库不是“另一个 MySQL 库”</h3>
+<p>Hive 的 <code>CREATE DATABASE</code> 做的是：</p>
+<div class="codehilite"><pre><span></span><code>在 Hive Metastore 里登记一个数据库
+  +
+在 HDFS 上创建对应目录（通常是 /user/hive/warehouse/库名.db）
+</code></pre></div>
+
+<p>所以“在 Hive 里建库”和“在 HDFS 上建目录”不是两件事，而是同一套映射。</p>
+<hr />
+<h2 id="5-hive-sql-hdfs">5. Hive：用 SQL 管理 HDFS 上的数据</h2>
+<h3 id="51-hive">5.1 Hive 的架构</h3>
+<div class="codehilite"><pre><span></span><code>HiveQL
+  → Hive 解析器
+  → 执行计划
+  → 分布式作业
+  → 读写 HDFS
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metastore</td>
+<td>保存库、表、字段、分区等元数据</td>
+</tr>
+<tr>
+<td>HiveServer</td>
+<td>接收 SQL</td>
+</tr>
+<tr>
+<td>HDFS</td>
+<td>真正存数据</td>
+</tr>
+<tr>
+<td>执行引擎</td>
+<td>把 SQL 变成分布式任务</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-hive-mysql">5.2 Hive 与 MySQL 的差异</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>MySQL</th>
+<th>Hive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>业务数据库</td>
+<td>数据仓库</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>本地行式存储</td>
+<td>HDFS 文件</td>
+</tr>
+<tr>
+<td>写入</td>
+<td>频繁增删改</td>
+<td>批量追加/覆盖</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>毫秒级</td>
+<td>秒到分钟级</td>
+</tr>
+<tr>
+<td>事务</td>
+<td>支持</td>
+<td>有限</td>
+</tr>
+<tr>
+<td>表结构</td>
+<td>写时校验</td>
+<td>读时解析</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>订单、设备实时数据</td>
+<td>海量历史数据分析</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53">5.3 创建数据库</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">zhangsan</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期输出（虚拟系统）：</p>
+<div class="codehilite"><pre><span></span><code>OK
+已创建数据库 zhangsan。刷新左侧目录即可看见。
+</code></pre></div>
+
+<p><img alt="创建 Hive 数据库" src="note-assets/distributed_note_images/hive_create_db.png" /></p>
+<p>查看数据库：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="n">DATABASES</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期输出：</p>
+<div class="codehilite"><pre><span></span><code>default
+zhangsan
+</code></pre></div>
+
+<p>使用数据库：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">USE</span><span class="w"> </span><span class="n">zhangsan</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期输出：</p>
+<div class="codehilite"><pre><span></span><code>OK
+</code></pre></div>
+
+<blockquote>
+<p>建表、查询前必须 <code>USE 数据库</code>，否则可能建到 <code>default</code> 库。</p>
+</blockquote>
+<h3 id="54-map">5.4 创建一张带数组和 Map 的表</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">name</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">hobby</span><span class="w"> </span><span class="nb">ARRAY</span><span class="o">&lt;</span><span class="n">STRING</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">  </span><span class="n">addr</span><span class="w"> </span><span class="k">MAP</span><span class="o">&lt;</span><span class="n">STRING</span><span class="p">,</span><span class="w"> </span><span class="n">STRING</span><span class="o">&gt;</span>
+<span class="p">)</span>
+<span class="k">ROW</span><span class="w"> </span><span class="n">FORMAT</span><span class="w"> </span><span class="n">DELIMITED</span>
+<span class="n">FIELDS</span><span class="w"> </span><span class="n">TERMINATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;;&#39;</span>
+<span class="n">COLLECTION</span><span class="w"> </span><span class="n">ITEMS</span><span class="w"> </span><span class="n">TERMINATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;,&#39;</span>
+<span class="k">MAP</span><span class="w"> </span><span class="n">KEYS</span><span class="w"> </span><span class="n">TERMINATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;:&#39;</span>
+<span class="n">STORED</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">TEXTFILE</span><span class="p">;</span>
+</code></pre></div>
+
+<p>逐行解释：</p>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREATE TABLE t1</code></td>
+<td>建表</td>
+</tr>
+<tr>
+<td><code>id INT</code></td>
+<td>第 1 列，整数</td>
+</tr>
+<tr>
+<td><code>name STRING</code></td>
+<td>第 2 列，字符串</td>
+</tr>
+<tr>
+<td><code>hobby ARRAY&lt;STRING&gt;</code></td>
+<td>第 3 列，字符串数组</td>
+</tr>
+<tr>
+<td><code>addr MAP&lt;STRING,STRING&gt;</code></td>
+<td>第 4 列，键值对</td>
+</tr>
+<tr>
+<td><code>FIELDS TERMINATED BY ';'</code></td>
+<td>列与列之间用分号</td>
+</tr>
+<tr>
+<td><code>COLLECTION ITEMS TERMINATED BY ','</code></td>
+<td>数组元素用逗号</td>
+</tr>
+<tr>
+<td><code>MAP KEYS TERMINATED BY ':'</code></td>
+<td>Map 的 key/value 用冒号</td>
+</tr>
+<tr>
+<td><code>STORED AS TEXTFILE</code></td>
+<td>以文本文件存储</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Hive 建表" src="note-assets/distributed_note_images/hive_create_table.png" /></p>
+<h3 id="55">5.5 准备数据文件</h3>
+<div class="codehilite"><pre><span></span><code>vim<span class="w"> </span>/root/name.dat
+</code></pre></div>
+
+<p>内容：</p>
+<div class="codehilite"><pre><span></span><code>1;张三;篮球,音乐;北京:海淀,上海:浦东
+2;李四;足球;西安:雁塔
+</code></pre></div>
+
+<p>检查：</p>
+<div class="codehilite"><pre><span></span><code>cat<span class="w"> </span>/root/name.dat
+</code></pre></div>
+
+<p>输出：</p>
+<div class="codehilite"><pre><span></span><code>1;张三;篮球,音乐;北京:海淀,上海:浦东
+2;李四;足球;西安:雁塔
+</code></pre></div>
+
+<h3 id="56">5.6 加载本地数据</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">USE</span><span class="w"> </span><span class="n">zhangsan</span><span class="p">;</span>
+<span class="k">LOAD</span><span class="w"> </span><span class="k">DATA</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">INPATH</span><span class="w"> </span><span class="s1">&#39;/root/name.dat&#39;</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期输出：</p>
+<div class="codehilite"><pre><span></span><code>OK
+已切换到数据库 zhangsan。
+OK
+已把 /root/name.dat 装进 zhangsan.t1，现在有 2 行。
+</code></pre></div>
+
+<p><img alt="加载数据到 Hive" src="note-assets/distributed_note_images/hive_load_data.png" /></p>
+<p>注意：</p>
+<div class="codehilite"><pre><span></span><code>LOCAL：从本地文件系统读，文件会被复制到 Hive 仓库
+不带 LOCAL：从 HDFS 读，文件会被移动
+</code></pre></div>
+
+<h3 id="57">5.7 查询验证</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期结果：</p>
+<div class="codehilite"><pre><span></span><code>+----+-------+---------------------+----------------------------------+
+| id | name  | hobby               | addr                             |
++----+-------+---------------------+----------------------------------+
+| 1  | 张三  | [&quot;篮球&quot;,&quot;音乐&quot;]      | {&quot;北京&quot;:&quot;海淀&quot;,&quot;上海&quot;:&quot;浦东&quot;}     |
+| 2  | 李四  | [&quot;足球&quot;]             | {&quot;西安&quot;:&quot;雁塔&quot;}                   |
++----+-------+---------------------+----------------------------------+
+</code></pre></div>
+
+<p>只看某一列：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+</code></pre></div>
+
+<p>输出：</p>
+<div class="codehilite"><pre><span></span><code>1  张三
+2  李四
+</code></pre></div>
+
+<p>统计行数：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+</code></pre></div>
+
+<p>输出：</p>
+<div class="codehilite"><pre><span></span><code>2
+</code></pre></div>
+
+<h3 id="58">5.8 内部表与外部表</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1">-- 内部表（管理表）</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t_internal</span><span class="w"> </span><span class="p">(...);</span>
+
+<span class="c1">-- 外部表</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t_external</span><span class="w"> </span><span class="p">(...)</span>
+<span class="k">LOCATION</span><span class="w"> </span><span class="s1">&#39;/user/hive/warehouse/zhangsan.db/t_external&#39;</span><span class="p">;</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>删除表时</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内部表</td>
+<td>元数据 + 数据都删除</td>
+<td>临时表、中间表</td>
+</tr>
+<tr>
+<td>外部表</td>
+<td>只删元数据，数据保留</td>
+<td>原始数据、共享数据</td>
+</tr>
+</tbody>
+</table>
+<p>初学建议：</p>
+<div class="codehilite"><pre><span></span><code>练习先用内部表，理解 Hive 的建表/加载流程；
+真实数据仓库更常用外部表，避免误删原始数据。
+</code></pre></div>
+
+<h3 id="59">5.9 分区表（理解即可）</h3>
+<p>数据量大时，按日期分区：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ods_mes_operation_part</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">operation_name</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">status</span><span class="w"> </span><span class="n">STRING</span>
+<span class="p">)</span>
+<span class="n">PARTITIONED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="p">(</span><span class="n">dt</span><span class="w"> </span><span class="n">STRING</span><span class="p">)</span>
+<span class="k">ROW</span><span class="w"> </span><span class="n">FORMAT</span><span class="w"> </span><span class="n">DELIMITED</span>
+<span class="n">FIELDS</span><span class="w"> </span><span class="n">TERMINATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;\t&#39;</span><span class="p">;</span>
+</code></pre></div>
+
+<p>加载：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">LOAD</span><span class="w"> </span><span class="k">DATA</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">INPATH</span><span class="w"> </span><span class="s1">&#39;/root/ods_20260901.dat&#39;</span>
+<span class="k">INTO</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ods_mes_operation_part</span>
+<span class="n">PARTITION</span><span class="w"> </span><span class="p">(</span><span class="n">dt</span><span class="o">=</span><span class="s1">&#39;2026-09-01&#39;</span><span class="p">);</span>
+</code></pre></div>
+
+<p>分区的好处：</p>
+<div class="codehilite"><pre><span></span><code>查询只扫描指定分区
+  → 减少扫描量
+  → 加快查询
+</code></pre></div>
+
+<hr />
+<h2 id="6-datax-mysql-hive">6. DataX：把 MySQL 数据搬到 Hive</h2>
+<h3 id="61-datax">6.1 DataX 是什么</h3>
+<p>DataX 是异构数据源同步工具：</p>
+<div class="codehilite"><pre><span></span><code>Reader（读） → Framework（框架） → Writer（写）
+</code></pre></div>
+
+<p>这次是：</p>
+<div class="codehilite"><pre><span></span><code>MySQL Reader
+  → DataX
+  → HDFS Writer
+  → Hive 表目录
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reader</td>
+<td>从源库读数据</td>
+</tr>
+<tr>
+<td>Writer</td>
+<td>写到目标存储</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>并发通道数</td>
+</tr>
+<tr>
+<td>Job</td>
+<td>一次同步任务</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-mysql">6.2 先准备 MySQL</h3>
+<p>在虚拟系统 MySQL 区：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">mes_test</span><span class="p">;</span>
+<span class="n">USE</span><span class="w"> </span><span class="n">mes_test</span><span class="p">;</span>
+</code></pre></div>
+
+<p>导入数据：</p>
+<div class="codehilite"><pre><span></span><code>点击“运行 SQL 文件”
+选择 /root/ods_mes_operation.sql
+</code></pre></div>
+
+<p>预期输出：</p>
+<div class="codehilite"><pre><span></span><code>successfully
+已把 ods_mes_operation.sql 导入 mes_test，共 24 行。
+</code></pre></div>
+
+<p><img alt="MySQL 导入 SQL" src="note-assets/distributed_note_images/mysql_import.png" /></p>
+<p>验证：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">USE</span><span class="w"> </span><span class="n">mes_test</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span><span class="p">;</span>
+</code></pre></div>
+
+<p>输出：</p>
+<div class="codehilite"><pre><span></span><code>24
+</code></pre></div>
+
+<h3 id="63-hive">6.3 在 Hive 建目标表</h3>
+<p>目标表要和 MySQL 表字段对应：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">USE</span><span class="w"> </span><span class="n">zhangsan</span><span class="p">;</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">ods_mes_operation</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ods_mes_operation</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">operation_name</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">route_id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">procedure_id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">work_order_id</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">operation_num</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">station_id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">next_operation</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">status</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">real_start</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">real_end</span><span class="w"> </span><span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">COMMENT</span><span class="w"> </span><span class="s1">&#39;操作表&#39;</span>
+<span class="k">ROW</span><span class="w"> </span><span class="n">FORMAT</span><span class="w"> </span><span class="n">DELIMITED</span>
+<span class="n">FIELDS</span><span class="w"> </span><span class="n">TERMINATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;\t&#39;</span>
+<span class="n">LINES</span><span class="w"> </span><span class="n">TERMINATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;\n&#39;</span>
+<span class="n">STORED</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">TEXTFILE</span><span class="p">;</span>
+</code></pre></div>
+
+<blockquote>
+<p>字段顺序必须和 DataX 的 <code>column</code> 顺序一致。<br />
+<code>real_start</code> / <code>real_end</code> 先用 <code>STRING</code>，避免 DataX 写文本时时间格式不匹配。</p>
+</blockquote>
+<h3 id="64-datax-json">6.4 编写 DataX JSON</h3>
+<blockquote>
+<p>下面的 IP、端口、库名、账号、密码都是<strong>示例值</strong>，必须换成虚拟实验界面里实际显示的地址；直接照抄很可能连不上。</p>
+</blockquote>
+<p>在 Linux 终端：</p>
+<div class="codehilite"><pre><span></span><code>vim<span class="w"> </span>/root/data_job_ods_mes_operation.json
+</code></pre></div>
+
+<p>完整示例：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;job&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;reader&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mysqlreader&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;parameter&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;username&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;root&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;password&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;YOUR_DB_PASSWORD&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;*&quot;</span><span class="p">],</span>
+<span class="w">            </span><span class="nt">&quot;connection&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">              </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">&quot;jdbcUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                  </span><span class="s2">&quot;jdbc:mysql://192.168.199.122:3306/mes_test?useUnicode=true&amp;characterEncoding=utf8&quot;</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">                </span><span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;ods_mes_operation&quot;</span><span class="p">]</span>
+<span class="w">              </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;writer&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hdfswriter&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;parameter&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;defaultFS&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hdfs://192.168.199.121:8020&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;fileType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;text&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/user/hive/warehouse/zhangsan.db/ods_mes_operation&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;fileName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ods_mes_operation&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;writeMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;append&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;fieldDelimiter&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;\t&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;compress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GZIP&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;encoding&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;UTF-8&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;id&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;int&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;operation_name&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;route_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;int&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;procedure_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;int&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;work_order_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;operation_num&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;station_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;int&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;next_operation&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;status&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;real_start&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;real_end&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;setting&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;speed&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;channel&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><img alt="DataX JSON 编辑界面" src="note-assets/distributed_note_images/datax_json.png" /></p>
+<h3 id="65-json">6.5 JSON 逐段解释</h3>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job.content[0].reader</code></td>
+<td>读 MySQL</td>
+</tr>
+<tr>
+<td><code>reader.name = mysqlreader</code></td>
+<td>使用 MySQL 读取插件</td>
+</tr>
+<tr>
+<td><code>username/password</code></td>
+<td>MySQL 账号</td>
+</tr>
+<tr>
+<td><code>column: ["*"]</code></td>
+<td>读所有列</td>
+</tr>
+<tr>
+<td><code>jdbcUrl</code></td>
+<td>MySQL 地址、端口、库名</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td>源表名</td>
+</tr>
+<tr>
+<td><code>writer.name = hdfswriter</code></td>
+<td>写 HDFS</td>
+</tr>
+<tr>
+<td><code>defaultFS</code></td>
+<td>HDFS NameNode 地址</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Hive 表在 HDFS 上的目录</td>
+</tr>
+<tr>
+<td><code>fileName</code></td>
+<td>写入的文件名前缀</td>
+</tr>
+<tr>
+<td><code>writeMode: append</code></td>
+<td>追加写</td>
+</tr>
+<tr>
+<td><code>fieldDelimiter: "\t"</code></td>
+<td>字段用 Tab 分隔</td>
+</tr>
+<tr>
+<td><code>compress: GZIP</code></td>
+<td>压缩输出</td>
+</tr>
+<tr>
+<td><code>column</code></td>
+<td>目标字段顺序和类型</td>
+</tr>
+<tr>
+<td><code>channel: 3</code></td>
+<td>3 个并发通道</td>
+</tr>
+</tbody>
+</table>
+<h3 id="66-datax">6.6 执行 DataX</h3>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/root
+python<span class="w"> </span>datax/bin/datax.py<span class="w"> </span>data_job_ods_mes_operation.json
+</code></pre></div>
+
+<p>示例输出（不同版本字段略有差异）：</p>
+<div class="codehilite"><pre><span></span><code>DataX (DATAX-OPENSOURCE-3.0), From Alibaba !
+...
+任务启动时刻                    : 2026-11-18 10:30:00
+任务结束时刻                    : 2026-11-18 10:30:05
+任务总计耗时                    :                  5s
+任务平均流量                    :            4.80KB/s
+记录写入速度                    :              4.80rec/s
+读出记录总数                    :                  24
+读写失败总数                    :                   0
+</code></pre></div>
+
+<p>看到：</p>
+<div class="codehilite"><pre><span></span><code>读写失败总数 : 0
+</code></pre></div>
+
+<p>说明同步成功。</p>
+<blockquote>
+<p>如果 DataX 成功但 Hive 查询是 0 行，先检查三件事：<br />
+1）<code>path</code> 是否正好是 Hive 表目录；<br />
+2）Hive 表的 <code>FIELDS TERMINATED BY</code> 是否也是 <code>\t</code>；<br />
+3）先去掉 <code>"compress": "GZIP"</code> 试一次，排除 Hive 读取压缩文件的配置问题。</p>
+</blockquote>
+<h3 id="67-hive">6.7 在 Hive 验证</h3>
+<div class="codehilite"><pre><span></span><code><span class="n">USE</span><span class="w"> </span><span class="n">zhangsan</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期：</p>
+<div class="codehilite"><pre><span></span><code>24
+</code></pre></div>
+
+<p>查看前几行：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">operation_name</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">real_start</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期：</p>
+<div class="codehilite"><pre><span></span><code>1  上料  FINISH  2026-09-01 08:00:00
+2  机加  FINISH  2026-09-01 08:30:00
+3  装配  FINISH  2026-09-01 09:00:00
+4  终检  RUNNING 2026-09-01 09:30:00
+5  上料  HOLD    2026-09-01 10:00:00
+</code></pre></div>
+
+<p><img alt="Hive 查询结果" src="note-assets/distributed_note_images/hive_result.png" /></p>
+<h3 id="68-datax">6.8 DataX 常见错误</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连接 MySQL 失败</td>
+<td>IP/端口/账号/密码错</td>
+<td>核对 <code>jdbcUrl</code>、用户名密码</td>
+</tr>
+<tr>
+<td>HDFS 连接失败</td>
+<td><code>defaultFS</code> 错</td>
+<td>用虚拟系统实际 NameNode 地址</td>
+</tr>
+<tr>
+<td>路径不存在</td>
+<td><code>path</code> 库名/表名错</td>
+<td>先在 Hive 建目标表</td>
+</tr>
+<tr>
+<td>字段错位</td>
+<td><code>column</code> 顺序和 Hive 表不一致</td>
+<td>按 Hive 表顺序重写</td>
+</tr>
+<tr>
+<td>查询为 0 行</td>
+<td>分隔符不一致</td>
+<td>DataX <code>\t</code> 对应 Hive <code>\t</code></td>
+</tr>
+<tr>
+<td>JSON 解析失败</td>
+<td>多逗号/少括号/注释</td>
+<td>用 VS Code 格式化检查</td>
+</tr>
+<tr>
+<td>时间字段报错</td>
+<td>类型/格式不一致</td>
+<td>先用 STRING 接收</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-presto">7. Presto：跨数据源的低延迟查询</h2>
+<h3 id="71-presto">7.1 Presto 的定位</h3>
+<p>Presto 不存数据，它负责查询：</p>
+<div class="codehilite"><pre><span></span><code>Presto
+  → 连接 Hive Connector
+  → 读 Hive 表
+  → 多节点并行计算
+  → 返回结果
+</code></pre></div>
+
+<p>Presto 里的完整表名通常是三段式：</p>
+<div class="codehilite"><pre><span></span><code>catalog.schema.table
+</code></pre></div>
+
+<p>例如：</p>
+<div class="codehilite"><pre><span></span><code>hive.zhangsan.ods_mes_operation
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hive</code></td>
+<td>catalog，表示 Hive 连接器</td>
+</tr>
+<tr>
+<td><code>zhangsan</code></td>
+<td>schema，对应 Hive 数据库</td>
+</tr>
+<tr>
+<td><code>ods_mes_operation</code></td>
+<td>表名</td>
+</tr>
+</tbody>
+</table>
+<p>如果直接写表名报“表不存在”，可以试试完整名：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">hive</span><span class="p">.</span><span class="n">zhangsan</span><span class="p">.</span><span class="n">ods_mes_operation</span><span class="p">;</span>
+</code></pre></div>
+
+<p>和 Hive 的区别：</p>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Hive</th>
+<th>Presto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>数据仓库/批处理</td>
+<td>交互式查询</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>较高</td>
+<td>较低</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>HDFS</td>
+<td>不存</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>HiveQL</td>
+<td>Presto SQL</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>大规模 ETL</td>
+<td>报表、聚合、即席查询</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72">7.2 第一条查询</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">cnt</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期结果：</p>
+<div class="codehilite"><pre><span></span><code>status    cnt
+FINISH    18
+RUNNING    2
+HOLD       2
+SCRAP      2
+</code></pre></div>
+
+<blockquote>
+<p>数字是示例，实际以你的 24 行数据为准。</p>
+</blockquote>
+<h3 id="73">7.3 按工序统计</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">operation_name</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">operation_name</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">cnt</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期：</p>
+<div class="codehilite"><pre><span></span><code>operation_name  cnt
+上料             6
+机加             6
+装配             6
+终检             6
+</code></pre></div>
+
+<h3 id="74">7.4 按日期统计</h3>
+<p>如果 <code>real_start</code> 是字符串：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">substr</span><span class="p">(</span><span class="n">real_start</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">day</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">substr</span><span class="p">(</span><span class="n">real_start</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">day</span><span class="p">;</span>
+</code></pre></div>
+
+<p>预期：</p>
+<div class="codehilite"><pre><span></span><code>day         cnt
+2026-09-01   12
+2026-09-02   12
+</code></pre></div>
+
+<p>如果字段是 timestamp：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;day&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">real_start</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">day</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;day&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">real_start</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">day</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="75">7.5 查询结果可视化</h3>
+<p>Presto 查询结果可以接到：</p>
+<div class="codehilite"><pre><span></span><code>HUE 的图表
+  → ECharts
+  → FastAPI 接口
+  → Streamlit
+</code></pre></div>
+
+<p>例如把：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+</code></pre></div>
+
+<p>返回成：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;FINISH&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;cnt&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;RUNNING&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;cnt&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HOLD&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;cnt&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SCRAP&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;cnt&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+
+<p>前端 ECharts 就可以画柱状图/饼图。</p>
+<p><img alt="Presto 查询与可视化" src="note-assets/distributed_note_images/presto_dashboard.png" /></p>
+<h3 id="76">7.6 如果想画“随时间变化的折线图”</h3>
+<p>思路：</p>
+<div class="codehilite"><pre><span></span><code>按时间分组
+  → 统计每个时间点的数量/平均值
+  → 按时间排序
+  → 把结果交给折线图
+</code></pre></div>
+
+<p>Presto 示例：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">&#39;hour&#39;</span><span class="p">,</span><span class="w"> </span><span class="k">CAST</span><span class="p">(</span><span class="n">real_start</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">timestamp</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ts</span><span class="p">,</span>
+<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+
+<p>得到：</p>
+<div class="codehilite"><pre><span></span><code>ts                   cnt
+2026-09-01 08:00:00   3
+2026-09-01 09:00:00   4
+2026-09-01 10:00:00   2
+...
+</code></pre></div>
+
+<p>这就是折线图的 x/y 数据。</p>
+<h3 id="77-metabase">7.7 实体设备版补充：用 Metabase 做可视化</h3>
+<p>《大数据技术实验指导书 2.0（实体设备版）》在 Presto 之后加了一步 <strong>Metabase</strong>。虚拟系统版通常用 HUE/网页图表，实体版则用 Metabase 连接 Presto 做仪表盘。</p>
+<p>流程：</p>
+<div class="codehilite"><pre><span></span><code>确认 Presto 已启动
+  → 启动 Metabase
+  → 浏览器打开 localhost:3000
+  → 添加数据库：Presto
+  → 主机：node1 / 192.168.199.122
+  → 端口：8080
+  → Catalog：HIVE
+  → Schema：自己的数据库名
+  → 新建 SQL 查询
+  → 选择可视化类型
+  → 保存到仪表盘
+</code></pre></div>
+
+<p>命令：</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>presto
+bin/launcher<span class="w"> </span>status
+<span class="c1"># 如果不是 running</span>
+bin/launcher<span class="w"> </span>start
+
+<span class="c1"># 在 metabase 所在目录</span>
+java<span class="w"> </span>-jar<span class="w"> </span>metabase.jar
+</code></pre></div>
+
+<p>浏览器：</p>
+<div class="codehilite"><pre><span></span><code>http://localhost:3000
+</code></pre></div>
+
+<p>添加数据库时有两个容易踩的点：</p>
+<ol>
+<li><strong>Catalog 第一次先填大写 <code>HIVE</code></strong>，等元数据同步完成后，再编辑数据库改成小写 <code>hive</code> 并保存；</li>
+<li>Schema 必须填自己建的 Hive 数据库名，不要填 <code>default</code>。</li>
+</ol>
+<p>然后在 Metabase 里新建 SQL 查询，例如：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+</code></pre></div>
+
+<p>点击“可视化”，选柱状图/饼图，保存后添加到仪表盘。这样就把“查询结果”变成了“可展示的数据大屏”。</p>
+<hr />
+<h2 id="8">8. 完整实验流程：从建库到可视化</h2>
+<h3 id="81">8.1 全流程表</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>在哪里做</th>
+<th>关键命令</th>
+<th>预期结果</th>
+<th>截图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 登录</td>
+<td>浏览器</td>
+<td>学号 + 姓名</td>
+<td>进入虚拟实验</td>
+<td><code>lab_entry.png</code></td>
+</tr>
+<tr>
+<td>2. 建 Hive 库</td>
+<td>Hue/Hive</td>
+<td><code>CREATE DATABASE zhangsan;</code></td>
+<td>左侧出现库</td>
+<td><code>hive_create_db.png</code></td>
+</tr>
+<tr>
+<td>3. 建 Hive 表</td>
+<td>Hue/Hive</td>
+<td><code>CREATE TABLE t1 (...)</code></td>
+<td>表出现</td>
+<td><code>hive_create_table.png</code></td>
+</tr>
+<tr>
+<td>4. 写 <code>.dat</code></td>
+<td>Linux</td>
+<td><code>vim /root/name.dat</code></td>
+<td>文件有 2 行</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5. 加载数据</td>
+<td>Hue/Hive</td>
+<td><code>LOAD DATA LOCAL INPATH ...</code></td>
+<td>2 行</td>
+<td><code>hive_load_data.png</code></td>
+</tr>
+<tr>
+<td>6. 建 MySQL 库</td>
+<td>MySQL</td>
+<td><code>CREATE DATABASE mes_test;</code></td>
+<td>库出现</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7. 导入 SQL</td>
+<td>MySQL</td>
+<td>运行 SQL 文件</td>
+<td>24 行</td>
+<td><code>mysql_import.png</code></td>
+</tr>
+<tr>
+<td>8. 建目标表</td>
+<td>Hue/Hive</td>
+<td><code>CREATE TABLE ods_mes_operation</code></td>
+<td>表出现</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9. 写 DataX JSON</td>
+<td>Linux</td>
+<td><code>vim data_job...json</code></td>
+<td>文件存在</td>
+<td><code>datax_json.png</code></td>
+</tr>
+<tr>
+<td>10. 运行 DataX</td>
+<td>Linux</td>
+<td><code>python datax/bin/datax.py ...</code></td>
+<td>失败数 0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11. Hive 验证</td>
+<td>Hue/Hive</td>
+<td><code>SELECT COUNT(*)</code></td>
+<td>24</td>
+<td><code>hive_result.png</code></td>
+</tr>
+<tr>
+<td>12. Presto 查询</td>
+<td>Presto</td>
+<td><code>GROUP BY status</code></td>
+<td>统计表</td>
+<td><code>presto_dashboard.png</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="82">8.2 每一步的“检查点”</h3>
+<div class="codehilite"><pre><span></span><code>建库后：SHOW DATABASES; 能看到 zhangsan
+建表后：SHOW TABLES; 能看到 t1
+加载后：SELECT COUNT(*) FROM t1; 结果是 2
+MySQL 导入后：SELECT COUNT(*) FROM ods_mes_operation; 结果是 24
+DataX 后：Hive 里 SELECT COUNT(*) 也是 24
+Presto 后：GROUP BY 结果能对上总数
+</code></pre></div>
+
+<p>如果某一步数量对不上，先不要继续下一步。</p>
+<h3 id="83">8.3 一个推荐的实验记录模板</h3>
+<div class="codehilite"><pre><span></span><code>实验日期：
+实验环境：虚拟系统
+数据库：zhangsan
+Hive 表：t1 / ods_mes_operation
+MySQL 库：mes_test
+源表：ods_mes_operation
+DataX 任务：data_job_ods_mes_operation.json
+
+检查点：
+[ ] Hive 建库成功
+[ ] Hive 建表成功
+[ ] 本地文件 2 行
+[ ] LOAD DATA 后 2 行
+[ ] MySQL 导入 24 行
+[ ] DataX 失败数 0
+[ ] Hive 24 行
+[ ] Presto 聚合结果总数 24
+</code></pre></div>
+
+<hr />
+<h2 id="9">9. 练习题：把实验一的数据接进来</h2>
+<p>指导书练习 8 的要求：</p>
+<div class="codehilite"><pre><span></span><code>实验一的 MySQL 数据
+  → Navicat 导出 .sql
+  → 导入虚拟系统 MySQL
+  → 建 HDFS/Hive 表
+  → DataX 抽取
+  → 自定义查询
+</code></pre></div>
+
+<h3 id="91">9.1 导出实验一的数据</h3>
+<p>在 Navicat 中：</p>
+<div class="codehilite"><pre><span></span><code>右键数据库/表
+  → 转储 SQL 文件
+  → 选择“结构和数据”
+  → 保存为 .sql
+</code></pre></div>
+
+<p>示例文件名：</p>
+<div class="codehilite"><pre><span></span><code>mac_data_data_record_auto.sql
+</code></pre></div>
+
+<h3 id="92-mysql">9.2 导入虚拟 MySQL</h3>
+<p>在 MySQL 区：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">exp1_data</span><span class="p">;</span>
+<span class="n">USE</span><span class="w"> </span><span class="n">exp1_data</span><span class="p">;</span>
+</code></pre></div>
+
+<p>然后运行 SQL 文件。</p>
+<p>验证：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="n">TABLES</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">data_record_auto</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="93-hive">9.3 建 Hive 目标表</h3>
+<p>字段要和 <code>data_record_auto</code> 对应：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">ods_data_record_auto</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">xBackward</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">xForward</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">yBackward</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">yForward</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">speed_vx</span><span class="w"> </span><span class="n">DOUBLE</span><span class="p">,</span>
+<span class="w">  </span><span class="n">speed_vy</span><span class="w"> </span><span class="n">DOUBLE</span><span class="p">,</span>
+<span class="w">  </span><span class="n">accel</span><span class="w"> </span><span class="n">DOUBLE</span><span class="p">,</span>
+<span class="w">  </span><span class="k">position</span><span class="w"> </span><span class="n">DOUBLE</span><span class="p">,</span>
+<span class="w">  </span><span class="n">velocity</span><span class="w"> </span><span class="n">DOUBLE</span><span class="p">,</span>
+<span class="w">  </span><span class="n">create_time</span><span class="w"> </span><span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">ROW</span><span class="w"> </span><span class="n">FORMAT</span><span class="w"> </span><span class="n">DELIMITED</span>
+<span class="n">FIELDS</span><span class="w"> </span><span class="n">TERMINATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;\t&#39;</span>
+<span class="n">STORED</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">TEXTFILE</span><span class="p">;</span>
+</code></pre></div>
+
+<blockquote>
+<p>实际字段名以你实验一的表为准。中文列名在 Hive 里可能不方便，建议用英文别名或在 DataX 里做映射。</p>
+</blockquote>
+<h3 id="94-datax">9.4 DataX 任务</h3>
+<p>把 reader 改成：</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">&quot;jdbcUrl&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">&quot;jdbc:mysql://192.168.199.122:3306/exp1_data?useUnicode=true&amp;characterEncoding=utf8&quot;</span>
+<span class="p">],</span>
+<span class="nt">&quot;table&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;data_record_auto&quot;</span><span class="p">]</span>
+</code></pre></div>
+
+<p>writer 的 <code>path</code> 改成：</p>
+<div class="codehilite"><pre><span></span><code>/user/hive/warehouse/zhangsan.db/ods_data_record_auto
+</code></pre></div>
+
+<h3 id="95">9.5 自定义查询</h3>
+<p>按时间统计：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">substr</span><span class="p">(</span><span class="n">create_time</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">minute</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_data_record_auto</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">substr</span><span class="p">(</span><span class="n">create_time</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">minute</span><span class="p">;</span>
+</code></pre></div>
+
+<p>按设备/状态统计：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_data_record_auto</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+</code></pre></div>
+
+<p>这就是“实验一采集的数据，在实验二里做分析”的闭环。</p>
+<hr />
+<h2 id="10">10. 常见报错与排查表</h2>
+<table>
+<thead>
+<tr>
+<th>报错/现象</th>
+<th>可能原因</th>
+<th>排查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Database does not exist</code></td>
+<td>没建库/库名错</td>
+<td><code>SHOW DATABASES;</code></td>
+</tr>
+<tr>
+<td><code>Table not found</code></td>
+<td>没 <code>USE</code>/表名错</td>
+<td><code>USE 库; SHOW TABLES;</code></td>
+</tr>
+<tr>
+<td>建表报语法错</td>
+<td>括号/逗号/类型错</td>
+<td>从最小字段开始建</td>
+</tr>
+<tr>
+<td><code>LOAD DATA</code> 后 0 行</td>
+<td>路径错/分隔符错</td>
+<td><code>cat</code> 看文件；核对 <code>FIELDS TERMINATED BY</code></td>
+</tr>
+<tr>
+<td>中文乱码</td>
+<td>文件不是 UTF-8</td>
+<td>另存为 UTF-8</td>
+</tr>
+<tr>
+<td>DataX 连接 MySQL 失败</td>
+<td>JDBC 地址/账号错</td>
+<td>先在 MySQL 区手动 <code>SELECT</code></td>
+</tr>
+<tr>
+<td>DataX 连接 HDFS 失败</td>
+<td><code>defaultFS</code> 错</td>
+<td>用虚拟系统实际地址</td>
+</tr>
+<tr>
+<td>DataX 成功但 Hive 0 行</td>
+<td><code>path</code> 不是表目录</td>
+<td>对照 Hive 表路径</td>
+</tr>
+<tr>
+<td>Hive 查询字段错位</td>
+<td>DataX <code>column</code> 顺序错</td>
+<td>顺序必须和表一致</td>
+</tr>
+<tr>
+<td>Presto 表不存在</td>
+<td>Hive 库/表没同步</td>
+<td>先在 Hive 确认</td>
+</tr>
+<tr>
+<td>Presto 语法错</td>
+<td>HiveQL 与 Presto SQL 有差异</td>
+<td>用 Presto 函数重写</td>
+</tr>
+<tr>
+<td>JSON 解析失败</td>
+<td>尾逗号/注释/引号</td>
+<td>VS Code 格式化</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11_1">11. 语法速查表</h2>
+<h3 id="111-linux">11.1 Linux</h3>
+<div class="codehilite"><pre><span></span><code><span class="nb">pwd</span>
+ls<span class="w"> </span>-lh
+<span class="nb">cd</span><span class="w"> </span>/root
+mkdir<span class="w"> </span>-p<span class="w"> </span>/root/exp2
+vim<span class="w"> </span>/root/name.dat
+cat<span class="w"> </span>/root/name.dat
+wc<span class="w"> </span>-l<span class="w"> </span>/root/name.dat
+</code></pre></div>
+
+<h3 id="112-hive">11.2 Hive</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">zhangsan</span><span class="p">;</span>
+<span class="n">USE</span><span class="w"> </span><span class="n">zhangsan</span><span class="p">;</span>
+<span class="k">SHOW</span><span class="w"> </span><span class="n">DATABASES</span><span class="p">;</span>
+<span class="k">SHOW</span><span class="w"> </span><span class="n">TABLES</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">name</span><span class="w"> </span><span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">ROW</span><span class="w"> </span><span class="n">FORMAT</span><span class="w"> </span><span class="n">DELIMITED</span>
+<span class="n">FIELDS</span><span class="w"> </span><span class="n">TERMINATED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;;&#39;</span>
+<span class="n">STORED</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">TEXTFILE</span><span class="p">;</span>
+
+<span class="k">LOAD</span><span class="w"> </span><span class="k">DATA</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">INPATH</span><span class="w"> </span><span class="s1">&#39;/root/name.dat&#39;</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="113-datax">11.3 DataX</h3>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>datax/bin/datax.py<span class="w"> </span>data_job_ods_mes_operation.json
+</code></pre></div>
+
+<h3 id="114-presto">11.4 Presto</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">cnt</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">operation_name</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cnt</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">ods_mes_operation</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">operation_name</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="115-hdfs">11.5 HDFS</h3>
+<div class="codehilite"><pre><span></span><code>hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span>/user/hive/warehouse
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-ls<span class="w"> </span>/user/hive/warehouse/zhangsan.db
+hdfs<span class="w"> </span>dfs<span class="w"> </span>-cat<span class="w"> </span>/user/hive/warehouse/zhangsan.db/t1/name.dat
+</code></pre></div>
+
+<hr />
+<h2 id="12">12. 术语表</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HDFS</td>
+<td>Hadoop 分布式文件系统</td>
+</tr>
+<tr>
+<td>Block</td>
+<td>HDFS 的存储块，默认 128 MB</td>
+</tr>
+<tr>
+<td>Replica</td>
+<td>数据块副本，默认 3 份</td>
+</tr>
+<tr>
+<td>NameNode</td>
+<td>管理 HDFS 元数据</td>
+</tr>
+<tr>
+<td>DataNode</td>
+<td>实际存数据块</td>
+</tr>
+<tr>
+<td>Hive</td>
+<td>基于 HDFS 的数据仓库，提供 HiveQL</td>
+</tr>
+<tr>
+<td>Metastore</td>
+<td>Hive 元数据服务</td>
+</tr>
+<tr>
+<td>HiveQL</td>
+<td>Hive 的类 SQL 语言</td>
+</tr>
+<tr>
+<td>DataX</td>
+<td>异构数据源同步工具</td>
+</tr>
+<tr>
+<td>Reader / Writer</td>
+<td>DataX 的读/写插件</td>
+</tr>
+<tr>
+<td>Presto</td>
+<td>分布式 SQL 查询引擎</td>
+</tr>
+<tr>
+<td>MPP</td>
+<td>大规模并行处理</td>
+</tr>
+<tr>
+<td>Schema on Read</td>
+<td>读数据时才套用表结构</td>
+</tr>
+<tr>
+<td>分区</td>
+<td>按字段把数据分目录存储</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p>实验三（工业数据分析）已经拆成独立笔记：
+<a href="实验3_工业数据分析.md">实验3_工业数据分析.md</a></p>
+</blockquote>
+    </div>
+    <footer class="note-end">
+      <a class="btn btn-primary" href="index.html#graph">回到知识图谱</a>
+      <a class="btn btn-ghost" href="index.html#notes">浏览其他笔记</a>
+    </footer>
+  </article>
+</div>
+<footer class="site-footer">
+    <div>
+      <strong>PythonStudy · 综合化学习站</strong>
+      <p>把笔记、案例和可以运行的代码放在同一个入口里。</p>
+      <p>本网站由 AI 制作，内容与代码由 Sued 整理。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI 制作</span>
+      <span>FastAPI + Markdown</span>
+      <span>PythonStudy</span>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" data-auth-close aria-label="关闭登录">×</button>
+      <p class="eyebrow">Learning Profile</p>
+      <h2 id="auth-title">登录学习账号</h2>
+      <p class="auth-desc">不同账号的学习进度分别保存在当前浏览器。第一次输入新用户名会创建本地档案。</p>
+      <form id="auth-form" class="auth-form">
+        <label>用户名
+          <input id="auth-username" type="text" maxlength="32" autocomplete="username" placeholder="例如 Sued" required>
+        </label>
+        <label>密码
+          <input id="auth-password" type="password" maxlength="64" autocomplete="current-password" placeholder="至少 4 位" required minlength="4">
+        </label>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">登录 / 创建档案</button>
+      </form>
+      <button class="auth-guest" type="button" data-auth-close>以游客身份继续</button>
+    </section>
+  </div>
+
+  <script src="static/js/app.js?v=20261239"></script>
+  
+<script>
+  // 阅读进度条
+  const bar = document.createElement('div');
+  bar.className = 'reading-progress';
+  document.body.appendChild(bar);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = h > 0 ? (scrollY / h * 100) + '%' : '0%';
+  }, { passive: true });
+
+  // 高亮当前目录
+  const tocLinks = [...document.querySelectorAll('.note-toc a[href^="#"]')]
+    .filter(a => (a.getAttribute('href') || '').length > 1);
+  const headings = tocLinks
+    .map(a => {
+      try { return document.querySelector(a.getAttribute('href')); }
+      catch { return null; }
+    })
+    .filter(Boolean);
+  if (headings.length) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    headings.forEach(h => obs.observe(h));
+  }
+
+  // 目录/正文分隔条
+  const shell = document.querySelector('.note-shell');
+  const resizer = document.getElementById('note-resizer');
+  const toc = document.querySelector('.note-toc');
+  const savedWidth = Number(localStorage.getItem('note-toc-width'));
+  if (savedWidth && shell) shell.style.setProperty('--toc-width', `${savedWidth}px`);
+  if (resizer && shell && toc) {
+    let startX = 0, startWidth = 0, dragging = false;
+    resizer.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startWidth = toc.getBoundingClientRect().width;
+      resizer.setPointerCapture?.(e.pointerId);
+      document.body.classList.add('is-resizing');
+    });
+    resizer.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const next = Math.max(170, Math.min(460, startWidth + e.clientX - startX));
+      shell.style.setProperty('--toc-width', `${next}px`);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('is-resizing');
+      localStorage.setItem('note-toc-width', String(Math.round(toc.getBoundingClientRect().width)));
+    };
+    resizer.addEventListener('pointerup', end);
+    resizer.addEventListener('pointercancel', end);
+  }
+
+  // 笔记内沙盒
+  const sandbox = document.getElementById('note-sandbox');
+  const sandboxFrame = document.getElementById('note-sandbox-frame');
+  const sandboxToggle = document.getElementById('sandbox-toggle');
+  const sandboxClose = document.getElementById('sandbox-close');
+  function openSandbox() {
+    if (!sandboxFrame.getAttribute('src')) sandboxFrame.src = sandboxFrame.dataset.src;
+    document.body.classList.add('sandbox-open');
+    sandboxToggle?.setAttribute('aria-expanded', 'true');
+  }
+  function closeSandbox() {
+    document.body.classList.remove('sandbox-open');
+    sandboxToggle?.setAttribute('aria-expanded', 'false');
+  }
+  sandboxToggle?.addEventListener('click', () => {
+    document.body.classList.contains('sandbox-open') ? closeSandbox() : openSandbox();
+  });
+  sandboxClose?.addEventListener('click', closeSandbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSandbox();
+  });
+</script>
+
+</body>
+</html>

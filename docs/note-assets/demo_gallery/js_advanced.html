@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript 进阶示例</title>
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    .js-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .js-input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .js-btn {
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #fff;
+      cursor: pointer;
+    }
+    .tabs-nav { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tabs-nav button {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .tabs-nav button.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .tab-panel { display: none; padding: 12px; background: #f8fafc; border-radius: 8px; }
+    .tab-panel.active { display: block; }
+    .modal {
+      border: 0;
+      border-radius: 12px;
+      padding: 0;
+      width: 320px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, .3);
+    }
+    .modal::backdrop { background: rgba(15, 23, 42, .45); }
+    .modal h3 { margin: 0; padding: 14px 18px; background: #0f172a; color: #fff; }
+    .modal p { padding: 16px 18px; margin: 0; }
+    .modal .actions { padding: 0 18px 16px; text-align: right; }
+  </style>
+</head>
+<body>
+
+<section class="demo-block" id="js-string">
+  <h2 class="demo-title">字符串常用方法</h2>
+  <p class="demo-desc">slice / replace / split / includes / trim / padStart 的实际返回。</p>
+  <pre class="demo-output" id="string-out"></pre>
+</section>
+
+<section class="demo-block" id="js-array-adv">
+  <h2 class="demo-title">数组进阶方法</h2>
+  <p class="demo-desc">sort / find / some / every / flat / join 的实际返回。</p>
+  <pre class="demo-output" id="array-adv-out"></pre>
+</section>
+
+<section class="demo-block" id="js-object">
+  <h2 class="demo-title">对象遍历与解构</h2>
+  <p class="demo-desc">Object.keys / values / entries、解构、展开运算。</p>
+  <pre class="demo-output" id="object-out"></pre>
+</section>
+
+<section class="demo-block" id="js-dom-create">
+  <h2 class="demo-title">createElement vs innerHTML</h2>
+  <p class="demo-desc">两种方式都能生成列表；大数据量时 createElement 更可控。</p>
+  <div class="js-row">
+    <ul id="create-list" class="demo-list"></ul>
+    <ul id="html-list" class="demo-list"></ul>
+  </div>
+</section>
+
+<section class="demo-block" id="js-event-bubble">
+  <h2 class="demo-title">事件冒泡与 stopPropagation</h2>
+  <p class="demo-desc">点内层按钮，事件先到按钮，再冒泡到父元素；stopPropagation 可以阻止。</p>
+  <div id="outer" style="padding:16px;background:#e0f2fe;border-radius:8px;">
+    外层 div
+    <button id="inner" class="js-btn" style="margin-left:10px;">内层按钮</button>
+  </div>
+  <pre class="demo-output" id="bubble-out" style="margin-top:10px;"></pre>
+</section>
+
+<section class="demo-block" id="js-form">
+  <h2 class="demo-title">表单校验</h2>
+  <p class="demo-desc">失焦时检查输入，错误显示红框和提示，正确显示绿框。</p>
+  <div class="js-row">
+    <input id="email" class="js-input" type="email" value="not-an-email">
+    <button id="check-btn" class="js-btn">校验</button>
+  </div>
+  <p id="email-msg" style="font-size:13px;margin:8px 0 0;"></p>
+</section>
+
+<section class="demo-block" id="js-tabs">
+  <h2 class="demo-title">JS 标签页</h2>
+  <p class="demo-desc">点击按钮切换 active class，显示对应面板。</p>
+  <div class="tabs-nav">
+    <button class="active" data-tab="a">实时</button>
+    <button data-tab="b">历史</button>
+    <button data-tab="c">告警</button>
+  </div>
+  <div class="tab-panel active" id="panel-a">实时数据：温度 26.5 ℃</div>
+  <div class="tab-panel" id="panel-b">历史数据：最近 24 小时</div>
+  <div class="tab-panel" id="panel-c">告警记录：暂无</div>
+</section>
+
+<section class="demo-block" id="js-modal">
+  <h2 class="demo-title">JS 打开/关闭模态框</h2>
+  <p class="demo-desc">dialog.showModal() 打开，dialog.close() 关闭。</p>
+  <button id="open-modal" class="js-btn">打开模态框</button>
+  <dialog class="modal" id="demo-modal">
+    <h3>提示</h3>
+    <p>这是一个用 JS 打开的模态框。</p>
+    <div class="actions"><button id="close-modal" class="js-btn">关闭</button></div>
+  </dialog>
+</section>
+
+<section class="demo-block" id="js-debounce">
+  <h2 class="demo-title">输入防抖 debounce</h2>
+  <p class="demo-desc">停止输入 300ms 后才执行搜索，避免每敲一个字都请求。</p>
+  <input id="search" class="js-input" placeholder="输入关键字">
+  <pre class="demo-output" id="debounce-out" style="margin-top:10px;"></pre>
+</section>
+
+<section class="demo-block" id="js-promise">
+  <h2 class="demo-title">Promise / async / await</h2>
+  <p class="demo-desc">模拟一个 500ms 的异步请求，await 拿到结果后再更新页面。</p>
+  <pre class="demo-output" id="promise-out"></pre>
+</section>
+
+<script>
+  // 1. 字符串
+  const s = "  Hello-World  ";
+  document.getElementById("string-out").textContent =
+    `原始: "${s}"\n` +
+    `trim(): "${s.trim()}"\n` +
+    `slice(2,7): "${s.trim().slice(2,7)}"\n` +
+    `replace("-", " "): "${s.trim().replace("-", " ")}"\n` +
+    `split("-"): ${JSON.stringify(s.trim().split("-"))}\n` +
+    `includes("World"): ${s.includes("World")}\n` +
+    `padStart(15, "*"): "${s.trim().padStart(15, "*")}"`;
+
+  // 2. 数组
+  const nums = [5, 2, 9, 1, 7];
+  document.getElementById("array-adv-out").textContent =
+    `原始: [${nums}]\n` +
+    `sort((a,b)=>a-b): [${[...nums].sort((a,b)=>a-b)}]\n` +
+    `find(n => n > 6): ${nums.find(n => n > 6)}\n` +
+    `some(n => n > 8): ${nums.some(n => n > 8)}\n` +
+    `every(n => n > 0): ${nums.every(n => n > 0)}\n` +
+    `flat: ${JSON.stringify([[1,2],[3,4]].flat())}\n` +
+    `join("+"): "${nums.join("+")}"`;
+
+  // 3. 对象
+  const user = { name: "张三", age: 18, role: "工程师" };
+  const { name, ...rest } = user;
+  document.getElementById("object-out").textContent =
+    `keys: ${JSON.stringify(Object.keys(user))}\n` +
+    `values: ${JSON.stringify(Object.values(user))}\n` +
+    `entries: ${JSON.stringify(Object.entries(user))}\n` +
+    `解构 name: ${name}\n` +
+    `剩余 rest: ${JSON.stringify(rest)}\n` +
+    `展开: ${JSON.stringify({ ...user, city: "北京" })}`;
+
+  // 4. DOM
+  const createList = document.getElementById("create-list");
+  ["温度", "压力", "转速"].forEach((text) => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    createList.appendChild(li);
+  });
+  document.getElementById("html-list").innerHTML =
+    ["温度", "压力", "转速"].map((text) => `<li>${text}</li>`).join("");
+
+  // 5. 事件冒泡
+  const bubbleOut = document.getElementById("bubble-out");
+  const logs = [];
+  document.getElementById("outer").addEventListener("click", () => {
+    logs.push("outer 收到 click");
+    bubbleOut.textContent = logs.join("\n");
+  });
+  document.getElementById("inner").addEventListener("click", (event) => {
+    logs.push("inner 收到 click");
+    event.stopPropagation();   // 阻止冒泡
+    bubbleOut.textContent = logs.join("\n") + "\n（已 stopPropagation，outer 不会收到）";
+  });
+  document.getElementById("inner").click();
+
+  // 6. 表单校验
+  const email = document.getElementById("email");
+  const msg = document.getElementById("email-msg");
+  function validateEmail() {
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
+    email.style.borderColor = ok ? "#16a34a" : "#dc2626";
+    msg.style.color = ok ? "#16a34a" : "#dc2626";
+    msg.textContent = ok ? "格式正确" : "邮箱格式不正确";
+  }
+  document.getElementById("check-btn").addEventListener("click", validateEmail);
+  validateEmail();
+
+  // 7. 标签页
+  document.querySelectorAll(".tabs-nav button").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".tabs-nav button").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      button.classList.add("active");
+      document.getElementById("panel-" + button.dataset.tab).classList.add("active");
+    });
+  });
+
+  // 8. 模态框
+  const modal = document.getElementById("demo-modal");
+  document.getElementById("open-modal").addEventListener("click", () => modal.showModal());
+  document.getElementById("close-modal").addEventListener("click", () => modal.close());
+
+  // 9. 防抖
+  const search = document.getElementById("search");
+  const debounceOut = document.getElementById("debounce-out");
+  let timer = null;
+  search.addEventListener("input", () => {
+    clearTimeout(timer);
+    debounceOut.textContent = `输入中…（${search.value}）`;
+    timer = setTimeout(() => {
+      debounceOut.textContent = `搜索：${search.value}`;
+    }, 300);
+  });
+  search.value = "温度";
+  search.dispatchEvent(new Event("input"));
+  setTimeout(() => {
+    debounceOut.textContent = `搜索：${search.value}`;
+  }, 400);
+
+  // 10. Promise
+  function fakeRequest() {
+    return new Promise((resolve) => {
+      setTimeout(() => resolve({ temperature: 26.5, pressure: 1.2 }), 500);
+    });
+  }
+  async function load() {
+    const out = document.getElementById("promise-out");
+    out.textContent = "请求中…";
+    const data = await fakeRequest();
+    out.textContent = `请求完成：\n温度 = ${data.temperature} ℃\n压力 = ${data.pressure} MPa`;
+  }
+  load();
+</script>
+</body>
+</html>

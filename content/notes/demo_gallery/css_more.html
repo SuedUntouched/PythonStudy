@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 更多属性</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<section class="demo-block" id="more-object-fit">
+  <h2 class="demo-title">object-fit：图片怎么填满盒子</h2>
+  <p class="demo-desc">fill 拉伸变形、cover 铺满裁切、contain 完整显示留白、none 原尺寸。</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <figure style="margin:0;"><img src="images/chart.png" alt="fill" style="width:180px;height:110px;object-fit:fill;border:1px solid #cbd5e1;"><figcaption style="font-size:12px;color:#64748b;">fill</figcaption></figure>
+    <figure style="margin:0;"><img src="images/chart.png" alt="cover" style="width:180px;height:110px;object-fit:cover;border:1px solid #cbd5e1;"><figcaption style="font-size:12px;color:#64748b;">cover</figcaption></figure>
+    <figure style="margin:0;"><img src="images/chart.png" alt="contain" style="width:180px;height:110px;object-fit:contain;border:1px solid #cbd5e1;background:#f1f5f9;"><figcaption style="font-size:12px;color:#64748b;">contain</figcaption></figure>
+  </div>
+</section>
+
+<section class="demo-block" id="more-filter">
+  <h2 class="demo-title">filter：滤镜</h2>
+  <p class="demo-desc">blur 模糊、grayscale 灰度、sepia 复古、brightness 调亮。</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <div style="width:150px;height:90px;background:#0f766e;filter:blur(2px);"></div>
+    <div style="width:150px;height:90px;background:#0f766e;filter:grayscale(1);"></div>
+    <div style="width:150px;height:90px;background:#0f766e;filter:sepia(1);"></div>
+    <div style="width:150px;height:90px;background:#0f766e;filter:brightness(1.6);"></div>
+  </div>
+  <p class="demo-desc" style="margin:8px 0 0;">从左到右：blur / grayscale / sepia / brightness</p>
+</section>
+
+<section class="demo-block" id="more-z-index">
+  <h2 class="demo-title">z-index：谁盖住谁</h2>
+  <p class="demo-desc">定位元素重叠时，z-index 越大越靠上。</p>
+  <div style="position:relative;height:140px;">
+    <div style="position:absolute;left:0;top:0;width:120px;height:90px;background:#0f766e;color:#fff;padding:10px;z-index:1;">z-index: 1</div>
+    <div style="position:absolute;left:40px;top:25px;width:120px;height:90px;background:#2563eb;color:#fff;padding:10px;z-index:2;">z-index: 2</div>
+    <div style="position:absolute;left:80px;top:50px;width:120px;height:90px;background:#b45309;color:#fff;padding:10px;z-index:3;">z-index: 3</div>
+  </div>
+</section>
+
+<section class="demo-block" id="more-list-style">
+  <h2 class="demo-title">list-style：列表符号</h2>
+  <p class="demo-desc">disc 实心圆、square 方块、none 无符号；ol 还可以用字母/罗马数字。</p>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;">
+    <ul style="list-style:disc;"><li>disc</li><li>第二项</li></ul>
+    <ul style="list-style:square;"><li>square</li><li>第二项</li></ul>
+    <ul style="list-style:none;padding-left:0;"><li>none</li><li>第二项</li></ul>
+    <ol style="list-style:lower-alpha;"><li>lower-alpha</li><li>第二项</li></ol>
+  </div>
+</section>
+
+<section class="demo-block" id="more-aspect-ratio">
+  <h2 class="demo-title">aspect-ratio：固定宽高比</h2>
+  <p class="demo-desc">宽度固定，高度按比例自动算；做卡片封面、视频框很方便。</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <div style="width:170px;aspect-ratio:16/9;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center;">16 / 9</div>
+    <div style="width:120px;aspect-ratio:1/1;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;">1 / 1</div>
+    <div style="width:170px;aspect-ratio:4/3;background:#b45309;color:#fff;display:flex;align-items:center;justify-content:center;">4 / 3</div>
+  </div>
+</section>
+
+<section class="demo-block" id="more-clip">
+  <h2 class="demo-title">clip-path 与 backdrop-filter</h2>
+  <p class="demo-desc">clip-path 把元素裁成圆形/多边形；backdrop-filter 做毛玻璃。</p>
+  <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+    <div style="width:110px;height:110px;background:#0f766e;clip-path:circle(50%);"></div>
+    <div style="width:110px;height:110px;background:#2563eb;clip-path:polygon(50% 0,100% 100%,0 100%);"></div>
+    <div style="position:relative;width:220px;height:110px;background:linear-gradient(135deg,#0f766e,#2563eb);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+      <div style="padding:16px 22px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);border-radius:10px;color:#fff;font-size:14px;">毛玻璃</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript 示例</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<section class="demo-block" id="js-counter">
+  <h2 class="demo-title">事件监听：点击计数</h2>
+  <p class="demo-desc">点击按钮，count + 1，并写回页面。截图里是点击 3 次后的结果。</p>
+  <p>当前计数：<strong id="counter" style="font-size:28px;color:#0f766e;">0</strong></p>
+  <button id="counter-btn" style="padding:8px 16px;border:0;border-radius:7px;background:#0f766e;color:#fff;cursor:pointer;">点我 +1</button>
+</section>
+
+<section class="demo-block" id="js-array">
+  <h2 class="demo-title">数组 map / filter / reduce</h2>
+  <p class="demo-desc">对 [1,2,3,4] 做三种常见操作，结果直接输出在页面上。</p>
+  <pre class="demo-output" id="array-output"></pre>
+</section>
+
+<section class="demo-block" id="js-dom">
+  <h2 class="demo-title">DOM：动态生成列表</h2>
+  <p class="demo-desc">用 map + join 生成 li，再赋给 ul.innerHTML。</p>
+  <ul id="device-list" class="demo-list"></ul>
+</section>
+
+<section class="demo-block" id="js-event">
+  <h2 class="demo-title">事件对象与输出</h2>
+  <p class="demo-desc">点击按钮，记录事件类型和目标文字。截图里已经自动触发一次。</p>
+  <button id="log-btn" style="padding:8px 16px;border:0;border-radius:7px;background:#2563eb;color:#fff;cursor:pointer;">点我记录</button>
+  <pre class="demo-output" id="event-log" style="margin-top:10px;">（等待点击）</pre>
+</section>
+
+<section class="demo-block" id="js-fetch">
+  <h2 class="demo-title">fetch 请求本地 JSON</h2>
+  <p class="demo-desc">从同目录 data.json 读取数据，解析后渲染表格。</p>
+  <table class="demo-table">
+    <thead><tr><th>设备</th><th>数值</th><th>单位</th></tr></thead>
+    <tbody id="fetch-body"><tr><td colspan="3">加载中…</td></tr></tbody>
+  </table>
+</section>
+
+<section class="demo-block" id="js-storage">
+  <h2 class="demo-title">localStorage 本地存储</h2>
+  <p class="demo-desc">写入一个对象，再读出来；关闭浏览器后仍然存在。</p>
+  <pre class="demo-output" id="storage-output"></pre>
+</section>
+
+<script>
+  // 1. 点击计数：先模拟点击 3 次，方便截图
+  let count = 0;
+  const counterEl = document.getElementById("counter");
+  const counterBtn = document.getElementById("counter-btn");
+
+  counterBtn.addEventListener("click", () => {
+    count += 1;
+    counterEl.textContent = count;
+  });
+
+  counterBtn.click();
+  counterBtn.click();
+  counterBtn.click();
+
+  // 2. 数组方法
+  const nums = [1, 2, 3, 4];
+  const doubled = nums.map((n) => n * 2);
+  const even = nums.filter((n) => n % 2 === 0);
+  const sum = nums.reduce((acc, n) => acc + n, 0);
+
+  document.getElementById("array-output").textContent =
+    `原数组: [${nums}]\n` +
+    `map(n => n * 2): [${doubled}]\n` +
+    `filter(n => n % 2 === 0): [${even}]\n` +
+    `reduce((a, n) => a + n, 0): ${sum}`;
+
+  // 3. DOM 生成列表
+  const devices = ["温度", "压力", "转速"];
+  document.getElementById("device-list").innerHTML =
+    devices.map((name) => `<li>${name}</li>`).join("");
+
+  // 4. 事件对象
+  const logEl = document.getElementById("event-log");
+  const logBtn = document.getElementById("log-btn");
+
+  logBtn.addEventListener("click", (event) => {
+    const text = `event.type = ${event.type}\nevent.target = ${event.target.tagName}\n按钮文字 = ${event.target.textContent}`;
+    logEl.textContent = text;
+  });
+
+  logBtn.click();
+
+  // 5. fetch
+  async function loadDevices() {
+    const body = document.getElementById("fetch-body");
+    try {
+      const response = await fetch("data.json");
+      const data = await response.json();
+      body.innerHTML = data.devices.map((item) => `
+        <tr>
+          <td>${item.name}</td>
+          <td>${item.value}</td>
+          <td>${item.unit}</td>
+        </tr>
+      `).join("");
+    } catch (error) {
+      body.innerHTML = `<tr><td colspan="3">加载失败：${error.message}</td></tr>`;
+    }
+  }
+
+  loadDevices();
+
+  // 6. localStorage
+  const user = { name: "张三", role: "工程师" };
+  localStorage.setItem("demo-user", JSON.stringify(user));
+  const saved = JSON.parse(localStorage.getItem("demo-user"));
+  document.getElementById("storage-output").textContent =
+    `localStorage 中保存的内容：\n${JSON.stringify(saved, null, 2)}`;
+</script>
+</body>
+</html>

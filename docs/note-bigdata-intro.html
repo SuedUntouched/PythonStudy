@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonStudy 综合化学习站：知识图谱、Markdown 笔记、案例与代码沙盒">
+  <title>第1章 · 大数据技术绪论 · PythonStudy</title>
+  <link rel="stylesheet" href="static/css/app.css?v=20261239">
+  
+</head>
+<body class="note-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PS</span>
+      <span class="brand-text">
+        <strong>PythonStudy</strong>
+        <small>综合化学习站</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">学习 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="index.html#graph">知识图谱</a>
+          <a href="index.html#notes">全部笔记</a>
+          <a href="index.html#cases">案例</a>
+          <a href="progress.html">学习进度</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">实验室 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="weblab.html">Web 综合实验室</a>
+          <a href="algolab.html">算法实验室</a>
+          <a href="dslab.html">数据结构实验室</a>
+          <a href="gitlab.html">Git 工作流</a>
+          <a href="asynclab.html">异步 / OPC UA</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">工具 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="editor.html">代码沙盒</a>
+          <a class="nav-external" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">虚拟实验 ↗</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-account">
+      <button class="account-btn" id="login-entry" type="button" data-login-open>登录</button>
+      <div class="account-chip" id="account-chip" hidden>
+        <span class="account-dot"></span>
+        <b id="account-name">Sued</b>
+        <button id="logout-entry" type="button">退出</button>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="打开导航">☰</button>
+  </header>
+
+  
+<div class="note-shell">
+  <aside class="note-toc">
+    <a class="back-link" href="index.html#notes">← 返回笔记列表</a>
+    <div class="toc-note-meta">
+      <span class="note-icon">📘</span>
+      <div>
+        <strong>数据 / 5V / Hadoop / 工业大数据</strong>
+        <small>大数据平台</small>
+      </div>
+    </div>
+    <h2>本页目录</h2>
+    <nav>
+      
+        
+          
+            <a href="#10" class="toc-h2">1.0 本章知识地图</a>
+          
+        
+          
+            <a href="#11" class="toc-h2">1.1 数据与大数据</a>
+          
+        
+          
+            <a href="#12" class="toc-h2">1.2 大数据发展历史</a>
+          
+        
+          
+            <a href="#13" class="toc-h2">1.3 大数据技术体系</a>
+          
+        
+          
+            <a href="#14" class="toc-h2">1.4 大数据应用</a>
+          
+        
+          
+            <a href="#15" class="toc-h2">1.5 大数据安全</a>
+          
+        
+          
+            <a href="#16" class="toc-h2">1.6 工业大数据</a>
+          
+        
+          
+            <a href="#17" class="toc-h2">1.7 智能制造</a>
+          
+        
+          
+            <a href="#18" class="toc-h2">1.8 工业互联网</a>
+          
+        
+          
+            <a href="#19" class="toc-h2">1.9 工业大数据关键技术</a>
+          
+        
+          
+            <a href="#110" class="toc-h2">1.10 工业大数据应用案例</a>
+          
+        
+          
+            <a href="#111_1" class="toc-h2">1.11 本章总结</a>
+          
+        
+          
+            <a href="#112_1" class="toc-h2">1.12 速查表</a>
+          
+        
+          
+            <a href="#113" class="toc-h2">1.13 练习</a>
+          
+        
+      
+    </nav>
+    <div class="toc-actions">
+      <a class="btn btn-small btn-ghost" href="editor.html">打开代码沙盒</a>
+      <a class="btn btn-small btn-ghost" href="index.html#graph">回到图谱</a>
+    </div>
+  </aside>
+
+  <div class="note-resizer" id="note-resizer" role="separator" aria-orientation="vertical" title="拖动调整目录宽度"></div>
+
+  <article class="note-article">
+    <header class="note-header">
+      <div class="note-kicker">
+        <span>大数据平台</span>
+        <span>基础</span>
+        <span>8.7k 字</span>
+      </div>
+      <h1>第1章 · 大数据技术绪论</h1>
+      <p>从数据发展史、5V 特征、Hadoop 生态到工业大数据、智能制造、工业互联网、数据安全与九州通案例，建立大数据整体认知。</p>
+      <div class="note-tags">
+        <span>5V</span><span>Hadoop</span><span>工业大数据</span><span>智能制造</span><span>数据安全</span>
+      </div>
+    </header>
+    <div class="markdown-body">
+      <blockquote>
+<p>课程：大数据技术<br />
+来源：第1章绪论 PPT 1 + PPT 2<br />
+关键词：数据、大数据、5V、Hadoop、工业大数据、智能制造、工业互联网、数据安全</p>
+</blockquote>
+<hr />
+<h2 id="10">1.0 本章知识地图</h2>
+<div class="codehilite"><pre><span></span><code>数据 → 大数据 → 大数据技术 → 大数据应用
+                    ↓
+              大数据安全
+                    ↓
+        工业大数据 → 智能制造 → 工业互联网
+                    ↓
+        数据采集 / 存储 / 分析 / 应用
+</code></pre></div>
+
+<p>本章要回答五个问题：</p>
+<div class="codehilite"><pre><span></span><code>1. 大数据是怎么来的？
+2. 大数据到底“大”在哪里？
+3. 大数据靠什么技术处理？
+4. 大数据用在哪里？
+5. 工业场景下的大数据有什么特殊之处？
+</code></pre></div>
+
+<p>课程成绩构成（PPT 课程引入）：</p>
+<div class="codehilite"><pre><span></span><code>平时成绩 25%：签到、课后作业、课上表现
+实验成绩 25%
+期末成绩 50%：选择、简答、计算
+</code></pre></div>
+
+<hr />
+<h2 id="11">1.1 数据与大数据</h2>
+<h3 id="111">1.1.1 数据</h3>
+<p>数据是对客观事物的记录：</p>
+<div class="codehilite"><pre><span></span><code>数字、文字、图像、音频、视频、传感器读数、日志
+</code></pre></div>
+
+<p>数据本身不等于信息：</p>
+<div class="codehilite"><pre><span></span><code>数据 → 清洗/整理 → 信息 → 分析/建模 → 知识/决策
+</code></pre></div>
+
+<h3 id="112">1.1.2 大数据</h3>
+<p>大数据不是“数据量很大”这么简单，而是：</p>
+<div class="codehilite"><pre><span></span><code>规模大到传统数据库工具在获取、存储、管理、分析上难以处理的数据集合
+需要新的处理模式，才能获得更强的决策力、洞察力和流程优化能力
+</code></pre></div>
+
+<p>PPT 中的核心表述：</p>
+<div class="codehilite"><pre><span></span><code>大数据的核心不在于掌握庞大的数据信息
+而在于对这些含有意义的数据进行专业化处理
+</code></pre></div>
+
+<p>所以：</p>
+<div class="codehilite"><pre><span></span><code>数据多 ≠ 大数据
+会处理、能产生价值，才是大数据
+</code></pre></div>
+
+<h3 id="113-5v">1.1.3 大数据的 5V 特征</h3>
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>英文</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大量</td>
+<td>Volume</td>
+<td>数据规模大</td>
+<td>TB、PB、EB</td>
+</tr>
+<tr>
+<td>高速</td>
+<td>Velocity</td>
+<td>产生和处理速度快</td>
+<td>传感器、日志、交易</td>
+</tr>
+<tr>
+<td>多样</td>
+<td>Variety</td>
+<td>结构化/半结构化/非结构化</td>
+<td>表格、JSON、图像、音频</td>
+</tr>
+<tr>
+<td>低价值密度</td>
+<td>Value</td>
+<td>单条数据价值低，整体价值高</td>
+<td>大量振动点中少量故障特征</td>
+</tr>
+<tr>
+<td>真实性</td>
+<td>Veracity</td>
+<td>数据有噪声、缺失、异常</td>
+<td>传感器漂移、人工录入错误</td>
+</tr>
+</tbody>
+</table>
+<p>记忆：</p>
+<div class="codehilite"><pre><span></span><code>Volume、Velocity、Variety、Value、Veracity
+</code></pre></div>
+
+<p>补充：也有教材把“可视化/可视化分析”作为第 6 个 V，但核心仍是前 5 个。</p>
+<hr />
+<h2 id="12">1.2 大数据发展历史</h2>
+<h3 id="121">1.2.1 从穿孔卡片到电子计算机</h3>
+<div class="codehilite"><pre><span></span><code>赫尔曼·霍尔瑞斯 Herman Hollerith
+→ 穿孔制表机 Punched card tabulator
+→ 用卡片记录和统计人口数据
+</code></pre></div>
+
+<p>这是“用机器处理大量记录”的早期思想。</p>
+<h3 id="122">1.2.2 二战时期：密码与计算</h3>
+<div class="codehilite"><pre><span></span><code>恩尼格玛密码机 Enigma
+→ 需要大量计算破译
+艾伦·图灵 Alan Turing
+→ 计算机科学/人工智能的重要奠基人
+托马斯·弗劳尔斯 Thomas Harold Flowers
+→ 巨人机 Colossus
+</code></pre></div>
+
+<p>说明：</p>
+<div class="codehilite"><pre><span></span><code>数据/信息处理的需求，推动了计算设备的发展
+</code></pre></div>
+
+<h3 id="123">1.2.3 第三次浪潮</h3>
+<p>阿尔文·托夫勒《第三次浪潮》：</p>
+<div class="codehilite"><pre><span></span><code>农业社会 → 工业社会 → 信息社会
+</code></pre></div>
+
+<p>PPT 引用：</p>
+<div class="codehilite"><pre><span></span><code>“如果说 IBM 的主机拉开了信息化革命的大幕，
+那么‘大数据’则是第三次浪潮的华彩乐章。”
+</code></pre></div>
+
+<h3 id="124">1.2.4 大数据进入公众视野</h3>
+<div class="codehilite"><pre><span></span><code>2008.09 Nature 封面：
+“How to cope with the flood of data now being generated”
+→ 大数据成为科学研究的共同挑战
+
+Big Data, Big Impact:
+New Possibilities for International Development
+→ 大数据被用于国际发展、经济与社会问题
+</code></pre></div>
+
+<h3 id="125">1.2.5 大数据技术时间线</h3>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2003 左右</td>
+<td>Google 发表 GFS 论文</td>
+</tr>
+<tr>
+<td>2004 左右</td>
+<td>Google 发表 MapReduce 论文</td>
+</tr>
+<tr>
+<td>2006 左右</td>
+<td>Google 发表 BigTable 论文</td>
+</tr>
+<tr>
+<td>2006</td>
+<td>Doug Cutting 等人推动 Hadoop</td>
+</tr>
+<tr>
+<td>2008</td>
+<td>Hadoop 成为 Apache 顶级项目</td>
+</tr>
+<tr>
+<td>2009</td>
+<td>Hive、Spark 等生态逐步出现</td>
+</tr>
+<tr>
+<td>2011</td>
+<td>流处理、NoSQL 快速发展</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>大数据平台化、行业化</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>工业大数据、智能制造成为热点</td>
+</tr>
+</tbody>
+</table>
+<h3 id="126-hadoop">1.2.6 Hadoop 的由来</h3>
+<p>Google 的三篇论文：</p>
+<div class="codehilite"><pre><span></span><code>GFS        → 分布式文件系统
+MapReduce  → 分布式计算框架
+BigTable   → 分布式数据存储系统
+</code></pre></div>
+
+<p>开源实现：</p>
+<div class="codehilite"><pre><span></span><code>GFS       → HDFS
+MapReduce → Hadoop MapReduce
+BigTable  → HBase
+</code></pre></div>
+
+<p>Doug Cutting 把 NDFS + MapReduce 组合成 Hadoop：</p>
+<div class="codehilite"><pre><span></span><code>Hadoop = HDFS + MapReduce + YARN + 生态组件
+</code></pre></div>
+
+<p>Hadoop 的价值：</p>
+<div class="codehilite"><pre><span></span><code>用户不需要了解分布式底层细节
+就能开发分布式程序
+利用集群做高速运算和存储
+</code></pre></div>
+
+<hr />
+<h2 id="13">1.3 大数据技术体系</h2>
+<h3 id="131">1.3.1 一条大数据流水线</h3>
+<div class="codehilite"><pre><span></span><code>数据采集
+→ 数据存储
+→ 数据计算
+→ 数据分析
+→ 数据可视化/应用
+</code></pre></div>
+
+<h3 id="132">1.3.2 采集</h3>
+<div class="codehilite"><pre><span></span><code>日志采集：Flume、Filebeat
+数据库同步：Sqoop、DataX、Canal
+消息队列：Kafka
+传感器/工业协议：OPC UA、Modbus、MQTT
+</code></pre></div>
+
+<h3 id="133">1.3.3 存储</h3>
+<div class="codehilite"><pre><span></span><code>HDFS：分布式文件系统
+HBase：列族数据库
+Hive：数据仓库
+NoSQL：Redis、MongoDB、Neo4j
+对象存储：S3、OSS
+</code></pre></div>
+
+<h3 id="134">1.3.4 计算</h3>
+<div class="codehilite"><pre><span></span><code>批处理：MapReduce、Spark
+流处理：Storm、Flink、Spark Streaming
+查询引擎：Hive、Presto、Impala
+</code></pre></div>
+
+<h3 id="135">1.3.5 分析与应用</h3>
+<div class="codehilite"><pre><span></span><code>统计分析
+机器学习
+深度学习
+知识图谱
+可视化
+推荐/预测/诊断
+</code></pre></div>
+
+<h3 id="136">1.3.6 技术栈对应关系</h3>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大文件存储</td>
+<td>HDFS</td>
+</tr>
+<tr>
+<td>海量稀疏随机读写</td>
+<td>HBase</td>
+</tr>
+<tr>
+<td>数据仓库 SQL</td>
+<td>Hive</td>
+</tr>
+<tr>
+<td>跨源查询</td>
+<td>Presto</td>
+</tr>
+<tr>
+<td>数据同步</td>
+<td>DataX / Sqoop</td>
+</tr>
+<tr>
+<td>批处理</td>
+<td>MapReduce / Spark</td>
+</tr>
+<tr>
+<td>流处理</td>
+<td>Flink / Storm</td>
+</tr>
+<tr>
+<td>缓存</td>
+<td>Redis</td>
+</tr>
+<tr>
+<td>文档数据</td>
+<td>MongoDB</td>
+</tr>
+<tr>
+<td>关系图谱</td>
+<td>Neo4j</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14">1.4 大数据应用</h2>
+<h3 id="141">1.4.1 搜索引擎时代</h3>
+<div class="codehilite"><pre><span></span><code>网页抓取 → 倒排索引 → 查询排序 → 广告/推荐
+</code></pre></div>
+
+<p>大数据让搜索引擎能处理海量网页和查询日志。</p>
+<h3 id="142">1.4.2 大数据分析时代</h3>
+<div class="codehilite"><pre><span></span><code>Data → Data Warehouse → Analytics → Visualization
+</code></pre></div>
+
+<p>典型：</p>
+<div class="codehilite"><pre><span></span><code>用户行为分析
+销售分析
+运营报表
+风险监控
+</code></pre></div>
+
+<h3 id="143">1.4.3 机器学习与人工智能时代</h3>
+<div class="codehilite"><pre><span></span><code>大数据 + 算力 + 算法 → 机器学习/深度学习
+</code></pre></div>
+
+<p>应用：</p>
+<div class="codehilite"><pre><span></span><code>图像识别、语音识别、自然语言处理、推荐系统、故障诊断
+</code></pre></div>
+
+<h3 id="144">1.4.4 行业应用</h3>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th>应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>教育</td>
+<td>学习行为分析、个性化推荐</td>
+</tr>
+<tr>
+<td>交通</td>
+<td>路径规划、拥堵预测</td>
+</tr>
+<tr>
+<td>制造</td>
+<td>质量控制、设备诊断、工艺优化</td>
+</tr>
+<tr>
+<td>健康</td>
+<td>疾病预测、影像分析</td>
+</tr>
+<tr>
+<td>金融</td>
+<td>风控、反欺诈、信用评分</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>推荐、搜索、广告</td>
+</tr>
+</tbody>
+</table>
+<h3 id="145">1.4.5 疫情防控案例</h3>
+<p>PPT 案例：</p>
+<div class="codehilite"><pre><span></span><code>为全国 16 亿手机用户提供 14 天内到访地查询
+截至 2020 年 11 月，累计查询量超过 42 亿次
+</code></pre></div>
+
+<p>背后是：</p>
+<div class="codehilite"><pre><span></span><code>通信数据 + 位置数据 + 大数据平台 + 实时查询
+</code></pre></div>
+
+<h3 id="146">1.4.6 电商案例</h3>
+<p>PPT 案例：</p>
+<div class="codehilite"><pre><span></span><code>平台下定订单转化率增长 66.7%
+下定商品转化率增长 18%
+总销量增长 46%
+</code></pre></div>
+
+<p>说明大数据可以用于：</p>
+<div class="codehilite"><pre><span></span><code>用户画像、推荐、定价、库存、营销
+</code></pre></div>
+
+<hr />
+<h2 id="15">1.5 大数据安全</h2>
+<h3 id="151">1.5.1 典型安全事件</h3>
+<div class="codehilite"><pre><span></span><code>2021 阿里巴巴“二选一”垄断
+Facebook 泄露用户资料
+数据造假
+棱镜门
+</code></pre></div>
+
+<p>大数据安全不仅是“防黑客”，还包括：</p>
+<div class="codehilite"><pre><span></span><code>隐私
+合规
+数据质量
+数据资产归属
+</code></pre></div>
+
+<h3 id="152">1.5.2 数据安全威胁</h3>
+<p>PPT 列出 8 类：</p>
+<div class="codehilite"><pre><span></span><code>1. 硬盘驱动器损坏
+2. 人为错误
+3. 黑客
+4. 病毒
+5. 信息窃取
+6. 自然灾害
+7. 电源故障
+8. 磁干扰
+</code></pre></div>
+
+<h3 id="153">1.5.3 数据安全措施</h3>
+<div class="codehilite"><pre><span></span><code>数据资产管理
+数据库加密
+数据库安全
+数据脱敏
+数据库漏扫
+</code></pre></div>
+
+<p>解释：</p>
+<table>
+<thead>
+<tr>
+<th>措施</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据资产管理</td>
+<td>知道有哪些数据、谁负责</td>
+</tr>
+<tr>
+<td>数据库加密</td>
+<td>防止明文泄露</td>
+</tr>
+<tr>
+<td>数据库安全</td>
+<td>权限、审计、访问控制</td>
+</tr>
+<tr>
+<td>数据脱敏</td>
+<td>隐藏身份证/手机号等敏感字段</td>
+</tr>
+<tr>
+<td>数据库漏扫</td>
+<td>发现配置和补丁漏洞</td>
+</tr>
+</tbody>
+</table>
+<h3 id="154">1.5.4 安全原则</h3>
+<div class="codehilite"><pre><span></span><code>最小权限
+分级分类
+全生命周期管理
+可审计
+脱敏与加密
+</code></pre></div>
+
+<hr />
+<h2 id="16">1.6 工业大数据</h2>
+<h3 id="161">1.6.1 工业大数据的边界</h3>
+<p>PPT 把工业数据分为三类：</p>
+<h4 id="_1">第一类：企业运营管理相关业务数据</h4>
+<div class="codehilite"><pre><span></span><code>ERP  企业资源计划
+PLM  产品生命周期管理
+SCM  供应链管理
+CRM  客户关系管理
+EMS  能耗管理系统
+</code></pre></div>
+
+<h4 id="_2">第二类：制造过程数据</h4>
+<div class="codehilite"><pre><span></span><code>MES  制造执行系统
+设备状态、工艺参数、质量数据、生产节拍
+</code></pre></div>
+
+<h4 id="_3">第三类：企业外部数据</h4>
+<div class="codehilite"><pre><span></span><code>产品使用数据
+运营情况
+客户名单
+供应商名单
+互联网数据
+</code></pre></div>
+
+<h3 id="162">1.6.2 工业大数据的特征</h3>
+<div class="codehilite"><pre><span></span><code>针对特定工业场景
+以大数据集为基础
+集成工业大数据技术与方法
+获得有价值的信息
+促进产品创新
+实现运营提质和管理增效
+</code></pre></div>
+
+<p>两个重要属性：</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>价值属性</td>
+<td>通过采集、存储、分析，让工业数据价值提升或变现</td>
+</tr>
+<tr>
+<td>产权属性</td>
+<td>明确数据资产目录、资源分布和所有权边界</td>
+</tr>
+</tbody>
+</table>
+<h3 id="163-vs">1.6.3 流程制造 vs 离散制造</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流程制造</td>
+<td>连续生产，工艺参数稳定</td>
+<td>化工、冶金、电力</td>
+</tr>
+<tr>
+<td>离散制造</td>
+<td>多零件、多工序、装配</td>
+<td>汽车、电子、机械</td>
+</tr>
+</tbody>
+</table>
+<p>工业大数据在两类企业中的重点不同：</p>
+<div class="codehilite"><pre><span></span><code>流程制造：工艺参数、能耗、质量波动
+离散制造：工序、设备、供应链、装配质量
+</code></pre></div>
+
+<hr />
+<h2 id="17">1.7 智能制造</h2>
+<h3 id="171">1.7.1 定义</h3>
+<p>PPT 给出多个版本：</p>
+<div class="codehilite"><pre><span></span><code>智能制造是由智能机器和人类专家共同组成的人机一体化智能系统
+在制造过程中能进行分析、推理、判断、构思和决策
+扩大、延伸甚至部分取代人类专家的脑力劳动
+</code></pre></div>
+
+<p>关键词：</p>
+<div class="codehilite"><pre><span></span><code>人机一体化
+智能活动
+柔性化
+智能化
+高度集成
+</code></pre></div>
+
+<h3 id="172">1.7.2 四次工业革命</h3>
+<div class="codehilite"><pre><span></span><code>蒸汽时代 → 电气时代 → 信息时代 → 智能时代
+</code></pre></div>
+
+<p>对应：</p>
+<div class="codehilite"><pre><span></span><code>机械化 → 电气化 → 自动化/信息化 → 智能化
+</code></pre></div>
+
+<h3 id="173">1.7.3 主要国家战略</h3>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>国家/地区</th>
+<th>战略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1989</td>
+<td>日本</td>
+<td>智能制造系统</td>
+</tr>
+<tr>
+<td>1994~1998</td>
+<td>加拿大</td>
+<td>发展战略计划</td>
+</tr>
+<tr>
+<td>1994</td>
+<td>欧洲</td>
+<td>信息技术研究发展战略计划</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>美国</td>
+<td>先进制造业国家战略计划</td>
+</tr>
+<tr>
+<td>2013</td>
+<td>德国</td>
+<td>工业 4.0</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>中国</td>
+<td>中国制造 2025</td>
+</tr>
+</tbody>
+</table>
+<h3 id="174">1.7.4 智能制造的三个层次</h3>
+<div class="codehilite"><pre><span></span><code>自动化：人、机、料、法、环 + MES
+数字化：设计数据、仿真数据、实验数据
+智能化：控制与工艺优化、生产计划优化、远程监控与健康监测、节能管理
+</code></pre></div>
+
+<h3 id="175">1.7.5 工业大数据与智能制造的关系</h3>
+<p>PPT 的核心观点：</p>
+<div class="codehilite"><pre><span></span><code>工业大数据描述智能制造各阶段的真实情况
+为分析、优化制造提供数据资源
+是实现智能制造的智能来源
+
+工业大数据 + AI 模型 + 机理模型
+→ 提升数据利用价值
+→ 实现更高阶的智能制造
+
+智能制造是工业大数据的载体和产生来源
+智能制造又是工业大数据产品的最终应用场景
+</code></pre></div>
+
+<p>一句话：</p>
+<div class="codehilite"><pre><span></span><code>智能制造产生数据，工业大数据反过来优化智能制造
+</code></pre></div>
+
+<hr />
+<h2 id="18">1.8 工业互联网</h2>
+<h3 id="181">1.8.1 定义</h3>
+<div class="codehilite"><pre><span></span><code>工业互联网是新一代信息通信技术与工业经济深度融合的
+新型基础设施、应用模式和工业生态
+</code></pre></div>
+
+<p>它通过连接：</p>
+<div class="codehilite"><pre><span></span><code>人、机、物、系统
+</code></pre></div>
+
+<p>构建覆盖：</p>
+<div class="codehilite"><pre><span></span><code>全产业链、全价值链
+</code></pre></div>
+
+<p>的新型制造和服务体系。</p>
+<h3 id="182">1.8.2 内涵与外延</h3>
+<p>内涵：</p>
+<div class="codehilite"><pre><span></span><code>网络为基础
+平台为中枢
+数据为要素
+安全为保障
+</code></pre></div>
+
+<p>外延：</p>
+<div class="codehilite"><pre><span></span><code>工业数字化、网络化、智能化转型的基础设施
+互联网、大数据、人工智能与实体经济深度融合的应用模式
+</code></pre></div>
+
+<h3 id="183">1.8.3 工业互联网与工业大数据</h3>
+<div class="codehilite"><pre><span></span><code>工业互联网：连接、平台、数据、安全
+工业大数据：采集、存储、分析、应用
+</code></pre></div>
+
+<p>关系：</p>
+<div class="codehilite"><pre><span></span><code>工业互联网提供连接和数据底座
+工业大数据提供分析和决策能力
+</code></pre></div>
+
+<hr />
+<h2 id="19">1.9 工业大数据关键技术</h2>
+<h3 id="191">1.9.1 数据采集与传输</h3>
+<p>PPT 提到：</p>
+<div class="codehilite"><pre><span></span><code>PLC  可编程逻辑控制器
+SCADA  监测控制和数据采集
+数据传输系统
+</code></pre></div>
+
+<p>常见工业协议：</p>
+<div class="codehilite"><pre><span></span><code>OPC UA、Modbus、MQTT、Profinet、EtherCAT
+</code></pre></div>
+
+<p>采集难点：</p>
+<div class="codehilite"><pre><span></span><code>设备协议不统一
+采样频率高
+时间同步
+数据质量
+网络不稳定
+</code></pre></div>
+
+<h3 id="192">1.9.2 数据质量问题</h3>
+<p>工业环境中的数据问题：</p>
+<div class="codehilite"><pre><span></span><code>缺失
+噪声
+异常值
+漂移
+时间戳不一致
+单位不统一
+</code></pre></div>
+
+<p>处理：</p>
+<div class="codehilite"><pre><span></span><code>清洗、对齐、重采样、异常检测、缺失填补
+</code></pre></div>
+
+<h3 id="193">1.9.3 数据存储与管理</h3>
+<p>工业数据特点：</p>
+<div class="codehilite"><pre><span></span><code>多源
+异构
+时序
+高并发
+长历史
+</code></pre></div>
+
+<p>需要：</p>
+<div class="codehilite"><pre><span></span><code>时序数据库
+数据湖/数据仓库
+HDFS/对象存储
+数据管理引擎
+元数据管理
+</code></pre></div>
+
+<h3 id="194">1.9.4 数据分析</h3>
+<p>PPT 提到三类：</p>
+<div class="codehilite"><pre><span></span><code>时序模式分析
+工业知识图谱
+多源数据融合分析
+</code></pre></div>
+
+<p>具体方法：</p>
+<div class="codehilite"><pre><span></span><code>统计分析
+傅里叶变换/包络分析
+机器学习
+深度学习
+知识图谱
+</code></pre></div>
+
+<h3 id="195">1.9.5 工业大数据技术链路</h3>
+<div class="codehilite"><pre><span></span><code>设备/PLC/SCADA
+→ 采集与传输
+→ 数据清洗/存储
+→ 特征工程
+→ 模型分析
+→ 监控/诊断/预测/优化
+</code></pre></div>
+
+<hr />
+<h2 id="110">1.10 工业大数据应用案例</h2>
+<h3 id="1101">1.10.1 九州通案例：痛点</h3>
+<p>PPT 列出的问题：</p>
+<div class="codehilite"><pre><span></span><code>人工拣选超负荷
+派车路径混乱
+装车凭经验
+无固定货位
+电子监管码人工识别
+人工开票
+无销售预测
+无数据平台
+</code></pre></div>
+
+<h3 id="1102">1.10.2 解决方案</h3>
+<div class="codehilite"><pre><span></span><code>路径规划
+大数据平台
+销售预测
+增值税发票 OCR
+智能业务系统数据互通
+基于机器学习的智能分析
+语音检索
+平台管理与运维
+</code></pre></div>
+
+<h3 id="1103">1.10.3 效果</h3>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人工拣选超负荷</td>
+<td>拣选步行里程减少到 20,000 步出头，提升近 30%</td>
+</tr>
+<tr>
+<td>派车路径混乱</td>
+<td>平均每辆车派送能力提升近 5 倍</td>
+</tr>
+<tr>
+<td>装车凭经验</td>
+<td>车辆装载率提升 10%</td>
+</tr>
+<tr>
+<td>无固定货位</td>
+<td>仓库入库储位优化</td>
+</tr>
+<tr>
+<td>电子监管码人工识别</td>
+<td>华为 OCR 识别</td>
+</tr>
+<tr>
+<td>人工开票</td>
+<td>药品复核时间从 30s 降到 10s</td>
+</tr>
+<tr>
+<td>无销售预测</td>
+<td>指导生产，实时更新预测模型</td>
+</tr>
+<tr>
+<td>无数据平台</td>
+<td>云数据平台降低运维成本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1104">1.10.4 商用空调案例</h3>
+<div class="codehilite"><pre><span></span><code>故障诊断：分析运行工况数据，定位故障并给出原因
+故障预测：用历史故障数据训练模型
+实时查询：NewSQL 存储设备数据，按编号/时间段查询
+营销支持：分析销售、客户行为、销售规律
+</code></pre></div>
+
+<hr />
+<h2 id="111_1">1.11 本章总结</h2>
+<div class="codehilite"><pre><span></span><code>大数据 = 大规模 + 高速 + 多样 + 低价值密度 + 真实性
+大数据技术 = 采集 + 存储 + 计算 + 分析 + 应用
+大数据价值 = 从数据中提取决策力、洞察力、优化能力
+</code></pre></div>
+
+<p>发展线：</p>
+<div class="codehilite"><pre><span></span><code>穿孔卡片 → 电子计算机 → 互联网/Web → Hadoop → 云计算/工业大数据 → 智能制造
+</code></pre></div>
+
+<p>工业线：</p>
+<div class="codehilite"><pre><span></span><code>工业大数据 → 智能制造 → 工业互联网
+</code></pre></div>
+
+<p>安全线：</p>
+<div class="codehilite"><pre><span></span><code>数据资产 → 加密/脱敏/权限/审计/漏扫
+</code></pre></div>
+
+<hr />
+<h2 id="112_1">1.12 速查表</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>关键词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大数据 5V</td>
+<td>Volume、Velocity、Variety、Value、Veracity</td>
+</tr>
+<tr>
+<td>GFS</td>
+<td>分布式文件系统</td>
+</tr>
+<tr>
+<td>MapReduce</td>
+<td>分布式批处理</td>
+</tr>
+<tr>
+<td>BigTable</td>
+<td>分布式列族存储</td>
+</tr>
+<tr>
+<td>HDFS</td>
+<td>GFS 的开源实现</td>
+</tr>
+<tr>
+<td>HBase</td>
+<td>BigTable 的开源实现</td>
+</tr>
+<tr>
+<td>Hadoop</td>
+<td>HDFS + MapReduce + YARN + 生态</td>
+</tr>
+<tr>
+<td>工业大数据三类</td>
+<td>运营管理、制造过程、企业外部</td>
+</tr>
+<tr>
+<td>智能制造三层次</td>
+<td>自动化、数字化、智能化</td>
+</tr>
+<tr>
+<td>工业互联网内涵</td>
+<td>网络、平台、数据、安全</td>
+</tr>
+<tr>
+<td>采集设备</td>
+<td>PLC、SCADA、传感器</td>
+</tr>
+<tr>
+<td>安全措施</td>
+<td>资产管理、加密、脱敏、权限、漏扫</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="113">1.13 练习</h2>
+<ol>
+<li>用自己的话解释“数据多”和“大数据”的区别。</li>
+<li>写出 5V，并各举一个工业场景例子。</li>
+<li>画出 GFS / MapReduce / BigTable 与 Hadoop 生态的对应关系。</li>
+<li>说明流程制造和离散制造的数据差异。</li>
+<li>解释工业大数据与智能制造的双向关系。</li>
+<li>列出工业大数据的三个边界，并各举两个系统。</li>
+<li>工业数据采集为什么比互联网日志采集更难？</li>
+<li>给出一个数据安全方案，覆盖采集、存储、使用三个阶段。</li>
+<li>九州通案例中，大数据具体解决了哪些业务问题？</li>
+<li>用一句话说明工业互联网“网络、平台、数据、安全”的关系。</li>
+</ol>
+    </div>
+    <footer class="note-end">
+      <a class="btn btn-primary" href="index.html#graph">回到知识图谱</a>
+      <a class="btn btn-ghost" href="index.html#notes">浏览其他笔记</a>
+    </footer>
+  </article>
+</div>
+<footer class="site-footer">
+    <div>
+      <strong>PythonStudy · 综合化学习站</strong>
+      <p>把笔记、案例和可以运行的代码放在同一个入口里。</p>
+      <p>本网站由 AI 制作，内容与代码由 Sued 整理。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI 制作</span>
+      <span>FastAPI + Markdown</span>
+      <span>PythonStudy</span>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" data-auth-close aria-label="关闭登录">×</button>
+      <p class="eyebrow">Learning Profile</p>
+      <h2 id="auth-title">登录学习账号</h2>
+      <p class="auth-desc">不同账号的学习进度分别保存在当前浏览器。第一次输入新用户名会创建本地档案。</p>
+      <form id="auth-form" class="auth-form">
+        <label>用户名
+          <input id="auth-username" type="text" maxlength="32" autocomplete="username" placeholder="例如 Sued" required>
+        </label>
+        <label>密码
+          <input id="auth-password" type="password" maxlength="64" autocomplete="current-password" placeholder="至少 4 位" required minlength="4">
+        </label>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">登录 / 创建档案</button>
+      </form>
+      <button class="auth-guest" type="button" data-auth-close>以游客身份继续</button>
+    </section>
+  </div>
+
+  <script src="static/js/app.js?v=20261239"></script>
+  
+<script>
+  // 阅读进度条
+  const bar = document.createElement('div');
+  bar.className = 'reading-progress';
+  document.body.appendChild(bar);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = h > 0 ? (scrollY / h * 100) + '%' : '0%';
+  }, { passive: true });
+
+  // 高亮当前目录
+  const tocLinks = [...document.querySelectorAll('.note-toc a[href^="#"]')]
+    .filter(a => (a.getAttribute('href') || '').length > 1);
+  const headings = tocLinks
+    .map(a => {
+      try { return document.querySelector(a.getAttribute('href')); }
+      catch { return null; }
+    })
+    .filter(Boolean);
+  if (headings.length) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    headings.forEach(h => obs.observe(h));
+  }
+
+  // 目录/正文分隔条
+  const shell = document.querySelector('.note-shell');
+  const resizer = document.getElementById('note-resizer');
+  const toc = document.querySelector('.note-toc');
+  const savedWidth = Number(localStorage.getItem('note-toc-width'));
+  if (savedWidth && shell) shell.style.setProperty('--toc-width', `${savedWidth}px`);
+  if (resizer && shell && toc) {
+    let startX = 0, startWidth = 0, dragging = false;
+    resizer.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startWidth = toc.getBoundingClientRect().width;
+      resizer.setPointerCapture?.(e.pointerId);
+      document.body.classList.add('is-resizing');
+    });
+    resizer.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const next = Math.max(170, Math.min(460, startWidth + e.clientX - startX));
+      shell.style.setProperty('--toc-width', `${next}px`);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('is-resizing');
+      localStorage.setItem('note-toc-width', String(Math.round(toc.getBoundingClientRect().width)));
+    };
+    resizer.addEventListener('pointerup', end);
+    resizer.addEventListener('pointercancel', end);
+  }
+
+  // 笔记内沙盒
+  const sandbox = document.getElementById('note-sandbox');
+  const sandboxFrame = document.getElementById('note-sandbox-frame');
+  const sandboxToggle = document.getElementById('sandbox-toggle');
+  const sandboxClose = document.getElementById('sandbox-close');
+  function openSandbox() {
+    if (!sandboxFrame.getAttribute('src')) sandboxFrame.src = sandboxFrame.dataset.src;
+    document.body.classList.add('sandbox-open');
+    sandboxToggle?.setAttribute('aria-expanded', 'true');
+  }
+  function closeSandbox() {
+    document.body.classList.remove('sandbox-open');
+    sandboxToggle?.setAttribute('aria-expanded', 'false');
+  }
+  sandboxToggle?.addEventListener('click', () => {
+    document.body.classList.contains('sandbox-open') ? closeSandbox() : openSandbox();
+  });
+  sandboxClose?.addEventListener('click', closeSandbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSandbox();
+  });
+</script>
+
+</body>
+</html>

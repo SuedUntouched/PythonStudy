@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}仪表盘 · 设备监控平台{% endblock %}
+
+{% block content %}
+<!-- 页面标题 + 最后更新时间 -->
+<section class="page-head">
+  <div>
+    <h1>产线实时监控</h1>
+    <p class="muted">数据每秒刷新一次 · 最后更新 <span id="updated">--:--:--</span></p>
+  </div>
+  <span class="pill pill--ok" id="alarm-pill">● 运行正常</span>
+</section>
+
+<!-- 三张指标卡：CSS Grid 排列 -->
+<section class="cards">
+  <article class="card" id="card-temperature" data-status="normal">
+    <div class="card__top">
+      <span class="card__label">温度</span>
+      <span class="badge" id="status-temperature">正常</span>
+    </div>
+    <p class="card__value"><span id="value-temperature">--</span><small>℃</small></p>
+    <p class="card__hint">告警阈值 29.5 ℃</p>
+  </article>
+
+  <article class="card" id="card-pressure" data-status="normal">
+    <div class="card__top">
+      <span class="card__label">压力</span>
+      <span class="badge" id="status-pressure">正常</span>
+    </div>
+    <p class="card__value"><span id="value-pressure">--</span><small>MPa</small></p>
+    <p class="card__hint">告警阈值 1.24 MPa</p>
+  </article>
+
+  <article class="card" id="card-speed" data-status="normal">
+    <div class="card__top">
+      <span class="card__label">转速</span>
+      <span class="badge" id="status-speed">正常</span>
+    </div>
+    <p class="card__value"><span id="value-speed">--</span><small>rpm</small></p>
+    <p class="card__hint">正常范围 1460 ~ 1540 rpm</p>
+  </article>
+</section>
+
+<!-- 设定值下发表单 -->
+<section class="panel">
+  <h2>设定值下发</h2>
+  <form class="form" id="setpoint-form">
+    <label for="setpoint">目标值</label>
+    <input id="setpoint" name="setpoint" type="number" min="0" max="100" step="0.1" value="30">
+    <button type="submit">下发</button>
+    <span class="form__msg" id="message"></span>
+  </form>
+  <p class="muted">POST /api/setpoint，请求体 {"value": 30.0}；超出 0~100 会返回 422。</p>
+</section>
+
+<!-- 历史数据表格 -->
+<section class="panel">
+  <h2>历史数据</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>时间</th>
+          <th>温度 / ℃</th>
+          <th>压力 / MPa</th>
+          <th>转速 / rpm</th>
+        </tr>
+      </thead>
+      <tbody id="history-body">
+        <tr><td colspan="4" class="empty">暂无数据，等待后台采集…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

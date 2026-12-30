@@ -1,0 +1,191 @@
+/* 示例画廊的公共样式 */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 28px 16px 60px;
+  background: #eef2f7;
+  color: #0f172a;
+  font-family: "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+}
+
+.demo-block {
+  max-width: 900px;
+  margin: 0 auto 26px;
+  padding: 22px 24px;
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+}
+
+.demo-title {
+  margin: 0 0 4px;
+  color: #0f766e;
+  font-size: 18px;
+}
+
+.demo-desc {
+  margin: 0 0 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.demo-block h1 { font-size: 30px; margin: 6px 0; }
+.demo-block h2 { font-size: 24px; margin: 6px 0; }
+.demo-block h3 { font-size: 19px; margin: 6px 0; }
+
+.demo-list { margin: 0; }
+.demo-list li { margin: 4px 0; }
+
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.demo-table th,
+.demo-table td {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+.demo-table th { background: #f1f5f9; }
+
+.demo-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.demo-form input,
+.demo-form select,
+.demo-form textarea {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.demo-form button {
+  padding: 8px 16px;
+  color: #fff;
+  background: #0f766e;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.demo-img-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; }
+.demo-img-row img { border-radius: 8px; }
+
+.demo-semantic {
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.demo-semantic header { padding: 10px 14px; background: #0f172a; color: #fff; }
+.demo-semantic nav { padding: 8px 14px; background: #e2e8f0; }
+.demo-semantic main { padding: 14px; background: #f8fafc; }
+.demo-semantic footer { padding: 8px 14px; background: #e2e8f0; color: #64748b; }
+
+/* CSS 示例专用 */
+.demo-box-outer {
+  padding: 18px;
+  background: #e0f2fe;
+  border: 2px dashed #0284c7;
+  border-radius: 10px;
+}
+.demo-box-inner {
+  padding: 16px;
+  background: #fff;
+  border: 6px solid #38bdf8;
+  text-align: center;
+  color: #475569;
+  font-size: 13px;
+}
+
+.demo-display div,
+.demo-display span {
+  padding: 6px 10px;
+  margin: 4px 0;
+  background: #ccfbf1;
+  border: 1px solid #5eead4;
+  border-radius: 5px;
+}
+.demo-display .inline { display: inline; }
+.demo-display .inline-block { display: inline-block; }
+
+.demo-flex {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+.demo-flex div {
+  flex: 1;
+  padding: 12px;
+  background: #0f766e;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.demo-grid div {
+  padding: 18px 10px;
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.demo-pos-wrap {
+  position: relative;
+  height: 120px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+.demo-pos-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 10px;
+  background: #dc2626;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.demo-hover {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.demo-hover-card {
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.demo-hover-card:hover,
+.demo-hover-card.is-hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+}
+
+pre.demo-output {
+  margin: 0;
+  padding: 12px 14px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}

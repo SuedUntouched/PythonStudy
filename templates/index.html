@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block title %}PythonStudy · 综合化学习站{% endblock %}
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">One map · Thirteen notebooks · One sandbox</p>
+    <h1>把学过的 Python、数据、<br>Web 与大数据<br><em>连成一张可以走进去的地图。</em></h1>
+    <p class="hero-lead">
+      这里有 NumPy / pandas / Matplotlib、统计分析、机器学习、深度学习、风电案例、网页制作、OPC UA、大数据实验、轴承故障诊断与数据结构算法。
+      点击图谱里的任意模块，先看“它是什么”，再进入对应笔记；想动手时，直接打开代码沙盒。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#graph">开始探索图谱 <span>↘</span></a>
+      <a class="btn btn-ghost" href="/weblab">Web 综合实验室 <span>⌘</span></a>
+      <a class="btn btn-ghost" href="/algolab">算法实验室 <span>↗</span></a>
+      <a class="btn btn-ghost" href="/dslab">数据结构实验室 <span>⌁</span></a>
+      <a class="btn btn-ghost" href="/gitlab">Git 工作流 <span>⑂</span></a>
+      <a class="btn btn-ghost" href="/asynclab">异步 / OPC UA <span>≋</span></a>
+      <a class="btn btn-ghost" href="/progress">学习进度 <span>◎</span></a>
+      <a class="btn btn-ghost" href="/editor">打开代码沙盒 <span>⌘</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>{{ stats.notes }}</strong><span>份完整笔记</span></div>
+      <div><strong>{{ stats.modules }}</strong><span>个知识模块</span></div>
+      <div><strong>{{ stats.cases }}</strong><span>个案例入口</span></div>
+      <div><strong>{{ "%.0f"|format(stats.chars / 10000) }}万</strong><span>字笔记内容</span></div>
+    </div>
+  </div>
+  <div class="hero-orbit" aria-hidden="true">
+    <div class="orbit orbit-a"></div>
+    <div class="orbit orbit-b"></div>
+    <div class="orbit orbit-c"></div>
+    <div class="orbit-core">
+      <span>PS</span>
+      <small>learn · build · run</small>
+    </div>
+    <span class="orbit-tag tag-a">NumPy</span>
+    <span class="orbit-tag tag-b">FastAPI</span>
+    <span class="orbit-tag tag-c">Hive</span>
+    <span class="orbit-tag tag-d">ECharts</span>
+    <span class="orbit-tag tag-e">OPC UA</span>
+  </div>
+</section>
+
+<section class="section" id="graph">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Knowledge Graph</p>
+      <h2>模块关系图</h2>
+      <p>从语言基础到 Web、从数据分析到大数据平台。节点可点击，右侧会显示模块介绍、笔记入口和示例文件。实验三的轴承时频域与机器学习诊断也已接入图谱。</p>
+    </div>
+    <div class="graph-tools">
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="module-search" type="search" placeholder="搜索模块，例如 NumPy / Hive">
+      </label>
+      <button id="graph-reset" class="btn btn-small btn-ghost" type="button">重置</button>
+    </div>
+  </div>
+
+  <div class="graph-mode-bar">
+    <div class="graph-modes" role="group" aria-label="图谱显示模式">
+      <button class="mode-btn is-active" data-graph-mode="original" type="button">原版</button>
+      <button class="mode-btn" data-graph-mode="arrows" type="button">箭头关系</button>
+      <button class="mode-btn" data-graph-mode="blocks" type="button">分块视图</button>
+    </div>
+    <span class="mode-hint" id="mode-hint">点击节点查看模块；可拖拽节点、滚轮缩放。</span>
+  </div>
+
+  <div class="graph-layout">
+    <div class="graph-canvas">
+      <svg id="module-graph" viewBox="0 0 1240 820" role="img" aria-label="PythonStudy 模块关系图"></svg>
+      <div class="graph-zoom">
+        <button id="zoom-in" type="button" title="放大">＋</button>
+        <button id="zoom-out" type="button" title="缩小">−</button>
+        <button id="zoom-reset" type="button" title="重置视图">⌂</button>
+        <span id="zoom-label">100%</span>
+      </div>
+      <div class="graph-legend">
+        <span><i style="--dot:#38bdf8"></i>基础</span>
+        <span><i style="--dot:#22c55e"></i>分析</span>
+        <span><i style="--dot:#a78bfa"></i>算法</span>
+        <span><i style="--dot:#2dd4bf"></i>Web</span>
+        <span><i style="--dot:#60a5fa"></i>大数据</span>
+        <span><i style="--dot:#fb7185"></i>工业</span>
+      </div>
+      <p class="graph-hint">滚轮缩放 · 拖动空白处平移 · 拖动节点调整位置</p>
+    </div>
+    <aside class="module-panel" id="module-panel">
+      <div class="module-placeholder">
+        <span class="module-icon">◎</span>
+        <h3>选择一个模块</h3>
+        <p>点击左侧任意节点，查看它的定位、关联知识、对应笔记和可运行示例。</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="notes">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Notebooks</p>
+      <h2>全部笔记</h2>
+      <p>笔记保留原始 Markdown 的公式、代码、表格和图片；点击卡片进入完整阅读页。</p>
+    </div>
+    <div class="filter-row">
+      <button class="chip is-active" data-note-filter="all" type="button">全部</button>
+      {% for category in notes|map(attribute='category')|unique %}
+        <button class="chip" data-note-filter="{{ category }}" type="button">{{ category }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="note-grid">
+    {% for note in notes %}
+    <a class="note-card" href="/note/{{ note.slug }}" data-category="{{ note.category }}" style="--note-color: {{ note.color }}">
+      <div class="note-card-top">
+        <span class="note-icon">{{ note.icon }}</span>
+        <span class="note-category">{{ note.category }}</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>{{ note.title }}</h3>
+      <p>{{ note.desc }}</p>
+      <div class="note-tags">
+        {% for tag in note.tags %}<span>{{ tag }}</span>{% endfor %}
+      </div>
+      <div class="note-meta">
+        <span>{{ note.level }}</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="cases">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Case Gallery</p>
+      <h2>案例展示</h2>
+      <p>从基础图表到工业监控，把“知识”落到“做过的东西”上。</p>
+    </div>
+  </div>
+
+  <div class="case-grid">
+    {% for case in cases %}
+    <article class="case-card">
+      <a class="case-image" href="{{ case.live or case.link }}" {% if case.live %}target="_blank" rel="noreferrer"{% endif %}>
+        <img src="{{ case.image }}" alt="{{ case.title }}">
+        <span class="case-tag">{{ case.tag }}</span>
+      </a>
+      <div class="case-body">
+        <h3>{{ case.title }}</h3>
+        <p>{{ case.desc }}</p>
+        <div class="case-badges">
+          {% for badge in case.badges %}<span>{{ badge }}</span>{% endfor %}
+        </div>
+        <div class="case-actions">
+          {% if case.live %}<a class="case-live" href="{{ case.live }}" target="_blank" rel="noreferrer">打开实例 ↗</a>{% endif %}
+          <a href="{{ case.note or case.link }}">{{ case.note_text or case.link_text or '查看笔记 →' }}</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section lab-section" id="lab">
+  <div class="lab-card">
+    <div class="lab-copy">
+      <p class="eyebrow">External Lab</p>
+      <h2>{{ teacher_title }}</h2>
+      <p>{{ teacher_desc }}</p>
+      <div class="lab-actions">
+        <a class="btn btn-primary" href="{{ teacher_url }}" target="_blank" rel="noreferrer">打开老师网站 ↗</a>
+        <a class="btn btn-ghost" href="/note/bigdata">先看实验二笔记</a>
+      </div>
+    </div>
+    <div class="lab-terminal" aria-hidden="true">
+      <div class="terminal-bar"><span></span><span></span><span></span><b>virtual-lab</b></div>
+      <pre><span class="t-green">$</span> hive
+hive&gt; <span class="t-blue">CREATE DATABASE</span> zhangsan;
+OK
+hive&gt; <span class="t-blue">USE</span> zhangsan;
+OK
+hive&gt; <span class="t-blue">SELECT</span> status, COUNT(*) <span class="t-blue">FROM</span> ods_mes_operation
+     &gt; <span class="t-blue">GROUP BY</span> status;
+FINISH   18
+RUNNING   2
+HOLD      2
+SCRAP     2
+<span class="t-dim">4 rows selected</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section quick-section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Start Here</p>
+      <h2>三条推荐路线</h2>
+    </div>
+  </div>
+  <div class="route-grid">
+    <a class="route-card" href="/note/numpy">
+      <span class="route-no">01</span>
+      <h3>先补数据基础</h3>
+      <p>NumPy 数组 → pandas 表格 → Matplotlib 图表。</p>
+      <span>从第 2 章开始 →</span>
+    </a>
+    <a class="route-card" href="/note/web">
+      <span class="route-no">02</span>
+      <h3>再做 Web 可视化</h3>
+      <p>HTML/CSS/JS → JSON → ECharts → FastAPI → 项目。</p>
+      <span>进入网页笔记 →</span>
+    </a>
+    <a class="route-card" href="/note/bigdata">
+      <span class="route-no">03</span>
+      <h3>最后走大数据链路</h3>
+      <p>MySQL → DataX → HDFS/Hive → Presto 查询。</p>
+      <span>进入分布式笔记 →</span>
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.SITE_DATA = {{ site_data|tojson }};
+</script>
+<script src="/static/js/graph.js"></script>
+{% endblock %}

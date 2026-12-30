@@ -1,0 +1,10 @@
+{
+  "site": "PythonStudy",
+  "version": 1,
+  "modules": ["numpy", "pandas", "matplotlib", "fastapi", "echarts"],
+  "case": {
+    "name": "工业数据看板",
+    "online": true,
+    "metrics": [1.5, 2.5, 390.0]
+  }
+}

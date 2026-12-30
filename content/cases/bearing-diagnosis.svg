@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06121d"/>
+      <stop offset=".55" stop-color="#0b2532"/>
+      <stop offset="1" stop-color="#102a35"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity=".25"/>
+      <stop offset=".5" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#f5b942"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#9bc4d4" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <circle cx="650" cy="80" r="150" fill="#2dd4bf" opacity=".04"/>
+  <text x="42" y="48" fill="#2dd4bf" font-family="Consolas, monospace" font-size="12" letter-spacing="3">EXPERIMENT 03 · INDUSTRIAL DATA ANALYSIS</text>
+  <text x="42" y="92" fill="#e8f4f2" font-family="Microsoft YaHei, sans-serif" font-size="34" font-weight="700">轴承故障诊断</text>
+  <text x="42" y="122" fill="#8aa8a8" font-family="Microsoft YaHei, sans-serif" font-size="14">时域 / 频域 / 包络特征 → 传统机器学习 / 1D-CNN</text>
+
+  <g transform="translate(42,158)">
+    <rect x="0" y="0" width="445" height="150" rx="10" fill="#071724" stroke="#1e4a56"/>
+    <line x1="0" y1="75" x2="445" y2="75" stroke="#2dd4bf" stroke-opacity=".18"/>
+    <path d="M0 75 L12 72 L20 80 L28 70 L36 76 L44 74 L52 77 L60 73 L68 75 L76 74 L84 76 L92 72 L100 78 L108 70 L116 80 L124 67 L132 82 L140 65 L148 88 L156 55 L164 109 L172 37 L180 124 L188 26 L196 135 L204 20 L212 138 L220 24 L228 128 L236 36 L244 112 L252 55 L260 92 L268 62 L276 84 L284 60 L292 78 L300 64 L308 76 L316 66 L324 76 L332 70 L340 78 L348 72 L356 76 L364 69 L372 77 L380 72 L388 79 L396 71 L404 77 L412 73 L420 76 L428 71 L436 77 L445 74"
+          fill="none" stroke="url(#wave)" stroke-width="2.2"/>
+    <circle cx="196" cy="135" r="3" fill="#f5b942"/>
+    <circle cx="228" cy="128" r="3" fill="#f5b942"/>
+    <text x="16" y="22" fill="#9bc4d4" font-family="Consolas, monospace" font-size="10">TIME DOMAIN · RMS / KURTOSIS / CREST</text>
+    <text x="16" y="136" fill="#8aa8a8" font-family="Consolas, monospace" font-size="9">IMPULSES → BEARING FAULT</text>
+  </g>
+
+  <g transform="translate(510,158)">
+    <rect x="0" y="0" width="248" height="150" rx="10" fill="#071724" stroke="#1e4a56"/>
+    <text x="16" y="24" fill="#9bc4d4" font-family="Consolas, monospace" font-size="10">5 CLASSES</text>
+    <g font-family="Microsoft YaHei, sans-serif" font-size="11">
+      <text x="16" y="50" fill="#e8f4f2">健康</text><rect x="80" y="42" width="82" height="8" rx="4" fill="#2dd4bf"/><text x="170" y="50" fill="#8aa8a8">98</text>
+      <text x="16" y="72" fill="#e8f4f2">内圈</text><rect x="80" y="64" width="70" height="8" rx="4" fill="#7dd3fc"/><text x="170" y="72" fill="#8aa8a8">94</text>
+      <text x="16" y="94" fill="#e8f4f2">外圈</text><rect x="80" y="86" width="74" height="8" rx="4" fill="#f5b942"/><text x="170" y="94" fill="#8aa8a8">95</text>
+      <text x="16" y="116" fill="#e8f4f2">滚动体</text><rect x="80" y="108" width="64" height="8" rx="4" fill="#c4b5fd"/><text x="170" y="116" fill="#8aa8a8">91</text>
+      <text x="16" y="138" fill="#e8f4f2">保持架</text><rect x="80" y="130" width="58" height="8" rx="4" fill="#fb7185"/><text x="170" y="138" fill="#8aa8a8">89</text>
+    </g>
+  </g>
+
+  <g transform="translate(42,334)">
+    <rect x="0" y="0" width="716" height="76" rx="10" fill="#071724" stroke="#1e4a56"/>
+    <g font-family="Consolas, monospace" font-size="10" fill="#8aa8a8">
+      <text x="18" y="24" fill="#2dd4bf">PIPELINE</text>
+      <text x="18" y="50">RAW VIBRATION</text>
+      <text x="140" y="50" fill="#7dd3fc">→</text>
+      <text x="170" y="50">FFT / ENVELOPE</text>
+      <text x="300" y="50" fill="#7dd3fc">→</text>
+      <text x="330" y="50">FEATURE MATRIX</text>
+      <text x="465" y="50" fill="#7dd3fc">→</text>
+      <text x="495" y="50">SVM / RF / CNN</text>
+      <text x="630" y="50" fill="#f5b942">→ 5 CLASSES</text>
+    </g>
+  </g>
+</svg>

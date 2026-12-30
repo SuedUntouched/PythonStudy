@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local server output
+.app.err
+.app.out
+workspace/output/
+*.log
+
+# Local OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Secrets
+github-recovery-codes.txt
+base_env_before_cuda_*.txt
+*.pem
+*.key
+*.p12
+*.pfx
+*.token

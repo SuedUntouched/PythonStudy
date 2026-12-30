@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS 基础示例</title>
+  <style>
+    /* =====================================================================
+       1. CSS 变量：把颜色集中管理，改一处全局生效
+       ===================================================================== */
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    /* 2. 全局重置：不同浏览器默认边距不一致，先统一 */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+
+    /* 3. 类选择器：.wrap 控制最大宽度并居中 */
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+    }
+
+    /* 4. 背景渐变 + 文字颜色 */
+    .hero {
+      margin-bottom: 28px;
+      padding: 56px 24px;
+      color: #ffffff;
+      text-align: center;
+      background: linear-gradient(135deg, #0f766e, #0f172a);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #ccfbf1;
+      font-size: 15px;
+    }
+
+    /* 5. Flex 布局：三张卡片平均分配宽度 */
+    .cards {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      flex: 1;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    /* 6. :hover 伪类：鼠标移上去卡片上浮 */
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 2px 10px;
+      color: var(--brand);
+      background: #ccfbf1;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* 7. 盒模型演示：content + padding + border + margin */
+    .box-demo {
+      margin: 30px 0;
+      padding: 20px;
+      background: #e0f2fe;
+      border: 2px dashed #0284c7;
+      border-radius: 10px;
+    }
+
+    .box-inner {
+      margin: 14px;
+      padding: 18px;
+      background: #ffffff;
+      border: 6px solid #38bdf8;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 8. 按钮：背景、圆角、过渡 */
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      color: #ffffff;
+      background: var(--brand);
+      border: 0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #0d5f59; }
+
+    /* 9. 媒体查询：屏幕宽度小于 760px 时卡片改为竖排 */
+    @media (max-width: 760px) {
+      .cards { flex-direction: column; }
+      .hero h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>CSS 基础示例</h1>
+    <p>选择器 / 盒模型 / Flex 布局 / 伪类 / 媒体查询</p>
+  </header>
+
+  <main class="wrap">
+    <section class="cards">
+      <article class="card">
+        <span class="tag">选择器</span>
+        <h3>.class 与 #id</h3>
+        <p>类选择器可复用，id 在页面中应唯一。优先级：id &gt; class &gt; 标签。</p>
+      </article>
+      <article class="card">
+        <span class="tag">盒模型</span>
+        <h3>margin / border / padding</h3>
+        <p>元素总宽度 = content + padding + border + margin。</p>
+      </article>
+      <article class="card">
+        <span class="tag">布局</span>
+        <h3>display: flex</h3>
+        <p>一行代码让子元素横向排列，gap 控制间距。</p>
+      </article>
+    </section>
+
+    <section class="box-demo">
+      <strong>盒模型演示</strong>：外层蓝色虚线是 margin 区域，中间蓝色粗边是 border，
+      白色区域是 padding + content。
+      <div class="box-inner">content</div>
+    </section>
+
+    <p>
+      <a class="btn" href="/basics/js">下一课：JavaScript</a>
+    </p>
+  </main>
+</body>
+</html>

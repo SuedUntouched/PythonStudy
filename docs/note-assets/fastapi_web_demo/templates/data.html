@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}数据可视化 · 设备监控平台{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>数据可视化</h1>
+    <p class="muted">
+      数据源：{{ source }} · 共 {{ rows_count }} 条 · 图表由 matplotlib 实时生成
+    </p>
+  </div>
+  <a class="button" href="/data/export.csv">导出 CSV</a>
+</section>
+
+<!-- 关键指标卡：列名来自 pandas 的数值列 -->
+<section class="cards">
+  {% for key in keys %}
+  <article class="card" data-status="normal">
+    <div class="card__top">
+      <span class="card__label">{{ key }}</span>
+      <span class="badge">最新</span>
+    </div>
+    <p class="card__value">
+      <span>{{ latest[key] }}</span>
+    </p>
+    <p class="card__hint">来自 data_source.load_dataframe()</p>
+  </article>
+  {% endfor %}
+
+  <article class="card" data-status="normal">
+    <div class="card__top">
+      <span class="card__label">样本数</span>
+      <span class="badge">条</span>
+    </div>
+    <p class="card__value"><span>{{ rows_count }}</span></p>
+    <p class="card__hint">最近 {{ rows_count }} 条采集记录</p>
+  </article>
+</section>
+
+<!-- 趋势图：每张图都是一个后端生成的 PNG -->
+<section class="chart-grid">
+  {% for key in keys %}
+  <figure class="chart">
+    <img src="/chart/trend.png?column={{ key }}&window=10&t={{ ts }}"
+         alt="{{ key }} 趋势图">
+    <figcaption>{{ key }} · 原始值 + 10 点滑动平均</figcaption>
+  </figure>
+  {% endfor %}
+</section>
+
+<!-- pandas describe() 统计结果 -->
+<section class="panel">
+  <h2>统计摘要（pandas describe）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>列名</th><th>count</th><th>mean</th>
+          <th>std</th><th>min</th><th>max</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in stats %}
+        <tr>
+          <td>{{ row['列名'] }}</td>
+          <td>{{ row['count'] }}</td>
+          <td>{{ row['mean'] }}</td>
+          <td>{{ row['std'] }}</td>
+          <td>{{ row['min'] }}</td>
+          <td>{{ row['max'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 最近 12 条记录 -->
+<section class="panel">
+  <h2>最近 12 条记录</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          {% for col in columns %}
+          <th>{{ col }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for col in columns %}
+          <td>{{ row[col] }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" style="margin-top: 10px;">
+    设置环境变量 <code>DATA_SOURCE=mysql</code> 可读取
+    <code>mac_data.data_record_auto</code>，否则使用 numpy 生成的演示数据。
+  </p>
+</section>
+{% endblock %}

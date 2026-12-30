@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonStudy 综合化学习站：知识图谱、Markdown 笔记、案例与代码沙盒">
+  <title>PythonStudy · 综合化学习站</title>
+  <link rel="stylesheet" href="static/css/app.css?v=20261239">
+  
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PS</span>
+      <span class="brand-text">
+        <strong>PythonStudy</strong>
+        <small>综合化学习站</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">学习 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="index.html#graph">知识图谱</a>
+          <a href="index.html#notes">全部笔记</a>
+          <a href="index.html#cases">案例</a>
+          <a href="progress.html">学习进度</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">实验室 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="weblab.html">Web 综合实验室</a>
+          <a href="algolab.html">算法实验室</a>
+          <a href="dslab.html">数据结构实验室</a>
+          <a href="gitlab.html">Git 工作流</a>
+          <a href="asynclab.html">异步 / OPC UA</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">工具 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="editor.html">代码沙盒</a>
+          <a class="nav-external" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">虚拟实验 ↗</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-account">
+      <button class="account-btn" id="login-entry" type="button" data-login-open>登录</button>
+      <div class="account-chip" id="account-chip" hidden>
+        <span class="account-dot"></span>
+        <b id="account-name">Sued</b>
+        <button id="logout-entry" type="button">退出</button>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="打开导航">☰</button>
+  </header>
+
+  
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">One map · Thirteen notebooks · One sandbox</p>
+    <h1>把学过的 Python、数据、<br>Web 与大数据<br><em>连成一张可以走进去的地图。</em></h1>
+    <p class="hero-lead">
+      这里有 NumPy / pandas / Matplotlib、统计分析、机器学习、深度学习、风电案例、网页制作、OPC UA、大数据实验、轴承故障诊断与数据结构算法。
+      点击图谱里的任意模块，先看“它是什么”，再进入对应笔记；想动手时，直接打开代码沙盒。
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#graph">开始探索图谱 <span>↘</span></a>
+      <a class="btn btn-ghost" href="weblab.html">Web 综合实验室 <span>⌘</span></a>
+      <a class="btn btn-ghost" href="algolab.html">算法实验室 <span>↗</span></a>
+      <a class="btn btn-ghost" href="dslab.html">数据结构实验室 <span>⌁</span></a>
+      <a class="btn btn-ghost" href="gitlab.html">Git 工作流 <span>⑂</span></a>
+      <a class="btn btn-ghost" href="asynclab.html">异步 / OPC UA <span>≋</span></a>
+      <a class="btn btn-ghost" href="progress.html">学习进度 <span>◎</span></a>
+      <a class="btn btn-ghost" href="editor.html">打开代码沙盒 <span>⌘</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>13</strong><span>份完整笔记</span></div>
+      <div><strong>31</strong><span>个知识模块</span></div>
+      <div><strong>23</strong><span>个案例入口</span></div>
+      <div><strong>96万</strong><span>字笔记内容</span></div>
+    </div>
+  </div>
+  <div class="hero-orbit" aria-hidden="true">
+    <div class="orbit orbit-a"></div>
+    <div class="orbit orbit-b"></div>
+    <div class="orbit orbit-c"></div>
+    <div class="orbit-core">
+      <span>PS</span>
+      <small>learn · build · run</small>
+    </div>
+    <span class="orbit-tag tag-a">NumPy</span>
+    <span class="orbit-tag tag-b">FastAPI</span>
+    <span class="orbit-tag tag-c">Hive</span>
+    <span class="orbit-tag tag-d">ECharts</span>
+    <span class="orbit-tag tag-e">OPC UA</span>
+  </div>
+</section>
+
+<section class="section" id="graph">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Knowledge Graph</p>
+      <h2>模块关系图</h2>
+      <p>从语言基础到 Web、从数据分析到大数据平台。节点可点击，右侧会显示模块介绍、笔记入口和示例文件。实验三的轴承时频域与机器学习诊断也已接入图谱。</p>
+    </div>
+    <div class="graph-tools">
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="module-search" type="search" placeholder="搜索模块，例如 NumPy / Hive">
+      </label>
+      <button id="graph-reset" class="btn btn-small btn-ghost" type="button">重置</button>
+    </div>
+  </div>
+
+  <div class="graph-mode-bar">
+    <div class="graph-modes" role="group" aria-label="图谱显示模式">
+      <button class="mode-btn is-active" data-graph-mode="original" type="button">原版</button>
+      <button class="mode-btn" data-graph-mode="arrows" type="button">箭头关系</button>
+      <button class="mode-btn" data-graph-mode="blocks" type="button">分块视图</button>
+    </div>
+    <span class="mode-hint" id="mode-hint">点击节点查看模块；可拖拽节点、滚轮缩放。</span>
+  </div>
+
+  <div class="graph-layout">
+    <div class="graph-canvas">
+      <svg id="module-graph" viewBox="0 0 1240 820" role="img" aria-label="PythonStudy 模块关系图"></svg>
+      <div class="graph-zoom">
+        <button id="zoom-in" type="button" title="放大">＋</button>
+        <button id="zoom-out" type="button" title="缩小">−</button>
+        <button id="zoom-reset" type="button" title="重置视图">⌂</button>
+        <span id="zoom-label">100%</span>
+      </div>
+      <div class="graph-legend">
+        <span><i style="--dot:#38bdf8"></i>基础</span>
+        <span><i style="--dot:#22c55e"></i>分析</span>
+        <span><i style="--dot:#a78bfa"></i>算法</span>
+        <span><i style="--dot:#2dd4bf"></i>Web</span>
+        <span><i style="--dot:#60a5fa"></i>大数据</span>
+        <span><i style="--dot:#fb7185"></i>工业</span>
+      </div>
+      <p class="graph-hint">滚轮缩放 · 拖动空白处平移 · 拖动节点调整位置</p>
+    </div>
+    <aside class="module-panel" id="module-panel">
+      <div class="module-placeholder">
+        <span class="module-icon">◎</span>
+        <h3>选择一个模块</h3>
+        <p>点击左侧任意节点，查看它的定位、关联知识、对应笔记和可运行示例。</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="notes">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Notebooks</p>
+      <h2>全部笔记</h2>
+      <p>笔记保留原始 Markdown 的公式、代码、表格和图片；点击卡片进入完整阅读页。</p>
+    </div>
+    <div class="filter-row">
+      <button class="chip is-active" data-note-filter="all" type="button">全部</button>
+      
+        <button class="chip" data-note-filter="大数据平台" type="button">大数据平台</button>
+      
+        <button class="chip" data-note-filter="数据分析基础" type="button">数据分析基础</button>
+      
+        <button class="chip" data-note-filter="Python 工程基础" type="button">Python 工程基础</button>
+      
+        <button class="chip" data-note-filter="智能算法" type="button">智能算法</button>
+      
+        <button class="chip" data-note-filter="工业案例" type="button">工业案例</button>
+      
+        <button class="chip" data-note-filter="Web 与可视化" type="button">Web 与可视化</button>
+      
+        <button class="chip" data-note-filter="算法与数据结构" type="button">算法与数据结构</button>
+      
+    </div>
+  </div>
+
+  <div class="note-grid">
+    
+    <a class="note-card" href="note-bigdata-intro.html" data-category="大数据平台" style="--note-color: #60a5fa">
+      <div class="note-card-top">
+        <span class="note-icon">📘</span>
+        <span class="note-category">大数据平台</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>第1章 · 大数据技术绪论</h3>
+      <p>从数据发展史、5V 特征、Hadoop 生态到工业大数据、智能制造、工业互联网、数据安全与九州通案例，建立大数据整体认知。</p>
+      <div class="note-tags">
+        <span>5V</span><span>Hadoop</span><span>工业大数据</span><span>智能制造</span><span>数据安全</span>
+      </div>
+      <div class="note-meta">
+        <span>基础</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-numpy.html" data-category="数据分析基础" style="--note-color: #38bdf8">
+      <div class="note-card-top">
+        <span class="note-icon">🧮</span>
+        <span class="note-category">数据分析基础</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>第2章 · Python 数据处理三板斧</h3>
+      <p>从 Python 变量、容器、判断循环、函数、模块和文件读写，到 NumPy 的 shape/切片/广播、pandas 的 loc/groupby/merge，再到 Matplotlib/Seaborn 属性与 savefig。</p>
+      <div class="note-tags">
+        <span>Python 基础</span><span>NumPy</span><span>pandas</span><span>Matplotlib</span><span>Seaborn</span>
+      </div>
+      <div class="note-meta">
+        <span>基础 → 进阶</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-python-basic1.html" data-category="Python 工程基础" style="--note-color: #34d399">
+      <div class="note-card-top">
+        <span class="note-icon">🐍</span>
+        <span class="note-category">Python 工程基础</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>Python 基础1 · 标准库、项目管理与进阶</h3>
+      <p>常用标准库的函数输入输出与进阶 API、Pydantic 校验、pyproject.toml、JSON/YAML、Git 命令逐行讲解、GitHub 界面逐块说明、.gitignore、VS Code、装饰器、类型提示、泛型、接口与依赖注入。</p>
+      <div class="note-tags">
+        <span>标准库</span><span>pyproject</span><span>GitHub</span><span>VSCode</span><span>装饰器</span>
+      </div>
+      <div class="note-meta">
+        <span>基础 → 进阶</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-stats.html" data-category="数据分析基础" style="--note-color: #22c55e">
+      <div class="note-card-top">
+        <span class="note-icon">📊</span>
+        <span class="note-category">数据分析基础</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>第3章 · 统计分析</h3>
+      <p>均值、方差、分布、假设检验、相关分析，以及 scipy.stats / optimize / signal / linalg / spatial / integrate 完整教学。</p>
+      <div class="note-tags">
+        <span>统计量</span><span>分布</span><span>假设检验</span><span>SciPy</span>
+      </div>
+      <div class="note-meta">
+        <span>基础 → 进阶</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-ml.html" data-category="智能算法" style="--note-color: #a78bfa">
+      <div class="note-card-top">
+        <span class="note-icon">🤖</span>
+        <span class="note-category">智能算法</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>第4章 · 机器学习算法</h3>
+      <p>监督/无监督学习、特征工程、PCA、K-means、SVM、模型评估，并新增 sklearn 统一 API、属性、Pipeline、网格搜索完整教学。</p>
+      <div class="note-tags">
+        <span>sklearn</span><span>Pipeline</span><span>PCA</span><span>K-means</span><span>SVM</span>
+      </div>
+      <div class="note-meta">
+        <span>进阶</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-dl.html" data-category="智能算法" style="--note-color: #f472b6">
+      <div class="note-card-top">
+        <span class="note-icon">🧠</span>
+        <span class="note-category">智能算法</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>第5章 · 深度学习算法</h3>
+      <p>从感知机、BP 到 CNN、RNN，新增 PyTorch 张量、Autograd、nn.Module、训练循环、DataLoader、保存加载与 1D-CNN 完整教学。</p>
+      <div class="note-tags">
+        <span>神经网络</span><span>CNN</span><span>RNN</span><span>PyTorch</span>
+      </div>
+      <div class="note-meta">
+        <span>进阶</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-wind.html" data-category="工业案例" style="--note-color: #f59e0b">
+      <div class="note-card-top">
+        <span class="note-icon">🌬️</span>
+        <span class="note-category">工业案例</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>第6章 · 风电工程案例</h3>
+      <p>风电 SCADA/CMS 数据、FJ020.xlsx 真实体检与相关性、三类清洗、17 个时域特征、PCA/SOM、工况转换、K-means/SVM、AR 与 RUL。</p>
+      <div class="note-tags">
+        <span>风电</span><span>SCADA</span><span>CMS</span><span>PCA</span><span>RUL</span>
+      </div>
+      <div class="note-meta">
+        <span>综合实战</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-bigdata-storage.html" data-category="大数据平台" style="--note-color: #60a5fa">
+      <div class="note-card-top">
+        <span class="note-icon">🗄️</span>
+        <span class="note-category">大数据平台</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>第7章 · 大数据存储与管理</h3>
+      <p>从 HDFS 的 Block/Replica/NameNode 读写流程，到 NoSQL 四大类型、HBase 列族模型、MongoDB 文档模型与 Neo4j 属性图，并与实验二链路对照。</p>
+      <div class="note-tags">
+        <span>HDFS</span><span>NoSQL</span><span>HBase</span><span>MongoDB</span><span>Neo4j</span>
+      </div>
+      <div class="note-meta">
+        <span>进阶</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-async.html" data-category="大数据平台" style="--note-color: #fb7185">
+      <div class="note-card-top">
+        <span class="note-icon">⚙️</span>
+        <span class="note-category">大数据平台</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>实验1 · asyncio + asyncua + PyMySQL</h3>
+      <p>异步编程、OPC UA 节点读写、MySQL 连接与增删改查，是工业监控平台的底层能力。</p>
+      <div class="note-tags">
+        <span>asyncio</span><span>asyncua</span><span>OPC UA</span><span>PyMySQL</span>
+      </div>
+      <div class="note-meta">
+        <span>进阶</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-bigdata2.html" data-category="大数据平台" style="--note-color: #60a5fa">
+      <div class="note-card-top">
+        <span class="note-icon">🗄️</span>
+        <span class="note-category">大数据平台</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>实验2 · 分布式计算</h3>
+      <p>MySQL → DataX → HDFS → Hive → Presto 的离线分析链路，含 Linux/vim、虚拟实验环境、完整实验流程与排错。</p>
+      <div class="note-tags">
+        <span>HDFS</span><span>Hive</span><span>DataX</span><span>Presto</span>
+      </div>
+      <div class="note-meta">
+        <span>综合实战</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-bigdata3.html" data-category="大数据平台" style="--note-color: #818cf8">
+      <div class="note-card-top">
+        <span class="note-icon">📈</span>
+        <span class="note-category">大数据平台</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>实验3 · 工业数据分析</h3>
+      <p>5 类轴承状态、时域/频域/包络特征、传统机器学习与 PyTorch 端到端诊断，承接实验二的数据链路。</p>
+      <div class="note-tags">
+        <span>轴承诊断</span><span>时域</span><span>频域</span><span>1D-CNN</span>
+      </div>
+      <div class="note-meta">
+        <span>综合实战</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-web.html" data-category="Web 与可视化" style="--note-color: #2dd4bf">
+      <div class="note-card-top">
+        <span class="note-icon">🌐</span>
+        <span class="note-category">Web 与可视化</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>Python 网页制作笔记</h3>
+      <p>从 HTML 标签、CSS 布局、JavaScript DOM 到 ECharts、JSON、FastAPI、Streamlit，最后完成 OPC 监控平台。</p>
+      <div class="note-tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>ECharts</span><span>FastAPI</span>
+      </div>
+      <div class="note-meta">
+        <span>零基础 → 项目</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+    <a class="note-card" href="note-ds.html" data-category="算法与数据结构" style="--note-color: #c4b5fd">
+      <div class="note-card-top">
+        <span class="note-icon">🧩</span>
+        <span class="note-category">算法与数据结构</span>
+        <span class="note-arrow">↗</span>
+      </div>
+      <h3>算法设计与问题求解 · 数据结构</h3>
+      <p>从 DataStruct 的 C++ 工程出发：顺序表、链表、栈、队列、二叉树、哈夫曼、DFS/BFS、Dijkstra、Prim/Kruskal、贪心与动态规划。</p>
+      <div class="note-tags">
+        <span>数据结构</span><span>图算法</span><span>Dijkstra</span><span>Prim</span><span>动态规划</span>
+      </div>
+      <div class="note-meta">
+        <span>基础 → 进阶</span>
+        <span>Markdown · 可阅读</span>
+      </div>
+    </a>
+    
+  </div>
+</section>
+
+<section class="section" id="cases">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Case Gallery</p>
+      <h2>案例展示</h2>
+      <p>从基础图表到工业监控，把“知识”落到“做过的东西”上。</p>
+    </div>
+  </div>
+
+  <div class="case-grid">
+    
+    <article class="case-card">
+      <a class="case-image" href="note-web.html" >
+        <img src="case-assets/opc-unified.png" alt="OPC UA 工业监控平台">
+        <span class="case-tag">项目案例</span>
+      </a>
+      <div class="case-body">
+        <h3>OPC UA 工业监控平台</h3>
+        <p>把 Final.py 的 9 个 OPC 节点、MySQL 入库、趋势图、远程写入，做成 FastAPI + ECharts 一体化工作台。</p>
+        <div class="case-badges">
+          <span>FastAPI</span><span>asyncua</span><span>MySQL</span><span>ECharts</span>
+        </div>
+        <div class="case-actions">
+          
+          <a href="note-web.html">看网页项目笔记</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-wind.html" >
+        <img src="note-assets/ch6_note_images/ch6_rul_corrected.png" alt="风电装备智能运维">
+        <span class="case-tag">工业大数据案例</span>
+      </a>
+      <div class="case-body">
+        <h3>风电装备智能运维</h3>
+        <p>从 SCADA/CMS 数据清洗、17 个时域特征、PCA/SOM，到 K-means/SVM 与 RUL 预测的完整链路。</p>
+        <div class="case-badges">
+          <span>PCA</span><span>SOM</span><span>SVM</span><span>RUL</span>
+        </div>
+        <div class="case-actions">
+          
+          <a href="note-wind.html">看风电案例笔记</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-wind.html" >
+        <img src="note-assets/ch6_note_images/scada_overview.png" alt="FJ020 SCADA 数据体检">
+        <span class="case-tag">真实数据案例</span>
+      </a>
+      <div class="case-body">
+        <h3>FJ020 SCADA 数据体检</h3>
+        <p>用 FJ020.xlsx 的 65841 行 SCADA 数据，检查缺失、哨兵值、风速-功率曲线与油温-轴温相关性。</p>
+        <div class="case-badges">
+          <span>SCADA</span><span>相关性</span><span>功率曲线</span>
+        </div>
+        <div class="case-actions">
+          
+          <a href="note-wind.html">看第 6 章笔记</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-bigdata3.html" >
+        <img src="case-assets/bearing-diagnosis.svg" alt="轴承故障诊断实验">
+        <span class="case-tag">工业数据分析</span>
+      </a>
+      <div class="case-body">
+        <h3>轴承故障诊断实验</h3>
+        <p>5 类轴承状态、时域/频域/包络特征、SVM/随机森林与 1D-CNN 端到端诊断，对应实验三笔记。</p>
+        <div class="case-badges">
+          <span>RMS</span><span>FFT</span><span>包络</span><span>CNN</span>
+        </div>
+        <div class="case-actions">
+          
+          <a href="note-bigdata3.html">看实验三笔记</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-numpy.html" >
+        <img src="note-assets/demo_gallery/screenshots/echarts-line.png" alt="数据处理三板斧">
+        <span class="case-tag">基础案例</span>
+      </a>
+      <div class="case-body">
+        <h3>数据处理三板斧</h3>
+        <p>用 NumPy 造数据、pandas 整理、matplotlib/ECharts 展示，练习从数组到图表的完整过程。</p>
+        <div class="case-badges">
+          <span>NumPy</span><span>pandas</span><span>Matplotlib</span>
+        </div>
+        <div class="case-actions">
+          
+          <a href="note-numpy.html">看数据处理笔记</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-web.html" >
+        <img src="note-assets/demo_gallery/screenshots/echarts-options-line.png" alt="ECharts 参数实验室">
+        <span class="case-tag">可视化案例</span>
+      </a>
+      <div class="case-body">
+        <h3>ECharts 参数实验室</h3>
+        <p>把 title、grid、legend、tooltip、xAxis、series 等配置拆成可对比的小图，适合边调边看。</p>
+        <div class="case-badges">
+          <span>ECharts</span><span>option</span><span>可视化</span>
+        </div>
+        <div class="case-actions">
+          
+          <a href="note-web.html">看 ECharts 笔记</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-bigdata2.html" >
+        <img src="note-assets/distributed_note_images/presto_dashboard.png" alt="MySQL → Hive → Presto">
+        <span class="case-tag">大数据案例</span>
+      </a>
+      <div class="case-body">
+        <h3>MySQL → Hive → Presto</h3>
+        <p>DataX 把 MySQL 数据搬到 HDFS，Hive 建表，Presto 聚合查询，理解离线分析全流程。</p>
+        <div class="case-badges">
+          <span>DataX</span><span>Hive</span><span>Presto</span>
+        </div>
+        <div class="case-actions">
+          
+          <a href="note-bigdata2.html">看分布式实验笔记</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-ml.html" >
+        <img src="note-assets/ch6_note_images/ch6_kmeans.png" alt="统计、机器学习与深度学习">
+        <span class="case-tag">算法案例</span>
+      </a>
+      <div class="case-body">
+        <h3>统计、机器学习与深度学习</h3>
+        <p>从描述统计到 K-means/SVM，再到神经网络；把算法和工业数据的特征、标签、评估串起来。</p>
+        <div class="case-badges">
+          <span>统计</span><span>KMeans</span><span>SVM</span><span>CNN</span>
+        </div>
+        <div class="case-actions">
+          
+          <a href="note-ml.html">看机器学习笔记</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="weblab.html" target="_blank" rel="noreferrer">
+        <img src="screenshots/home.png" alt="Web 综合模拟实验室">
+        <span class="case-tag">交互实验室</span>
+      </a>
+      <div class="case-body">
+        <h3>Web 综合模拟实验室</h3>
+        <p>HTML 标签、CSS 盒模型、Flex/Grid、JS、Promise/Fetch、ECharts、JSON、FastAPI 全部可现场调。</p>
+        <div class="case-badges">
+          <span>HTML</span><span>CSS</span><span>JS</span><span>FastAPI</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="weblab.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">配套网页笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="algolab.html" target="_blank" rel="noreferrer">
+        <img src="screenshots/algolab.png" alt="算法可视化实验室">
+        <span class="case-tag">步进式实验室</span>
+      </a>
+      <div class="case-body">
+        <h3>算法可视化实验室</h3>
+        <p>描述统计、线性/逻辑回归、KNN、贝叶斯、决策树、K-means、感知机、BP、CNN、RNN，一步一图。</p>
+        <div class="case-badges">
+          <span>统计</span><span>机器学习</span><span>深度学习</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="algolab.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-ml.html">算法笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="dslab.html" target="_blank" rel="noreferrer">
+        <img src="screenshots/dslab.png" alt="数据结构与算法实验室">
+        <span class="case-tag">模拟机实验室</span>
+      </a>
+      <div class="case-body">
+        <h3>数据结构与算法实验室</h3>
+        <p>顺序表、链表、栈、队列、二叉树、DFS/BFS、Dijkstra、Prim、0/1 背包与活动安排，逐行高亮代码 + 模拟动画。</p>
+        <div class="case-badges">
+          <span>数据结构</span><span>图算法</span><span>DP</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="dslab.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-ds.html">数据结构笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="request-journey.html" target="_blank" rel="noreferrer">
+        <img src="screenshots/journey.png" alt="请求旅程实验室">
+        <span class="case-tag">独立动画大屏</span>
+      </a>
+      <div class="case-body">
+        <h3>请求旅程实验室</h3>
+        <p>从 fetch、Request、Event Loop 到 FastAPI、Pydantic、Response、JSON、DOM，9 步手动推进。</p>
+        <div class="case-badges">
+          <span>fetch</span><span>Promise</span><span>FastAPI</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="request-journey.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="request-task.html">打开动手任务 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="request-task.html" target="_blank" rel="noreferrer">
+        <img src="screenshots/task.png" alt="请求动手任务">
+        <span class="case-tag">独立任务页</span>
+      </a>
+      <div class="case-body">
+        <h3>请求动手任务</h3>
+        <p>空白代码区 + 8 步任务；每一步都能看伪代码、看答案、检查是否通过。</p>
+        <div class="case-badges">
+          <span>JS</span><span>JSON</span><span>检查</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="request-task.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="request-journey.html">先看原理动画 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-assets/demo_gallery/html_demo.html" target="_blank" rel="noreferrer">
+        <img src="note-assets/demo_gallery/screenshots/combo-fullpage.png" alt="HTML 基础示例">
+        <span class="case-tag">网页 Demo</span>
+      </a>
+      <div class="case-body">
+        <h3>HTML 基础示例</h3>
+        <p>标题、段落、列表、链接、图片、表格与表单的静态页面，配套 HTML 笔记逐项练习。</p>
+        <div class="case-badges">
+          <span>HTML</span><span>语义化</span><span>表单</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="note-assets/demo_gallery/html_demo.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">HTML 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-assets/demo_gallery/css_values.html" target="_blank" rel="noreferrer">
+        <img src="note-assets/demo_gallery/screenshots/css-box.png" alt="CSS 盒模型与属性">
+        <span class="case-tag">网页 Demo</span>
+      </a>
+      <div class="case-body">
+        <h3>CSS 盒模型与属性</h3>
+        <p>直接修改 width、padding、border、margin、box-sizing，观察盒模型总宽度的变化。</p>
+        <div class="case-badges">
+          <span>盒模型</span><span>padding</span><span>border</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="note-assets/demo_gallery/css_values.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">CSS 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-assets/demo_gallery/css_components.html" target="_blank" rel="noreferrer">
+        <img src="note-assets/demo_gallery/screenshots/css-flex.png" alt="Flex / Grid 布局">
+        <span class="case-tag">网页 Demo</span>
+      </a>
+      <div class="case-body">
+        <h3>Flex / Grid 布局</h3>
+        <p>display、flex-direction、justify-content、align-items、grid-template-columns 的实际效果。</p>
+        <div class="case-badges">
+          <span>display</span><span>Flex</span><span>Grid</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="note-assets/demo_gallery/css_components.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">布局笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-assets/demo_gallery/js_advanced.html" target="_blank" rel="noreferrer">
+        <img src="note-assets/demo_gallery/screenshots/js-array-adv.png" alt="JavaScript DOM 与事件">
+        <span class="case-tag">网页 Demo</span>
+      </a>
+      <div class="case-body">
+        <h3>JavaScript DOM 与事件</h3>
+        <p>按钮、计数器、数组处理、DOM 修改和事件监听，打开就能操作。</p>
+        <div class="case-badges">
+          <span>DOM</span><span>事件</span><span>数组</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="note-assets/demo_gallery/js_advanced.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">JavaScript 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-assets/demo_gallery/echarts_options.html" target="_blank" rel="noreferrer">
+        <img src="note-assets/demo_gallery/screenshots/echarts-options-line.png" alt="ECharts 参数对比">
+        <span class="case-tag">可视化 Demo</span>
+      </a>
+      <div class="case-body">
+        <h3>ECharts 参数对比</h3>
+        <p>同一份数据，改 title、grid、legend、tooltip、xAxis、series，直接看图表差异。</p>
+        <div class="case-badges">
+          <span>ECharts</span><span>option</span><span>交互</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="note-assets/demo_gallery/echarts_options.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">ECharts 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-assets/demo_gallery/echarts_props.html" target="_blank" rel="noreferrer">
+        <img src="note-assets/demo_gallery/screenshots/echarts-props-line.png" alt="ECharts 属性实验室">
+        <span class="case-tag">可视化 Demo</span>
+      </a>
+      <div class="case-body">
+        <h3>ECharts 属性实验室</h3>
+        <p>逐个属性调整，观察折线、柱状、饼图和提示框的变化。</p>
+        <div class="case-badges">
+          <span>series</span><span>tooltip</span><span>legend</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="note-assets/demo_gallery/echarts_props.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">ECharts 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-assets/demo_gallery/json_demo.html" target="_blank" rel="noreferrer">
+        <img src="note-assets/demo_gallery/screenshots/combo-fullpage.png" alt="JSON 数据示例">
+        <span class="case-tag">数据 Demo</span>
+      </a>
+      <div class="case-body">
+        <h3>JSON 数据示例</h3>
+        <p>对象、数组、嵌套结构和 JSON.parse/stringify，配合 FastAPI 请求体理解数据格式。</p>
+        <div class="case-badges">
+          <span>JSON</span><span>对象</span><span>数组</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="note-assets/demo_gallery/json_demo.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">JSON 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="note-assets/fastapi_web_demo/static/basics/html_demo.html" target="_blank" rel="noreferrer">
+        <img src="note-assets/fastapi_web_demo/screenshots/html_basic.png" alt="FastAPI 基础示例">
+        <span class="case-tag">后端 Demo</span>
+      </a>
+      <div class="case-body">
+        <h3>FastAPI 基础示例</h3>
+        <p>静态页面 + FastAPI 接口的配套示例，可对照 Web Lab 的请求/响应实验。</p>
+        <div class="case-badges">
+          <span>FastAPI</span><span>请求</span><span>响应</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="note-assets/fastapi_web_demo/static/basics/html_demo.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-web.html">FastAPI 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="gitlab.html" target="_blank" rel="noreferrer">
+        <img src="screenshots/gitlab.png" alt="Git 工作流关系图">
+        <span class="case-tag">工程协作案例</span>
+      </a>
+      <div class="case-body">
+        <h3>Git 工作流关系图</h3>
+        <p>结构图 + 两个逐步操作器：完整 Git/GitHub 流程与多人协作冲突；观察工作区、暂存区、本地仓库、远程仓库、HEAD、分支、上游分支变化。</p>
+        <div class="case-badges">
+          <span>Git</span><span>GitHub</span><span>PR</span><span>分支</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="gitlab.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-python-basic1.html">项目配置与 Git 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+    <article class="case-card">
+      <a class="case-image" href="asynclab.html" target="_blank" rel="noreferrer">
+        <img src="screenshots/asynclab.png" alt="asyncio / OPC UA 关系图">
+        <span class="case-tag">协议与异步案例</span>
+      </a>
+      <div class="case-body">
+        <h3>asyncio / OPC UA 关系图</h3>
+        <p>分 Task 的 asyncio 一图流 + OPC UA 协议栈 + 9 步 OPC UA 请求流程动画；支持逐步播放、代码行高亮和连接状态。</p>
+        <div class="case-badges">
+          <span>asyncio</span><span>OPC UA</span><span>asyncua</span><span>Subscription</span>
+        </div>
+        <div class="case-actions">
+          <a class="case-live" href="asynclab.html" target="_blank" rel="noreferrer">打开实例 ↗</a>
+          <a href="note-async.html">实验一 asyncio/OPC UA 笔记 →</a>
+        </div>
+      </div>
+    </article>
+    
+  </div>
+</section>
+
+<section class="section lab-section" id="lab">
+  <div class="lab-card">
+    <div class="lab-copy">
+      <p class="eyebrow">External Lab</p>
+      <h2>虚拟实验平台（老师网站）</h2>
+      <p>Hive / Linux / MySQL / Presto 虚拟实验环境，适合做大数据实验二的建库、DataX 同步和查询练习。</p>
+      <div class="lab-actions">
+        <a class="btn btn-primary" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">打开老师网站 ↗</a>
+        <a class="btn btn-ghost" href="note-bigdata-intro.html">先看实验二笔记</a>
+      </div>
+    </div>
+    <div class="lab-terminal" aria-hidden="true">
+      <div class="terminal-bar"><span></span><span></span><span></span><b>virtual-lab</b></div>
+      <pre><span class="t-green">$</span> hive
+hive&gt; <span class="t-blue">CREATE DATABASE</span> zhangsan;
+OK
+hive&gt; <span class="t-blue">USE</span> zhangsan;
+OK
+hive&gt; <span class="t-blue">SELECT</span> status, COUNT(*) <span class="t-blue">FROM</span> ods_mes_operation
+     &gt; <span class="t-blue">GROUP BY</span> status;
+FINISH   18
+RUNNING   2
+HOLD      2
+SCRAP     2
+<span class="t-dim">4 rows selected</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section quick-section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Start Here</p>
+      <h2>三条推荐路线</h2>
+    </div>
+  </div>
+  <div class="route-grid">
+    <a class="route-card" href="note-numpy.html">
+      <span class="route-no">01</span>
+      <h3>先补数据基础</h3>
+      <p>NumPy 数组 → pandas 表格 → Matplotlib 图表。</p>
+      <span>从第 2 章开始 →</span>
+    </a>
+    <a class="route-card" href="note-web.html">
+      <span class="route-no">02</span>
+      <h3>再做 Web 可视化</h3>
+      <p>HTML/CSS/JS → JSON → ECharts → FastAPI → 项目。</p>
+      <span>进入网页笔记 →</span>
+    </a>
+    <a class="route-card" href="note-bigdata-intro.html">
+      <span class="route-no">03</span>
+      <h3>最后走大数据链路</h3>
+      <p>MySQL → DataX → HDFS/Hive → Presto 查询。</p>
+      <span>进入分布式笔记 →</span>
+    </a>
+  </div>
+</section>
+
+
+  <footer class="site-footer">
+    <div>
+      <strong>PythonStudy · 综合化学习站</strong>
+      <p>把笔记、案例和可以运行的代码放在同一个入口里。</p>
+      <p>本网站由 AI 制作，内容与代码由 Sued 整理。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI 制作</span>
+      <span>FastAPI + Markdown</span>
+      <span>PythonStudy</span>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" data-auth-close aria-label="关闭登录">×</button>
+      <p class="eyebrow">Learning Profile</p>
+      <h2 id="auth-title">登录学习账号</h2>
+      <p class="auth-desc">不同账号的学习进度分别保存在当前浏览器。第一次输入新用户名会创建本地档案。</p>
+      <form id="auth-form" class="auth-form">
+        <label>用户名
+          <input id="auth-username" type="text" maxlength="32" autocomplete="username" placeholder="例如 Sued" required>
+        </label>
+        <label>密码
+          <input id="auth-password" type="password" maxlength="64" autocomplete="current-password" placeholder="至少 4 位" required minlength="4">
+        </label>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">登录 / 创建档案</button>
+      </form>
+      <button class="auth-guest" type="button" data-auth-close>以游客身份继续</button>
+    </section>
+  </div>
+
+  <script src="static/js/app.js?v=20261239"></script>
+  
+<script>
+  window.SITE_DATA = {"blocks": [{"color": "#38bdf8", "desc": "Python \u8bed\u6cd5\u3001NumPy \u6570\u7ec4\u3001pandas \u8868\u683c\u3001Matplotlib \u7ed8\u56fe\u548c SciPy \u79d1\u5b66\u8ba1\u7b97\u3002", "h": 390, "id": "data", "label": "\u6570\u636e\u5206\u6790\u57fa\u7840", "members": ["python", "numpy", "pandas", "matplotlib", "scipy"], "w": 430, "x": 30, "y": 225}, {"color": "#22c55e", "desc": "\u63cf\u8ff0\u7edf\u8ba1\u3001\u63a8\u65ad\u7edf\u8ba1\u3001\u56de\u5f52\u3001ACF/PACF \u548c\u673a\u5668\u5b66\u4e60\u5efa\u6a21\u3002", "h": 285, "id": "stats", "label": "\u7edf\u8ba1\u4e0e\u5efa\u6a21", "members": ["stats", "statsmodels", "scipy", "sklearn"], "w": 420, "x": 440, "y": 65}, {"color": "#a78bfa", "desc": "\u4ece K-means/SVM \u5230\u795e\u7ecf\u7f51\u7edc\u3001CNN\u3001RNN \u7684\u7b97\u6cd5\u8fdb\u9636\u3002", "h": 300, "id": "algo", "label": "\u667a\u80fd\u7b97\u6cd5", "members": ["sklearn", "deeplearning", "statsmodels", "dsalgo"], "w": 400, "x": 690, "y": 55}, {"color": "#2dd4bf", "desc": "HTML \u7ed3\u6784\u3001CSS \u6837\u5f0f\u3001JavaScript \u4ea4\u4e92\u3001JSON \u6570\u636e\u548c ECharts \u56fe\u8868\u3002", "h": 195, "id": "frontend", "label": "\u7f51\u9875\u524d\u7aef", "members": ["html", "css", "js", "json", "echarts"], "w": 700, "x": 45, "y": 590}, {"color": "#f5b942", "desc": "Matplotlib \u9759\u6001\u56fe\u3001ECharts \u4ea4\u4e92\u56fe\u3001Streamlit \u770b\u677f\u548c Jinja2 \u9875\u9762\u3002", "h": 250, "id": "vis", "label": "\u6570\u636e\u53ef\u89c6\u5316", "members": ["matplotlib", "echarts", "streamlit", "jinja2"], "w": 760, "x": 300, "y": 445}, {"color": "#60a5fa", "desc": "FastAPI \u8def\u7531\u3001Jinja2 \u6a21\u677f\u3001PyMySQL \u6570\u636e\u5e93\u548c Streamlit \u770b\u677f\u3002", "h": 255, "id": "backend", "label": "Python Web", "members": ["fastapi", "jinja2", "streamlit", "pymysql", "json"], "w": 390, "x": 700, "y": 290}, {"color": "#818cf8", "desc": "MySQL \u4e1a\u52a1\u5e93\u3001DataX \u540c\u6b65\u3001HDFS \u5b58\u50a8\u3001Hive \u4ed3\u5e93\u3001Presto \u67e5\u8be2\u548c\u8f74\u627f\u6570\u636e\u5206\u6790\u3002", "h": 480, "id": "bigdata", "label": "\u5927\u6570\u636e\u5e73\u53f0", "members": ["mysql", "pymysql", "hdfs", "storage", "hive", "datax", "presto", "bearing"], "w": 410, "x": 780, "y": 300}, {"color": "#fb7185", "desc": "OPC UA\u3001asyncua \u4e0e FastAPI \u7ec4\u6210\u7684\u5de5\u4e1a\u6570\u636e\u91c7\u96c6\u4e0e\u63a5\u53e3\u5c42\u3002", "h": 190, "id": "industrial", "label": "\u5de5\u4e1a\u4e92\u8054\u7f51", "members": ["opcua", "asyncua", "fastapi"], "w": 270, "x": 30, "y": 80}, {"color": "#2dd4bf", "desc": "\u628a\u7b14\u8bb0\u3001\u6848\u4f8b\u3001\u4ee3\u7801\u6c99\u76d2\u4e32\u6210\u4e00\u4e2a\u5165\u53e3\u3002", "h": 165, "id": "core", "label": "\u7efc\u5408\u9879\u76ee", "members": ["core"], "w": 170, "x": 540, "y": 320}], "edges": [{"desc": "\u6240\u6709\u5206\u6790\u3001\u7b97\u6cd5\u548c Web \u9879\u76ee\u90fd\u4ece Python \u8bed\u6cd5\u5f00\u59cb\u3002", "label": "\u5b66\u4e60\u8d77\u70b9", "source": "core", "target": "python"}, {"desc": "\u7f51\u9875\u7684\u7ed3\u6784\u4ece HTML \u6807\u7b7e\u5f00\u59cb\uff0c\u518d\u53e0\u52a0 CSS \u4e0e JavaScript\u3002", "label": "\u524d\u7aef\u5165\u53e3", "source": "core", "target": "html"}, {"desc": "\u5b9e\u9a8c\u4e00\u7684 OPC \u91c7\u96c6\u6570\u636e\u6700\u7ec8\u5199\u5165 MySQL \u4e1a\u52a1\u5e93\u3002", "label": "\u6570\u636e\u843d\u5e93", "source": "core", "target": "mysql"}, {"desc": "OPC UA \u662f PLC \u4e0e\u91c7\u96c6\u7a0b\u5e8f\u4e4b\u95f4\u7684\u901a\u4fe1\u534f\u8bae\u3002", "label": "\u5de5\u4e1a\u901a\u4fe1", "source": "core", "target": "opcua"}, {"desc": "NumPy \u628a Python \u5217\u8868\u5347\u7ea7\u6210\u53ef\u5411\u91cf\u5316\u8ba1\u7b97\u7684 ndarray\u3002", "label": "\u6570\u7ec4\u57fa\u7840", "source": "python", "target": "numpy"}, {"desc": "pandas \u7528 DataFrame \u5904\u7406\u5e26\u7d22\u5f15\u3001\u5e26\u5217\u540d\u7684\u8868\u683c\u6570\u636e\u3002", "label": "\u8868\u683c\u5904\u7406", "source": "python", "target": "pandas"}, {"desc": "ndarray \u4e0e DataFrame \u53ef\u4ee5\u4e92\u76f8\u8f6c\u6362\uff0c\u5e95\u5c42\u90fd\u4f9d\u8d56\u6570\u7ec4\u8fd0\u7b97\u3002", "label": "\u6570\u636e\u4e92\u901a", "source": "numpy", "target": "pandas"}, {"desc": "pandas \u6574\u7406\u540e\u7684\u6570\u636e\u4ea4\u7ed9 Matplotlib \u753b\u6210\u56fe\u3002", "label": "\u6570\u636e\u7ed8\u56fe", "source": "pandas", "target": "matplotlib"}, {"desc": "SciPy \u63d0\u4f9b\u63d2\u503c\u3001\u4f18\u5316\u3001\u6700\u5c0f\u4e8c\u4e58\u548c\u7edf\u8ba1\u5206\u5e03\u3002", "label": "\u79d1\u5b66\u8ba1\u7b97", "source": "python", "target": "scipy"}, {"desc": "\u7edf\u8ba1\u68c0\u9a8c\u3001\u5206\u5e03\u548c\u63cf\u8ff0\u7edf\u8ba1\u90fd\u5efa\u7acb\u5728\u6570\u503c\u8ba1\u7b97\u4e4b\u4e0a\u3002", "label": "\u7edf\u8ba1\u57fa\u7840", "source": "scipy", "target": "stats"}, {"desc": "statsmodels \u63d0\u4f9b ACF/PACF\u3001\u56de\u5f52\u548c AR \u6a21\u578b\u3002", "label": "\u65f6\u5e8f\u5efa\u6a21", "source": "stats", "target": "statsmodels"}, {"desc": "\u7edf\u8ba1\u7279\u5f81\u53ef\u4ee5\u9001\u5165 scikit-learn \u505a\u805a\u7c7b\u3001\u5206\u7c7b\u548c\u964d\u7ef4\u3002", "label": "\u7279\u5f81\u4e0e\u6a21\u578b", "source": "stats", "target": "sklearn"}, {"desc": "\u4ece\u4f20\u7edf\u673a\u5668\u5b66\u4e60\u7ee7\u7eed\u5230\u795e\u7ecf\u7f51\u7edc\u3001CNN \u548c RNN\u3002", "label": "\u8fdb\u9636\u6a21\u578b", "source": "sklearn", "target": "deeplearning"}, {"desc": "\u4f18\u5316\u3001\u8ddd\u79bb\u548c\u77e9\u9635\u8fd0\u7b97\u652f\u6491\u673a\u5668\u5b66\u4e60\u6a21\u578b\u3002", "label": "\u4f18\u5316\u4e0e\u7b97\u6cd5", "source": "scipy", "target": "sklearn"}, {"desc": "CSS \u8d1f\u8d23\u5e03\u5c40\u3001\u989c\u8272\u3001\u95f4\u8ddd\u548c\u54cd\u5e94\u5f0f\u3002", "label": "\u6837\u5f0f", "source": "html", "target": "css"}, {"desc": "JavaScript \u8ba9\u9759\u6001\u9875\u9762\u54cd\u5e94\u7528\u6237\u64cd\u4f5c\u548c\u6570\u636e\u8bf7\u6c42\u3002", "label": "\u4ea4\u4e92", "source": "css", "target": "js"}, {"desc": "\u6d4f\u89c8\u5668\u901a\u8fc7 JSON \u4e0e\u540e\u7aef\u4ea4\u6362\u7ed3\u6784\u5316\u6570\u636e\u3002", "label": "\u6570\u636e\u4ea4\u6362", "source": "js", "target": "json"}, {"desc": "JavaScript \u628a option \u4ea4\u7ed9 ECharts \u6e32\u67d3\u4ea4\u4e92\u56fe\u8868\u3002", "label": "\u914d\u7f6e\u56fe\u8868", "source": "js", "target": "echarts"}, {"desc": "FastAPI \u7528 JSON \u8fd4\u56de\u72b6\u6001\u3001\u5386\u53f2\u548c\u7edf\u8ba1\u7ed3\u679c\u3002", "label": "API \u6570\u636e", "source": "json", "target": "fastapi"}, {"desc": "Jinja2 \u628a\u540e\u7aef\u6570\u636e\u6e32\u67d3\u6210 HTML \u9875\u9762\u3002", "label": "\u6a21\u677f\u6e32\u67d3", "source": "fastapi", "target": "jinja2"}, {"desc": "\u6a21\u677f\u628a\u6570\u636e\u653e\u8fdb\u9875\u9762\uff0cECharts \u518d\u5b8c\u6210\u53ef\u89c6\u5316\u3002", "label": "\u6570\u636e\u5230\u56fe", "source": "jinja2", "target": "echarts"}, {"desc": "Streamlit \u7528\u7eaf Python \u5feb\u901f\u642d\u6570\u636e\u770b\u677f\u539f\u578b\u3002", "label": "\u5feb\u901f\u770b\u677f", "source": "fastapi", "target": "streamlit"}, {"desc": "FastAPI \u901a\u8fc7 PyMySQL \u8bfb\u5199 MySQL\u3002", "label": "\u6570\u636e\u5e93\u8bbf\u95ee", "source": "fastapi", "target": "pymysql"}, {"desc": "PyMySQL \u5efa\u7acb\u8fde\u63a5\u3001\u6267\u884c SQL\u3001\u63d0\u4ea4\u4e8b\u52a1\u3002", "label": "SQL \u8fde\u63a5", "source": "pymysql", "target": "mysql"}, {"desc": "DataX \u628a MySQL \u8868\u4f5c\u4e3a reader \u8bfb\u53d6\u51fa\u6765\u3002", "label": "\u62bd\u53d6", "source": "mysql", "target": "datax"}, {"desc": "DataX \u7528 hdfswriter \u628a\u6570\u636e\u5199\u5165 HDFS\u3002", "label": "\u5199\u5165", "source": "datax", "target": "hdfs"}, {"desc": "Hive \u628a HDFS \u76ee\u5f55\u6620\u5c04\u6210\u5e26\u5b57\u6bb5\u7684\u8868\u3002", "label": "\u5efa\u8868\u6620\u5c04", "source": "hdfs", "target": "hive"}, {"desc": "HDFS \u4e4b\u5916\uff0cHBase\u3001MongoDB\u3001Neo4j \u5206\u522b\u8986\u76d6\u5217\u65cf\u3001\u6587\u6863\u548c\u56fe\u6570\u636e\u3002", "label": "\u5b58\u50a8\u6269\u5c55", "source": "hdfs", "target": "storage"}, {"desc": "Hive \u9002\u5408\u79bb\u7ebf SQL \u5206\u6790\uff0cHBase/MongoDB/Neo4j \u9002\u5408\u4e0d\u540c\u7684\u968f\u673a\u8bfb\u5199\u548c\u5173\u7cfb\u573a\u666f\u3002", "label": "\u5b58\u50a8\u9009\u578b", "source": "hive", "target": "storage"}, {"desc": "Presto \u901a\u8fc7 Hive connector \u5bf9\u8868\u505a\u805a\u5408\u67e5\u8be2\u3002", "label": "\u67e5\u8be2", "source": "hive", "target": "presto"}, {"desc": "\u914d\u7f6e MySQL connector \u540e\uff0cPresto \u53ef\u8de8\u6e90\u5173\u8054\u67e5\u8be2\u3002", "label": "\u8de8\u6e90\u67e5\u8be2", "source": "mysql", "target": "presto"}, {"desc": "asyncua \u7528\u5f02\u6b65\u5ba2\u6237\u7aef\u8fde\u63a5 OPC UA \u670d\u52a1\u5668\u3002", "label": "\u5ba2\u6237\u7aef", "source": "opcua", "target": "asyncua"}, {"desc": "\u91c7\u96c6\u5230\u7684\u8282\u70b9\u503c\u901a\u8fc7 FastAPI \u66b4\u9732\u7ed9\u7f51\u9875\u3002", "label": "\u6570\u636e\u63a5\u53e3", "source": "asyncua", "target": "fastapi"}, {"desc": "\u91c7\u96c6\u7ed3\u679c\u901a\u8fc7 PyMySQL \u5199\u5165\u4e1a\u52a1\u6570\u636e\u5e93\u3002", "label": "\u5b58\u50a8", "source": "asyncua", "target": "pymysql"}, {"desc": "\u7528 Python \u5b8c\u6210 OPC UA \u8fde\u63a5\u3001\u8bfb\u53d6\u4e0e\u5199\u5165\u3002", "label": "Python \u5b9e\u73b0", "source": "opcua", "target": "python"}, {"desc": "NumPy \u751f\u6210\u6570\u7ec4\uff0cMatplotlib \u8d1f\u8d23\u753b\u56fe\u3002", "label": "\u6570\u7ec4\u53ef\u89c6\u5316", "source": "numpy", "target": "matplotlib"}, {"desc": "\u4e00\u4e2a\u504f\u673a\u5668\u5b66\u4e60\uff0c\u4e00\u4e2a\u504f\u7edf\u8ba1\u65f6\u5e8f\uff0c\u5e38\u914d\u5408\u4f7f\u7528\u3002", "label": "\u5efa\u6a21\u5de5\u5177", "source": "sklearn", "target": "statsmodels"}, {"desc": "\u6df1\u5ea6\u5b66\u4e60\u6700\u7ec8\u8981\u56de\u5230\u5177\u4f53\u5de5\u4e1a\u6848\u4f8b\u548c\u9879\u76ee\u3002", "label": "\u9879\u76ee\u5e94\u7528", "source": "deeplearning", "target": "core"}, {"desc": "\u53d8\u91cf\u3001\u5faa\u73af\u3001\u9012\u5f52\u548c\u590d\u6742\u5ea6\u662f\u6570\u636e\u7ed3\u6784\u4e0e\u7b97\u6cd5\u7684\u516c\u5171\u5e95\u5ea7\u3002", "label": "C++ / \u7b97\u6cd5\u57fa\u7840", "source": "python", "target": "dsalgo"}, {"desc": "KNN\u3001\u51b3\u7b56\u6811\u3001KMeans \u7684\u5e95\u5c42\u90fd\u4f9d\u8d56\u8ddd\u79bb\u3001\u6811\u548c\u6570\u7ec4\u64cd\u4f5c\u3002", "label": "\u6a21\u578b\u5e95\u5c42", "source": "sklearn", "target": "dsalgo"}, {"desc": "\u56fe\u904d\u5386\u3001\u77e9\u9635\u8fd0\u7b97\u548c\u52a8\u6001\u89c4\u5212\u662f\u795e\u7ecf\u7f51\u7edc\u8ba1\u7b97\u7684\u57fa\u7840\u3002", "label": "\u56fe\u4e0e\u77e9\u9635", "source": "dsalgo", "target": "deeplearning"}, {"desc": "\u6570\u636e\u7ed3\u6784\u51b3\u5b9a\u64cd\u4f5c\u6548\u7387\uff0c\u7b97\u6cd5\u51b3\u5b9a\u95ee\u9898\u80fd\u5426\u6c42\u89e3\u3002", "label": "\u95ee\u9898\u6c42\u89e3", "source": "dsalgo", "target": "core"}, {"desc": "Presto \u67e5\u8be2\u51fa\u7684\u5386\u53f2\u6570\u636e\u53ef\u4ee5\u4f5c\u4e3a\u8f74\u627f\u8bca\u65ad\u7684\u7279\u5f81\u6765\u6e90\u3002", "label": "\u5386\u53f2\u6570\u636e", "source": "presto", "target": "bearing"}, {"desc": "\u65f6\u57df/\u9891\u57df\u7279\u5f81\u9001\u5165 SVM\u3001\u968f\u673a\u68ee\u6797\u5b8c\u6210\u8f74\u627f\u72b6\u6001\u5206\u7c7b\u3002", "label": "\u7279\u5f81\u5206\u7c7b", "source": "sklearn", "target": "bearing"}, {"desc": "CNN/LSTM \u53ef\u4ee5\u76f4\u63a5\u4ece\u632f\u52a8\u6ce2\u5f62\u5b66\u4e60\u8f74\u627f\u6545\u969c\u6a21\u5f0f\u3002", "label": "\u7aef\u5230\u7aef\u8bca\u65ad", "source": "deeplearning", "target": "bearing"}, {"desc": "\u8f74\u627f\u8bca\u65ad\u7684\u65f6\u9891\u57df\u548c\u5206\u7c7b\u601d\u8def\u53ef\u4ee5\u8fc1\u79fb\u5230\u98ce\u7535\u4f20\u52a8\u94fe\u3002", "label": "\u8fc1\u79fb\u5230\u98ce\u7535", "source": "bearing", "target": "wind"}, {"desc": "\u4ece\u8bed\u6cd5\u5230\u9879\u76ee\uff1a\u4f9d\u8d56\u3001Git\u3001GitHub\u3001README \u548c\u53ef\u590d\u73b0\u5b9e\u9a8c\u3002", "label": "\u5de5\u7a0b\u5316", "source": "python", "target": "git"}, {"desc": "await\u3001Task\u3001Future\u3001\u4e8b\u4ef6\u5faa\u73af\u548c\u534f\u7a0b\u53d6\u6d88\u3002", "label": "\u5f02\u6b65\u5e95\u5ea7", "source": "python", "target": "asyncio"}, {"desc": "asyncua \u7684 Client/Server \u5efa\u7acb\u5728 asyncio \u4e8b\u4ef6\u5faa\u73af\u4e4b\u4e0a\u3002", "label": "\u5f02\u6b65\u9a71\u52a8", "source": "asyncio", "target": "asyncua"}, {"desc": "FastAPI \u7528 Pydantic \u5bf9\u8bf7\u6c42/\u54cd\u5e94/\u914d\u7f6e\u505a\u7c7b\u578b\u6821\u9a8c\u3002", "label": "\u6570\u636e\u5951\u7ea6", "source": "fastapi", "target": "pydantic"}], "modules": [{"color": "#2dd4bf", "desc": "\u628a\u6570\u636e\u5206\u6790\u3001\u667a\u80fd\u7b97\u6cd5\u3001Web \u5f00\u53d1\u3001\u5de5\u4e1a\u9879\u76ee\u548c\u5927\u6570\u636e\u5e73\u53f0\u4e32\u6210\u4e00\u6761\u5b66\u4e60\u8def\u5f84\u3002\u70b9\u51fb\u5468\u56f4\u6a21\u5757\u67e5\u770b\u4ecb\u7ecd\u548c\u5bf9\u5e94\u7b14\u8bb0\u3002", "group": "hub", "id": "core", "name": "PythonStudy", "note": "", "sample": "", "special": true, "sub": "\u7efc\u5408\u5b66\u4e60\u7ad9", "tags": ["\u5b66\u4e60\u5730\u56fe", "13 \u4efd\u7b14\u8bb0", "\u6848\u4f8b", "\u4ee3\u7801\u6c99\u76d2"], "x": 620, "y": 400}, {"color": "#38bdf8", "desc": "\u53d8\u91cf\u3001\u5bb9\u5668\u3001\u51fd\u6570\u3001\u7c7b\u3001\u6807\u51c6\u5e93\u3001pyproject\u3001Git/GitHub\u3001\u88c5\u9970\u5668\u3001\u7c7b\u578b\u63d0\u793a\u3001Protocol/\u4f9d\u8d56\u6ce8\u5165\uff1b\u6240\u6709\u7b14\u8bb0\u548c\u6848\u4f8b\u7684\u516c\u5171\u5e95\u5ea7\u3002", "group": "\u57fa\u7840", "id": "python", "name": "Python", "note": "python-basic1", "sample": "hello.py", "sub": "\u8bed\u8a00\u57fa\u7840", "tags": ["\u8bed\u6cd5", "\u6807\u51c6\u5e93", "pyproject", "\u88c5\u9970\u5668", "Protocol"], "x": 150, "y": 245}, {"color": "#38bdf8", "desc": "ndarray\u3001shape\u3001\u5207\u7247\u3001\u5e7f\u64ad\u3001where\u3001\u805a\u5408\u4e0e\u5411\u91cf\u5316\uff0c\u662f pandas\u3001matplotlib\u3001\u673a\u5668\u5b66\u4e60\u7684\u5730\u57fa\u3002", "group": "\u57fa\u7840", "id": "numpy", "name": "NumPy", "note": "numpy", "sample": "numpy_demo.py", "sub": "ndarray", "tags": ["ndarray", "\u5e7f\u64ad", "\u5207\u7247", "\u5411\u91cf\u5316"], "x": 70, "y": 390}, {"color": "#38bdf8", "desc": "Series/DataFrame\u3001\u8bfb\u5199 CSV/Excel\u3001\u7f3a\u5931\u503c\u3001groupby\u3001merge \u548c\u65f6\u95f4\u5e8f\u5217\u3002", "group": "\u57fa\u7840", "id": "pandas", "name": "pandas", "note": "numpy", "sample": "pandas_demo.py", "sub": "DataFrame", "tags": ["DataFrame", "\u6e05\u6d17", "groupby", "CSV"], "x": 245, "y": 445}, {"color": "#38bdf8", "desc": "Figure/Axes\u3001\u7ebf\u578b/\u6807\u8bb0\u3001\u53cc\u8f74\u3001savefig\u3001DPI\uff1bSeaborn \u7684 hue/style/size/col \u5206\u9762\u4e0e\u4e3b\u9898\u3002", "group": "\u57fa\u7840", "id": "matplotlib", "name": "Matplotlib", "note": "numpy", "sample": "matplotlib_demo.py", "sub": "plt + Seaborn", "tags": ["Figure", "Axes", "Seaborn", "savefig"], "x": 380, "y": 550}, {"color": "#38bdf8", "desc": "\u63d2\u503c\u3001\u4f18\u5316\u3001\u6700\u5c0f\u4e8c\u4e58\u3001\u7edf\u8ba1\u5206\u5e03\uff1b\u98ce\u7535\u6848\u4f8b\u7684 leastsq \u548c RUL \u8ba1\u7b97\u90fd\u7528\u5230\u3002", "group": "\u57fa\u7840", "id": "scipy", "name": "SciPy", "note": "wind", "sample": "numpy_demo.py", "sub": "\u79d1\u5b66\u8ba1\u7b97", "tags": ["\u63d2\u503c", "leastsq", "\u4f18\u5316", "\u7edf\u8ba1"], "x": 405, "y": 300}, {"color": "#22c55e", "desc": "\u4e2d\u5fc3\u8d8b\u52bf\u3001\u79bb\u6563\u7a0b\u5ea6\u3001\u5206\u5e03\u3001\u76f8\u5173\u3001\u5047\u8bbe\u68c0\u9a8c\uff1b\u4ece\u6570\u636e\u4e2d\u5224\u65ad\u5dee\u5f02\u662f\u5426\u663e\u8457\u3002", "group": "\u5206\u6790", "id": "stats", "name": "\u7edf\u8ba1\u5206\u6790", "note": "stats", "sample": "pandas_demo.py", "sub": "\u63cf\u8ff0 + \u63a8\u65ad", "tags": ["\u5747\u503c", "\u65b9\u5dee", "\u5047\u8bbe\u68c0\u9a8c", "\u76f8\u5173"], "x": 550, "y": 170}, {"color": "#22c55e", "desc": "ACF/PACF\u3001AutoReg\u3001\u56de\u5f52\u6a21\u578b\uff1b\u98ce\u7535\u6848\u4f8b\u7684 AR \u5bff\u547d\u9884\u6d4b\u7528\u5b83\u3002", "group": "\u5206\u6790", "id": "statsmodels", "name": "statsmodels", "note": "wind", "sample": "numpy_demo.py", "sub": "\u65f6\u5e8f/\u56de\u5f52", "tags": ["ACF", "PACF", "AR", "\u56de\u5f52"], "x": 570, "y": 300}, {"color": "#a78bfa", "desc": "KMeans\u3001SVM\u3001PCA\u3001Pipeline\u3001GridSearchCV\u3001\u6807\u51c6\u5316\u4e0e\u6a21\u578b\u8bc4\u4f30\uff1b\u7b2c 4 \u7ae0\u65b0\u589e\u5b8c\u6574 sklearn \u6559\u5b66\u3002", "group": "\u5206\u6790", "id": "sklearn", "name": "scikit-learn", "note": "ml", "sample": "numpy_demo.py", "sub": "\u673a\u5668\u5b66\u4e60", "tags": ["Pipeline", "SVM", "PCA", "GridSearch"], "x": 770, "y": 125}, {"color": "#a78bfa", "desc": "\u611f\u77e5\u673a\u3001BP\u3001CNN\u3001RNN\uff1bPyTorch \u5f20\u91cf\u3001Autograd\u3001nn.Module\u3001\u8bad\u7ec3\u5faa\u73af\u4e0e 1D-CNN\u3002", "group": "\u5206\u6790", "id": "deeplearning", "name": "\u6df1\u5ea6\u5b66\u4e60", "note": "dl", "sample": "hello.py", "sub": "\u795e\u7ecf\u7f51\u7edc / PyTorch", "tags": ["PyTorch", "CNN", "RNN", "Autograd"], "x": 1000, "y": 135}, {"color": "#c4b5fd", "desc": "\u987a\u5e8f\u8868\u3001\u94fe\u8868\u3001\u6808\u3001\u961f\u5217\u3001\u4e8c\u53c9\u6811\u3001\u54c8\u592b\u66fc\u3001DFS/BFS\u3001Dijkstra\u3001Prim\u3001\u80cc\u5305\uff1b\u5bf9\u5e94 C++ DataStruct \u5de5\u7a0b\u3002", "group": "\u7b97\u6cd5", "id": "dsalgo", "name": "\u6570\u636e\u7ed3\u6784", "note": "ds", "sample": "hello.py", "sub": "\u7ebf\u6027/\u6811/\u56fe/DP", "tags": ["\u94fe\u8868", "\u6811", "Dijkstra", "DP"], "x": 1120, "y": 210}, {"color": "#818cf8", "desc": "\u5b9e\u9a8c\u4e09\uff1a5 \u7c7b\u8f74\u627f\u72b6\u6001\u3001\u65f6\u57df/\u9891\u57df/\u5305\u7edc\u7279\u5f81\u3001SVM/\u968f\u673a\u68ee\u6797/1D-CNN\uff1b\u5bf9\u5e94\u5927\u6570\u636e\u7b14\u8bb0\u7b2c 13 \u7ae0\u3002", "group": "\u5927\u6570\u636e", "id": "bearing", "name": "\u8f74\u627f\u8bca\u65ad", "note": "bigdata3", "sample": "numpy_demo.py", "sub": "\u65f6\u9891\u57df + ML/DL", "tags": ["RMS", "FFT", "\u5305\u7edc", "CNN"], "x": 900, "y": 550}, {"color": "#2dd4bf", "desc": "\u6807\u7b7e\u3001\u8bed\u4e49\u5316\u7ed3\u6784\u3001\u8868\u5355\u3001\u56fe\u7247\u3001\u8868\u683c\uff1b\u7f51\u9875\u7684\u9aa8\u67b6\u3002", "group": "Web", "id": "html", "name": "HTML", "note": "web", "sample": "web/index.html", "sub": "\u7ed3\u6784", "tags": ["\u6807\u7b7e", "\u8868\u5355", "\u8bed\u4e49\u5316", "\u8868\u683c"], "x": 125, "y": 645}, {"color": "#2dd4bf", "desc": "\u9009\u62e9\u5668\u3001\u76d2\u6a21\u578b\u3001Flex\u3001Grid\u3001\u54cd\u5e94\u5f0f\u3001\u52a8\u753b\uff1b\u8ba9\u9875\u9762\u597d\u770b\u4e14\u53ef\u7528\u3002", "group": "Web", "id": "css", "name": "CSS", "note": "web", "sample": "web/style.css", "sub": "\u6837\u5f0f/\u5e03\u5c40", "tags": ["\u9009\u62e9\u5668", "Flex", "Grid", "\u54cd\u5e94\u5f0f"], "x": 255, "y": 725}, {"color": "#2dd4bf", "desc": "\u53d8\u91cf\u3001\u51fd\u6570\u3001DOM\u3001\u4e8b\u4ef6\u3001fetch\u3001\u5f02\u6b65\uff1b\u8ba9\u9875\u9762\u80fd\u70b9\u51fb\u3001\u80fd\u8bf7\u6c42\u6570\u636e\u3002", "group": "Web", "id": "js", "name": "JavaScript", "note": "web", "sample": "web/app.js", "sub": "\u4ea4\u4e92", "tags": ["DOM", "\u4e8b\u4ef6", "fetch", "\u5f02\u6b65"], "x": 395, "y": 735}, {"color": "#2dd4bf", "desc": "\u5bf9\u8c61\u3001\u6570\u7ec4\u3001\u5e8f\u5217\u5316/\u53cd\u5e8f\u5217\u5316\u3001API \u6570\u636e\u3001DataX \u4efb\u52a1\u914d\u7f6e\u3002", "group": "Web", "id": "json", "name": "JSON", "note": "web", "sample": "data/demo.json", "sub": "\u6570\u636e\u683c\u5f0f", "tags": ["\u5bf9\u8c61", "\u6570\u7ec4", "API", "DataX"], "x": 535, "y": 675}, {"color": "#2dd4bf", "desc": "option\u3001series\u3001tooltip\u3001legend\u3001resize\uff1b\u628a JSON \u6570\u636e\u53d8\u6210\u53ef\u4ea4\u4e92\u56fe\u8868\u3002", "group": "Web", "id": "echarts", "name": "ECharts", "note": "web", "sample": "web/index.html", "sub": "\u4ea4\u4e92\u56fe\u8868", "tags": ["option", "series", "tooltip", "resize"], "x": 675, "y": 610}, {"color": "#2dd4bf", "desc": "\u8def\u7531\u3001Pydantic\u3001\u4f9d\u8d56\u6ce8\u5165\u3001JSON API\u3001\u6a21\u677f\u3001\u9759\u6001\u6587\u4ef6\uff1bOPC \u5e73\u53f0\u7684\u540e\u7aef\u6846\u67b6\u3002", "group": "Web", "id": "fastapi", "name": "FastAPI", "note": "web", "sample": "fastapi_demo.py", "sub": "Python Web", "tags": ["\u8def\u7531", "Pydantic", "API", "Jinja2"], "x": 770, "y": 505}, {"color": "#2dd4bf", "desc": "\u53d8\u91cf\u3001\u5faa\u73af\u3001\u6761\u4ef6\u3001\u6a21\u677f\u7ee7\u627f\uff1bFastAPI \u8fd4\u56de HTML \u7684\u65b9\u5f0f\u3002", "group": "Web", "id": "jinja2", "name": "Jinja2", "note": "web", "sample": "web/index.html", "sub": "\u6a21\u677f", "tags": ["\u6a21\u677f", "\u7ee7\u627f", "\u5faa\u73af", "\u53d8\u91cf"], "x": 890, "y": 405}, {"color": "#2dd4bf", "desc": "\u7528 Python \u5feb\u901f\u505a\u6570\u636e\u770b\u677f\uff1b\u9002\u5408\u539f\u578b\u548c\u6570\u636e\u5206\u6790\u5c55\u793a\u3002", "group": "Web", "id": "streamlit", "name": "Streamlit", "note": "web", "sample": "pandas_demo.py", "sub": "\u5feb\u901f\u770b\u677f", "tags": ["st.metric", "st.dataframe", "st.line_chart"], "x": 1005, "y": 295}, {"color": "#60a5fa", "desc": "\u5e93/\u8868/\u5b57\u6bb5\u3001SQL\u3001\u4e3b\u952e\u3001\u4e8b\u52a1\uff1b\u5b9e\u9a8c\u4e00\u5b58\u50a8 OPC \u91c7\u96c6\u6570\u636e\uff0c\u5b9e\u9a8c\u4e8c\u4f5c\u4e3a DataX \u6570\u636e\u6e90\u3002", "group": "\u5927\u6570\u636e", "id": "mysql", "name": "MySQL", "note": "bigdata2", "sample": "sql/hive_demo.sql", "sub": "\u5173\u7cfb\u578b\u6570\u636e\u5e93", "tags": ["SQL", "\u8868", "\u4e3b\u952e", "\u4e8b\u52a1"], "x": 1080, "y": 350}, {"color": "#60a5fa", "desc": "connect\u3001cursor\u3001execute\u3001commit\u3001fetchall\uff1b\u7f51\u9875\u540e\u7aef\u8bfb\u5199\u6570\u636e\u5e93\u3002", "group": "\u5927\u6570\u636e", "id": "pymysql", "name": "PyMySQL", "note": "async", "sample": "fastapi_demo.py", "sub": "Python \u8fde\u63a5 MySQL", "tags": ["\u8fde\u63a5", "\u6e38\u6807", "\u53c2\u6570\u5316", "\u63d0\u4ea4"], "x": 955, "y": 300}, {"color": "#60a5fa", "desc": "Block\u3001Replica\u3001NameNode\u3001DataNode\u3001\u8bfb\u5199\u6d41\u7a0b\uff1b\u5bf9\u5e94\u7b2c7\u7ae0\u5927\u6570\u636e\u5b58\u50a8\u3002", "group": "\u5927\u6570\u636e", "id": "hdfs", "name": "HDFS", "note": "bigdata-storage", "sample": "sql/hive_demo.sql", "sub": "\u5206\u5e03\u5f0f\u5b58\u50a8", "tags": ["Block", "Replica", "NameNode"], "x": 1120, "y": 510}, {"color": "#60a5fa", "desc": "HDFS\u3001NoSQL \u56db\u5927\u7c7b\u578b\u3001HBase\u3001MongoDB\u3001Neo4j\uff1b\u5bf9\u5e94\u7b2c7\u7ae0\uff0c\u548c\u5b9e\u9a8c\u4e8c\u7684 HDFS/Hive/Presto \u94fe\u8def\u4e92\u8865\u3002", "group": "\u5927\u6570\u636e", "id": "storage", "name": "\u5927\u6570\u636e\u5b58\u50a8", "note": "bigdata-storage", "sample": "sql/hive_demo.sql", "sub": "HDFS / NoSQL", "tags": ["HDFS", "HBase", "MongoDB", "Neo4j"], "x": 1190, "y": 620}, {"color": "#60a5fa", "desc": "\u5e93/\u8868\u3001Row Format\u3001LOAD DATA\u3001HiveQL\u3001\u5206\u533a\uff1b\u628a HDFS \u6587\u4ef6\u6620\u5c04\u6210\u8868\u3002", "group": "\u5927\u6570\u636e", "id": "hive", "name": "Hive", "note": "bigdata2", "sample": "sql/hive_demo.sql", "sub": "\u6570\u636e\u4ed3\u5e93", "tags": ["HiveQL", "LOAD DATA", "\u5206\u533a", "Metastore"], "x": 985, "y": 615}, {"color": "#60a5fa", "desc": "Reader/Writer/Channel\u3001JSON \u4efb\u52a1\uff1b\u628a MySQL \u6570\u636e\u642c\u5230 HDFS\u3002", "group": "\u5927\u6570\u636e", "id": "datax", "name": "DataX", "note": "bigdata2", "sample": "data/demo.json", "sub": "\u6570\u636e\u540c\u6b65", "tags": ["reader", "writer", "json", "\u540c\u6b65"], "x": 825, "y": 725}, {"color": "#60a5fa", "desc": "catalog/schema/table\u3001MPP \u67e5\u8be2\u3001\u805a\u5408\uff1b\u5bf9 Hive \u8868\u505a\u4f4e\u5ef6\u8fdf\u5206\u6790\u3002", "group": "\u5927\u6570\u636e", "id": "presto", "name": "Presto", "note": "bigdata2", "sample": "sql/hive_demo.sql", "sub": "\u67e5\u8be2\u5f15\u64ce", "tags": ["catalog", "schema", "MPP", "\u805a\u5408"], "x": 1100, "y": 710}, {"color": "#fb7185", "desc": "\u5ba2\u6237\u7aef/\u670d\u52a1\u5668\u3001\u5730\u5740\u7a7a\u95f4\u3001NodeId\u3001DataValue\u3001\u8bfb\u5199\uff1b\u91c7\u96c6 PLC \u6570\u636e\u7684\u534f\u8bae\u3002", "group": "\u5de5\u4e1a", "id": "opcua", "name": "OPC UA", "note": "async", "sample": "fastapi_demo.py", "sub": "\u5de5\u4e1a\u901a\u4fe1", "tags": ["NodeId", "DataValue", "PLC", "\u8bfb\u5199"], "x": 75, "y": 145}, {"color": "#fb7185", "desc": "Client\u3001connect\u3001get_node\u3001read_data_value\u3001write_value\uff1b\u5f02\u6b65 OPC UA \u5ba2\u6237\u7aef\u3002", "group": "\u5de5\u4e1a", "id": "asyncua", "name": "asyncua", "note": "async", "sample": "fastapi_demo.py", "sub": "Python OPC UA", "tags": ["Client", "read", "write", "async"], "x": 215, "y": 170}, {"color": "#34d399", "desc": "\u5de5\u4f5c\u533a/\u6682\u5b58\u533a/\u672c\u5730\u4ed3\u5e93/GitHub\u3001\u5206\u652f\u3001HEAD\u3001merge/rebase\u3001reset/revert\u3001stash\u3001PR\uff1b\u7b2c 2 \u7ae0\u9879\u76ee\u914d\u7f6e\u4e0e Git \u547d\u4ee4\u9010\u884c\u8bb2\u89e3\u3002", "group": "\u57fa\u7840", "id": "git", "name": "Git / GitHub", "note": "python-basic1", "sample": "README.md", "sub": "\u7248\u672c\u4e0e\u534f\u4f5c", "tags": ["Git", "GitHub", "PR", "\u5206\u652f"], "x": 270, "y": 90}, {"color": "#fb7185", "desc": "Event Loop\u3001\u534f\u7a0b\u3001Task\u3001Future\u3001await\u3001epoll\u3001ready \u961f\u5217\u3001\u65f6\u95f4\u5806\u548c\u53d6\u6d88/\u8d85\u65f6\uff1b\u5b9e\u9a8c\u4e00\u4e0e\u5173\u7cfb\u56fe\u7684\u6838\u5fc3\u5e95\u5ea7\u3002", "group": "\u5de5\u4e1a", "id": "asyncio", "name": "asyncio", "note": "async", "sample": "hello.py", "sub": "\u4e8b\u4ef6\u5faa\u73af", "tags": ["EventLoop", "Task", "Future", "await"], "x": 45, "y": 300}, {"color": "#2dd4bf", "desc": "BaseModel\u3001Field\u3001\u5d4c\u5957\u6a21\u578b\u3001\u6821\u9a8c\u5668\u3001model_dump/JSON Schema\uff1b\u7528\u4e8e\u914d\u7f6e\u3001\u63a5\u53e3\u548c\u5916\u90e8\u6570\u636e\u8f93\u5165\u8fb9\u754c\u3002", "group": "Web", "id": "pydantic", "name": "Pydantic", "note": "python-basic1", "sample": "fastapi_demo.py", "sub": "\u6570\u636e\u6821\u9a8c", "tags": ["BaseModel", "Field", "Validation"], "x": 900, "y": 220}], "notes": [{"category": "\u5927\u6570\u636e\u5e73\u53f0", "color": "#60a5fa", "desc": "\u4ece\u6570\u636e\u53d1\u5c55\u53f2\u30015V \u7279\u5f81\u3001Hadoop \u751f\u6001\u5230\u5de5\u4e1a\u5927\u6570\u636e\u3001\u667a\u80fd\u5236\u9020\u3001\u5de5\u4e1a\u4e92\u8054\u7f51\u3001\u6570\u636e\u5b89\u5168\u4e0e\u4e5d\u5dde\u901a\u6848\u4f8b\uff0c\u5efa\u7acb\u5927\u6570\u636e\u6574\u4f53\u8ba4\u77e5\u3002", "icon": "\ud83d\udcd8", "level": "\u57fa\u7840", "short": "\u6570\u636e / 5V / Hadoop / \u5de5\u4e1a\u5927\u6570\u636e", "slug": "bigdata-intro", "tags": ["5V", "Hadoop", "\u5de5\u4e1a\u5927\u6570\u636e", "\u667a\u80fd\u5236\u9020", "\u6570\u636e\u5b89\u5168"], "title": "\u7b2c1\u7ae0 \u00b7 \u5927\u6570\u636e\u6280\u672f\u7eea\u8bba"}, {"category": "\u6570\u636e\u5206\u6790\u57fa\u7840", "color": "#38bdf8", "desc": "\u4ece Python \u53d8\u91cf\u3001\u5bb9\u5668\u3001\u5224\u65ad\u5faa\u73af\u3001\u51fd\u6570\u3001\u6a21\u5757\u548c\u6587\u4ef6\u8bfb\u5199\uff0c\u5230 NumPy \u7684 shape/\u5207\u7247/\u5e7f\u64ad\u3001pandas \u7684 loc/groupby/merge\uff0c\u518d\u5230 Matplotlib/Seaborn \u5c5e\u6027\u4e0e savefig\u3002", "icon": "\ud83e\uddee", "level": "\u57fa\u7840 \u2192 \u8fdb\u9636", "short": "Python \u57fa\u7840 / NumPy / pandas / Matplotlib", "slug": "numpy", "tags": ["Python \u57fa\u7840", "NumPy", "pandas", "Matplotlib", "Seaborn"], "title": "\u7b2c2\u7ae0 \u00b7 Python \u6570\u636e\u5904\u7406\u4e09\u677f\u65a7"}, {"category": "Python \u5de5\u7a0b\u57fa\u7840", "color": "#34d399", "desc": "\u5e38\u7528\u6807\u51c6\u5e93\u7684\u51fd\u6570\u8f93\u5165\u8f93\u51fa\u4e0e\u8fdb\u9636 API\u3001Pydantic \u6821\u9a8c\u3001pyproject.toml\u3001JSON/YAML\u3001Git \u547d\u4ee4\u9010\u884c\u8bb2\u89e3\u3001GitHub \u754c\u9762\u9010\u5757\u8bf4\u660e\u3001.gitignore\u3001VS Code\u3001\u88c5\u9970\u5668\u3001\u7c7b\u578b\u63d0\u793a\u3001\u6cdb\u578b\u3001\u63a5\u53e3\u4e0e\u4f9d\u8d56\u6ce8\u5165\u3002", "icon": "\ud83d\udc0d", "level": "\u57fa\u7840 \u2192 \u8fdb\u9636", "short": "\u6807\u51c6\u5e93 / pyproject / Git / GitHub / \u8fdb\u9636", "slug": "python-basic1", "tags": ["\u6807\u51c6\u5e93", "pyproject", "GitHub", "VSCode", "\u88c5\u9970\u5668"], "title": "Python \u57fa\u78401 \u00b7 \u6807\u51c6\u5e93\u3001\u9879\u76ee\u7ba1\u7406\u4e0e\u8fdb\u9636"}, {"category": "\u6570\u636e\u5206\u6790\u57fa\u7840", "color": "#22c55e", "desc": "\u5747\u503c\u3001\u65b9\u5dee\u3001\u5206\u5e03\u3001\u5047\u8bbe\u68c0\u9a8c\u3001\u76f8\u5173\u5206\u6790\uff0c\u4ee5\u53ca scipy.stats / optimize / signal / linalg / spatial / integrate \u5b8c\u6574\u6559\u5b66\u3002", "icon": "\ud83d\udcca", "level": "\u57fa\u7840 \u2192 \u8fdb\u9636", "short": "\u63cf\u8ff0\u7edf\u8ba1 / \u63a8\u65ad\u7edf\u8ba1 / SciPy", "slug": "stats", "tags": ["\u7edf\u8ba1\u91cf", "\u5206\u5e03", "\u5047\u8bbe\u68c0\u9a8c", "SciPy"], "title": "\u7b2c3\u7ae0 \u00b7 \u7edf\u8ba1\u5206\u6790"}, {"category": "\u667a\u80fd\u7b97\u6cd5", "color": "#a78bfa", "desc": "\u76d1\u7763/\u65e0\u76d1\u7763\u5b66\u4e60\u3001\u7279\u5f81\u5de5\u7a0b\u3001PCA\u3001K-means\u3001SVM\u3001\u6a21\u578b\u8bc4\u4f30\uff0c\u5e76\u65b0\u589e sklearn \u7edf\u4e00 API\u3001\u5c5e\u6027\u3001Pipeline\u3001\u7f51\u683c\u641c\u7d22\u5b8c\u6574\u6559\u5b66\u3002", "icon": "\ud83e\udd16", "level": "\u8fdb\u9636", "short": "sklearn / Pipeline / \u805a\u7c7b\u5206\u7c7b", "slug": "ml", "tags": ["sklearn", "Pipeline", "PCA", "K-means", "SVM"], "title": "\u7b2c4\u7ae0 \u00b7 \u673a\u5668\u5b66\u4e60\u7b97\u6cd5"}, {"category": "\u667a\u80fd\u7b97\u6cd5", "color": "#f472b6", "desc": "\u4ece\u611f\u77e5\u673a\u3001BP \u5230 CNN\u3001RNN\uff0c\u65b0\u589e PyTorch \u5f20\u91cf\u3001Autograd\u3001nn.Module\u3001\u8bad\u7ec3\u5faa\u73af\u3001DataLoader\u3001\u4fdd\u5b58\u52a0\u8f7d\u4e0e 1D-CNN \u5b8c\u6574\u6559\u5b66\u3002", "icon": "\ud83e\udde0", "level": "\u8fdb\u9636", "short": "\u795e\u7ecf\u7f51\u7edc / CNN / RNN / PyTorch", "slug": "dl", "tags": ["\u795e\u7ecf\u7f51\u7edc", "CNN", "RNN", "PyTorch"], "title": "\u7b2c5\u7ae0 \u00b7 \u6df1\u5ea6\u5b66\u4e60\u7b97\u6cd5"}, {"category": "\u5de5\u4e1a\u6848\u4f8b", "color": "#f59e0b", "desc": "\u98ce\u7535 SCADA/CMS \u6570\u636e\u3001FJ020.xlsx \u771f\u5b9e\u4f53\u68c0\u4e0e\u76f8\u5173\u6027\u3001\u4e09\u7c7b\u6e05\u6d17\u300117 \u4e2a\u65f6\u57df\u7279\u5f81\u3001PCA/SOM\u3001\u5de5\u51b5\u8f6c\u6362\u3001K-means/SVM\u3001AR \u4e0e RUL\u3002", "icon": "\ud83c\udf2c\ufe0f", "level": "\u7efc\u5408\u5b9e\u6218", "short": "SCADA / \u6e05\u6d17 / \u7279\u5f81 / \u8bca\u65ad / RUL", "slug": "wind", "tags": ["\u98ce\u7535", "SCADA", "CMS", "PCA", "RUL"], "title": "\u7b2c6\u7ae0 \u00b7 \u98ce\u7535\u5de5\u7a0b\u6848\u4f8b"}, {"category": "\u5927\u6570\u636e\u5e73\u53f0", "color": "#60a5fa", "desc": "\u4ece HDFS \u7684 Block/Replica/NameNode \u8bfb\u5199\u6d41\u7a0b\uff0c\u5230 NoSQL \u56db\u5927\u7c7b\u578b\u3001HBase \u5217\u65cf\u6a21\u578b\u3001MongoDB \u6587\u6863\u6a21\u578b\u4e0e Neo4j \u5c5e\u6027\u56fe\uff0c\u5e76\u4e0e\u5b9e\u9a8c\u4e8c\u94fe\u8def\u5bf9\u7167\u3002", "icon": "\ud83d\uddc4\ufe0f", "level": "\u8fdb\u9636", "short": "HDFS / NoSQL / HBase / MongoDB / Neo4j", "slug": "bigdata-storage", "tags": ["HDFS", "NoSQL", "HBase", "MongoDB", "Neo4j"], "title": "\u7b2c7\u7ae0 \u00b7 \u5927\u6570\u636e\u5b58\u50a8\u4e0e\u7ba1\u7406"}, {"category": "\u5927\u6570\u636e\u5e73\u53f0", "color": "#fb7185", "desc": "\u5f02\u6b65\u7f16\u7a0b\u3001OPC UA \u8282\u70b9\u8bfb\u5199\u3001MySQL \u8fde\u63a5\u4e0e\u589e\u5220\u6539\u67e5\uff0c\u662f\u5de5\u4e1a\u76d1\u63a7\u5e73\u53f0\u7684\u5e95\u5c42\u80fd\u529b\u3002", "icon": "\u2699\ufe0f", "level": "\u8fdb\u9636", "short": "\u5f02\u6b65 / OPC UA / \u6570\u636e\u5e93", "slug": "async", "tags": ["asyncio", "asyncua", "OPC UA", "PyMySQL"], "title": "\u5b9e\u9a8c1 \u00b7 asyncio + asyncua + PyMySQL"}, {"category": "\u5927\u6570\u636e\u5e73\u53f0", "color": "#60a5fa", "desc": "MySQL \u2192 DataX \u2192 HDFS \u2192 Hive \u2192 Presto \u7684\u79bb\u7ebf\u5206\u6790\u94fe\u8def\uff0c\u542b Linux/vim\u3001\u865a\u62df\u5b9e\u9a8c\u73af\u5883\u3001\u5b8c\u6574\u5b9e\u9a8c\u6d41\u7a0b\u4e0e\u6392\u9519\u3002", "icon": "\ud83d\uddc4\ufe0f", "level": "\u7efc\u5408\u5b9e\u6218", "short": "HDFS / Hive / DataX / Presto", "slug": "bigdata2", "tags": ["HDFS", "Hive", "DataX", "Presto"], "title": "\u5b9e\u9a8c2 \u00b7 \u5206\u5e03\u5f0f\u8ba1\u7b97"}, {"category": "\u5927\u6570\u636e\u5e73\u53f0", "color": "#818cf8", "desc": "5 \u7c7b\u8f74\u627f\u72b6\u6001\u3001\u65f6\u57df/\u9891\u57df/\u5305\u7edc\u7279\u5f81\u3001\u4f20\u7edf\u673a\u5668\u5b66\u4e60\u4e0e PyTorch \u7aef\u5230\u7aef\u8bca\u65ad\uff0c\u627f\u63a5\u5b9e\u9a8c\u4e8c\u7684\u6570\u636e\u94fe\u8def\u3002", "icon": "\ud83d\udcc8", "level": "\u7efc\u5408\u5b9e\u6218", "short": "\u8f74\u627f\u632f\u52a8 / \u65f6\u57df\u9891\u57df / SVM / 1D-CNN", "slug": "bigdata3", "tags": ["\u8f74\u627f\u8bca\u65ad", "\u65f6\u57df", "\u9891\u57df", "1D-CNN"], "title": "\u5b9e\u9a8c3 \u00b7 \u5de5\u4e1a\u6570\u636e\u5206\u6790"}, {"category": "Web \u4e0e\u53ef\u89c6\u5316", "color": "#2dd4bf", "desc": "\u4ece HTML \u6807\u7b7e\u3001CSS \u5e03\u5c40\u3001JavaScript DOM \u5230 ECharts\u3001JSON\u3001FastAPI\u3001Streamlit\uff0c\u6700\u540e\u5b8c\u6210 OPC \u76d1\u63a7\u5e73\u53f0\u3002", "icon": "\ud83c\udf10", "level": "\u96f6\u57fa\u7840 \u2192 \u9879\u76ee", "short": "HTML / CSS / JS / ECharts / FastAPI", "slug": "web", "tags": ["HTML", "CSS", "JavaScript", "ECharts", "FastAPI"], "title": "Python \u7f51\u9875\u5236\u4f5c\u7b14\u8bb0"}, {"category": "\u7b97\u6cd5\u4e0e\u6570\u636e\u7ed3\u6784", "color": "#c4b5fd", "desc": "\u4ece DataStruct \u7684 C++ \u5de5\u7a0b\u51fa\u53d1\uff1a\u987a\u5e8f\u8868\u3001\u94fe\u8868\u3001\u6808\u3001\u961f\u5217\u3001\u4e8c\u53c9\u6811\u3001\u54c8\u592b\u66fc\u3001DFS/BFS\u3001Dijkstra\u3001Prim/Kruskal\u3001\u8d2a\u5fc3\u4e0e\u52a8\u6001\u89c4\u5212\u3002", "icon": "\ud83e\udde9", "level": "\u57fa\u7840 \u2192 \u8fdb\u9636", "short": "\u987a\u5e8f\u8868 / \u94fe\u8868 / \u6811 / \u56fe / DP", "slug": "ds", "tags": ["\u6570\u636e\u7ed3\u6784", "\u56fe\u7b97\u6cd5", "Dijkstra", "Prim", "\u52a8\u6001\u89c4\u5212"], "title": "\u7b97\u6cd5\u8bbe\u8ba1\u4e0e\u95ee\u9898\u6c42\u89e3 \u00b7 \u6570\u636e\u7ed3\u6784"}]};
+</script>
+<script src="static/js/graph.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PythonStudy 综合化学习站：知识图谱、Markdown 笔记、案例与代码沙盒">
+  <title>学习进度 · PythonStudy</title>
+  <link rel="stylesheet" href="static/css/app.css?v=20261239">
+  
+<link rel="stylesheet" href="static/css/progress.css?v=20261231">
+
+</head>
+<body class="progress-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PS</span>
+      <span class="brand-text">
+        <strong>PythonStudy</strong>
+        <small>综合化学习站</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">学习 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="index.html#graph">知识图谱</a>
+          <a href="index.html#notes">全部笔记</a>
+          <a href="index.html#cases">案例</a>
+          <a href="progress.html">学习进度</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">实验室 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="weblab.html">Web 综合实验室</a>
+          <a href="algolab.html">算法实验室</a>
+          <a href="dslab.html">数据结构实验室</a>
+          <a href="gitlab.html">Git 工作流</a>
+          <a href="asynclab.html">异步 / OPC UA</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" type="button">工具 <span>▾</span></button>
+        <div class="nav-menu">
+          <a href="editor.html">代码沙盒</a>
+          <a class="nav-external" href="http://39.107.27.192:8080/" target="_blank" rel="noreferrer">虚拟实验 ↗</a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-account">
+      <button class="account-btn" id="login-entry" type="button" data-login-open>登录</button>
+      <div class="account-chip" id="account-chip" hidden>
+        <span class="account-dot"></span>
+        <b id="account-name">Sued</b>
+        <button id="logout-entry" type="button">退出</button>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="打开导航">☰</button>
+  </header>
+
+  
+<section class="progress-hero">
+  <div>
+    <p class="eyebrow">Learning Progress · 学习进度</p>
+    <h1>把知识图谱<br><em>走成一条升级路线。</em></h1>
+    <p class="progress-lead">
+      每个能力维度按权重分配学分，总分 100。选一个学习程度，系统会自动折算当前分数和等级。
+      进度保存在当前浏览器，不会影响笔记和代码。
+    </p>
+  </div>
+  <div class="score-panel">
+    <div class="score-ring" id="score-ring" style="--pct:0">
+      <div>
+        <strong id="score-value">0.0</strong>
+        <span>/ 100</span>
+      </div>
+    </div>
+    <div class="rank-line">
+      <span class="rank-icon" id="rank-icon">🥉</span>
+      <div>
+        <b id="rank-name">Python 青铜</b>
+        <small id="rank-next">再得 20.0 分升白银</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="progress-dashboard">
+  <div class="progress-bar-wrap">
+    <div class="progress-bar"><i id="progress-bar"></i></div>
+    <div class="progress-meta">
+      <span id="progress-summary">0 / 7 个能力维度开始学习</span>
+      <span>总分 100</span>
+    </div>
+  </div>
+  <div class="progress-actions">
+    <span class="progress-save-hint">✓ 自动保存在本浏览器</span>
+    <button class="btn btn-ghost btn-small" type="button" id="progress-reset">重置进度</button>
+  </div>
+</section>
+
+<div class="progress-user-hint" id="progress-login-hint">
+  <span>当前使用游客进度。登录后，每个账号的学习进度会分别保存在当前浏览器。</span>
+  <button class="btn btn-small btn-ghost" type="button" data-login-open>登录 / 注册学习档案</button>
+</div>
+
+<section class="radar-section" aria-label="能力雷达图">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Capability Radar</p>
+      <h2>能力雷达</h2>
+      <p>蓝绿线是你的当前水平，灰色为普通学生参考基线，金色为行业大师参考基线。调整下方能力档位，雷达会实时变化。</p>
+    </div>
+    <span class="rank-total">当前水平 · 普通学生 · 行业大师</span>
+  </div>
+  <div class="radar-layout">
+    <div class="radar-chart" id="radar-chart" role="img" aria-label="能力雷达图"></div>
+    <div class="radar-side">
+      <div class="radar-legend">
+        <span><i class="radar-dot current"></i>我的当前水平</span>
+        <span><i class="radar-dot student"></i>普通学生基线</span>
+        <span><i class="radar-dot master"></i>行业大师基线</span>
+      </div>
+      <p class="radar-hint">
+        “当前水平”按本页 7 个能力维度的档位换算：<br>
+        一窍不通 0% · 初窥门径 30% · 炉火纯青 70% · 登堂入室 100%。<br>
+        普通学生 / 行业大师为经验示意，不是客观考试分数，可用来找差距。
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="progress-groups">
+  
+  <section class="progress-group" data-group="opcua_access" data-credit="14">
+    <div class="progress-group-head">
+      <div class="progress-group-title">
+        <h2>OPC UA 数据接入</h2>
+        <p>Server/Client、Endpoint、NodeId、订阅、时间戳/质量码、死区、断线重连、异步采集</p>
+      </div>
+      <div class="group-score">
+        <b data-group-score>0.0</b>
+        <small>/ 14 学分</small>
+        <a href="note-async.html">打开笔记 →</a>
+      </div>
+    </div>
+    <div class="progress-subgrid">
+      
+      <article class="progress-module progress-submodule" data-module="opcua_endpoint" data-parent="opcua_access">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#fb7185"></span>
+          <div>
+            <h3>Server/Client 与 Endpoint</h3>
+            <small>连接、安全策略、会话</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="opcua_node" data-parent="opcua_access">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#fb7185"></span>
+          <div>
+            <h3>NodeId / NodeClass / 读写</h3>
+            <small>Node、Attribute、Variant</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="opcua_subscription" data-parent="opcua_access">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#fb7185"></span>
+          <div>
+            <h3>订阅 Subscription / MonitoredItem</h3>
+            <small>采样、队列、死区</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="opcua_quality" data-parent="opcua_access">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#fb7185"></span>
+          <div>
+            <h3>时间戳与质量码</h3>
+            <small>DataValue、StatusCode</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="opcua_reconnect" data-parent="opcua_access">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#fb7185"></span>
+          <div>
+            <h3>断线重连与异步采集</h3>
+            <small>超时、重连、并发</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="progress-group" data-group="mysql_storage" data-credit="14">
+    <div class="progress-group-head">
+      <div class="progress-group-title">
+        <h2>MySQL 与分布式数据存储</h2>
+        <p>表设计、CRUD、索引、事务、基础 SQL；SQLite/Redis/HBase/HDFS 选型概念与读写</p>
+      </div>
+      <div class="group-score">
+        <b data-group-score>0.0</b>
+        <small>/ 14 学分</small>
+        <a href="note-python-basic1.html">打开笔记 →</a>
+      </div>
+    </div>
+    <div class="progress-subgrid">
+      
+      <article class="progress-module progress-submodule" data-module="mysql_ddl" data-parent="mysql_storage">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#60a5fa"></span>
+          <div>
+            <h3>建库建表与数据类型</h3>
+            <small>DDL、约束、主键</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="mysql_crud" data-parent="mysql_storage">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#60a5fa"></span>
+          <div>
+            <h3>CRUD / 查询 / JOIN / 聚合</h3>
+            <small>DML、DQL、子查询</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="mysql_index" data-parent="mysql_storage">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#60a5fa"></span>
+          <div>
+            <h3>索引 / 事务 / 锁 / 慢查询</h3>
+            <small>EXPLAIN、隔离级别</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="storage_select" data-parent="mysql_storage">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#60a5fa"></span>
+          <div>
+            <h3>SQLite / Redis / HBase / HDFS 选型</h3>
+            <small>读写、持久化、场景</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="progress-group" data-group="data_processing" data-credit="18">
+    <div class="progress-group-head">
+      <div class="progress-group-title">
+        <h2>数据处理（清洗/特征/ML/DL）</h2>
+        <p>缺失/异常清洗、滑动窗口、特征提取、PCA/SOM、回归/分类模型、DL、消融、Bootstrap、留出验证、对账</p>
+      </div>
+      <div class="group-score">
+        <b data-group-score>0.0</b>
+        <small>/ 18 学分</small>
+        <a href="note-wind.html">打开笔记 →</a>
+      </div>
+    </div>
+    <div class="progress-subgrid">
+      
+      <article class="progress-module progress-submodule" data-module="data_clean" data-parent="data_processing">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#a78bfa"></span>
+          <div>
+            <h3>缺失 / 异常 / 清洗</h3>
+            <small>插值、哨兵值、异常点</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="data_window" data-parent="data_processing">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#a78bfa"></span>
+          <div>
+            <h3>滑动窗口与特征工程</h3>
+            <small>时域、频域、包络</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="data_pca" data-parent="data_processing">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#a78bfa"></span>
+          <div>
+            <h3>PCA / SOM / 降维</h3>
+            <small>标准化、主成分、聚类</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="data_model" data-parent="data_processing">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#a78bfa"></span>
+          <div>
+            <h3>回归 / 分类 / Sklearn</h3>
+            <small>SVM、随机森林、Pipeline</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="data_dl" data-parent="data_processing">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#a78bfa"></span>
+          <div>
+            <h3>深度学习 / CNN / RNN</h3>
+            <small>张量、训练、端到端</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="data_eval" data-parent="data_processing">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#a78bfa"></span>
+          <div>
+            <h3>消融 / Bootstrap / 留出验证</h3>
+            <small>评估、置信区间、泛化</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="data_audit" data-parent="data_processing">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#a78bfa"></span>
+          <div>
+            <h3>对账 / 结果一致性</h3>
+            <small>数据、特征、预测核对</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="progress-group" data-group="web" data-credit="16">
+    <div class="progress-group-head">
+      <div class="progress-group-title">
+        <h2>前后端（HTML/CSS/JS/FastAPI/Jinja2）</h2>
+        <p>页面上传/展示、DOM/事件、fetch/FormData、FastAPI 路由与 Pydantic 契约、文件上传、CORS、模板渲染</p>
+      </div>
+      <div class="group-score">
+        <b data-group-score>0.0</b>
+        <small>/ 16 学分</small>
+        <a href="note-web.html">打开笔记 →</a>
+      </div>
+    </div>
+    <div class="progress-subgrid">
+      
+      <article class="progress-module progress-submodule" data-module="web_html" data-parent="web">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#2dd4bf"></span>
+          <div>
+            <h3>HTML / CSS 布局</h3>
+            <small>结构、盒模型、Flex/Grid</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="web_dom" data-parent="web">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#2dd4bf"></span>
+          <div>
+            <h3>DOM / 事件 / JavaScript</h3>
+            <small>选择器、事件、状态</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="web_fetch" data-parent="web">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#2dd4bf"></span>
+          <div>
+            <h3>fetch / FormData / JSON</h3>
+            <small>请求、上传、响应</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="web_fastapi" data-parent="web">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#2dd4bf"></span>
+          <div>
+            <h3>FastAPI 路由与 Pydantic</h3>
+            <small>契约、校验、状态码</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="web_jinja" data-parent="web">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#2dd4bf"></span>
+          <div>
+            <h3>文件上传 / CORS / Jinja2</h3>
+            <small>模板、静态资源、跨域</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="progress-group" data-group="visualization" data-credit="12">
+    <div class="progress-group-head">
+      <div class="progress-group-title">
+        <h2>可视化（ECharts/Matplotlib/Seaborn）</h2>
+        <p>双轴、拟合、cmap、条件着色/空心点、图例/标注、参考带、统计图、前端交互图表、排版审美</p>
+      </div>
+      <div class="group-score">
+        <b data-group-score>0.0</b>
+        <small>/ 12 学分</small>
+        <a href="note-web.html">打开笔记 →</a>
+      </div>
+    </div>
+    <div class="progress-subgrid">
+      
+      <article class="progress-module progress-submodule" data-module="vis_matplotlib" data-parent="visualization">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#f5b942"></span>
+          <div>
+            <h3>Matplotlib / Seaborn</h3>
+            <small>Figure、Axes、hue</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="vis_echarts" data-parent="visualization">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#f5b942"></span>
+          <div>
+            <h3>ECharts 配置</h3>
+            <small>title、grid、series</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="vis_dual" data-parent="visualization">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#f5b942"></span>
+          <div>
+            <h3>双轴 / 拟合 / 参考带</h3>
+            <small>twinx、回归线、区间</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="vis_style" data-parent="visualization">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#f5b942"></span>
+          <div>
+            <h3>条件着色 / 图例 / 标注</h3>
+            <small>cmap、空心点、注释</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="vis_ui" data-parent="visualization">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#f5b942"></span>
+          <div>
+            <h3>交互图表与排版审美</h3>
+            <small>tooltip、响应式、留白</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="progress-group" data-group="project_mgmt" data-credit="14">
+    <div class="progress-group-head">
+      <div class="progress-group-title">
+        <h2>项目管理（pyproject/Git/GitHub/README）</h2>
+        <p>目录分层、依赖管理、.gitignore、日志/备份/幂等、Git 分支/PR/冲突/协作、README、复现基准、开发日志</p>
+      </div>
+      <div class="group-score">
+        <b data-group-score>0.0</b>
+        <small>/ 14 学分</small>
+        <a href="note-python-basic1.html">打开笔记 →</a>
+      </div>
+    </div>
+    <div class="progress-subgrid">
+      
+      <article class="progress-module progress-submodule" data-module="pm_structure" data-parent="project_mgmt">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#34d399"></span>
+          <div>
+            <h3>目录分层 / pyproject</h3>
+            <small>包结构、依赖、入口</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="pm_reliability" data-parent="project_mgmt">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#34d399"></span>
+          <div>
+            <h3>.gitignore / 日志 / 备份 / 幂等</h3>
+            <small>可恢复、可重跑</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="pm_git" data-parent="project_mgmt">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#34d399"></span>
+          <div>
+            <h3>Git 分支 / PR / 冲突 / 协作</h3>
+            <small>branch、merge、rebase</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="pm_docs" data-parent="project_mgmt">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#34d399"></span>
+          <div>
+            <h3>README / 复现基准 / 开发日志</h3>
+            <small>命令、环境、结果</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="progress-group" data-group="advanced" data-credit="12">
+    <div class="progress-group-head">
+      <div class="progress-group-title">
+        <h2>高级业务能力（泛型/接口/事件中心等）</h2>
+        <p>接口、多态、泛型/模板、事件中心、依赖注入、状态机、插件化，以及 C++/C#/Python 抽象落地</p>
+      </div>
+      <div class="group-score">
+        <b data-group-score>0.0</b>
+        <small>/ 12 学分</small>
+        <a href="note-python-basic1.html">打开笔记 →</a>
+      </div>
+    </div>
+    <div class="progress-subgrid">
+      
+      <article class="progress-module progress-submodule" data-module="adv_interface" data-parent="advanced">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#c084fc"></span>
+          <div>
+            <h3>接口 / 多态</h3>
+            <small>Protocol、ABC、实现替换</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="adv_generic" data-parent="advanced">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#c084fc"></span>
+          <div>
+            <h3>泛型 / 模板</h3>
+            <small>TypeVar、Generic、C++ template</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="adv_event" data-parent="advanced">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#c084fc"></span>
+          <div>
+            <h3>事件中心 / 依赖注入</h3>
+            <small>发布订阅、容器、解耦</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="adv_state" data-parent="advanced">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#c084fc"></span>
+          <div>
+            <h3>状态机 / 插件化</h3>
+            <small>状态迁移、注册表</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+      <article class="progress-module progress-submodule" data-module="adv_cross" data-parent="advanced">
+        <div class="progress-module-head">
+          <span class="progress-dot" style="background:#c084fc"></span>
+          <div>
+            <h3>C++ / C# / Python 抽象落地</h3>
+            <small>跨语言设计取舍</small>
+          </div>
+        </div>
+        <div class="progress-levels">
+          <button type="button" data-level="0">一窍不通<small>0%</small></button>
+          <button type="button" data-level="1">初窥门径<small>30%</small></button>
+          <button type="button" data-level="2">炉火纯青<small>70%</small></button>
+          <button type="button" data-level="3">登堂入室<small>100%</small></button>
+        </div>
+        <div class="progress-module-foot">
+          <span class="progress-state">未开始</span>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+</div>
+
+<section class="rank-ladder">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Rank Ladder</p>
+      <h2>等级阶梯</h2>
+    </div>
+    <span class="rank-total">学分总分 100</span>
+  </div>
+  <div class="rank-list">
+    
+    <div class="rank-item" data-rank-score="0">
+      <span>🥉</span>
+      <b>Python 青铜</b>
+      <small>0 分</small>
+    </div>
+    
+    <div class="rank-item" data-rank-score="20">
+      <span>🥈</span>
+      <b>Python 白银</b>
+      <small>20 分</small>
+    </div>
+    
+    <div class="rank-item" data-rank-score="40">
+      <span>🥇</span>
+      <b>Python 黄金</b>
+      <small>40 分</small>
+    </div>
+    
+    <div class="rank-item" data-rank-score="60">
+      <span>💎</span>
+      <b>Python 铂金</b>
+      <small>60 分</small>
+    </div>
+    
+    <div class="rank-item" data-rank-score="80">
+      <span>🔷</span>
+      <b>Python 钻石</b>
+      <small>80 分</small>
+    </div>
+    
+    <div class="rank-item" data-rank-score="100">
+      <span>👑</span>
+      <b>Python 王者</b>
+      <small>100 分</small>
+    </div>
+    
+  </div>
+</section>
+
+<script id="rank-data" type="application/json">[{"color": "#cd7f32", "icon": "\ud83e\udd49", "name": "Python \u9752\u94dc", "score": 0}, {"color": "#c0c0c0", "icon": "\ud83e\udd48", "name": "Python \u767d\u94f6", "score": 20}, {"color": "#f5b942", "icon": "\ud83e\udd47", "name": "Python \u9ec4\u91d1", "score": 40}, {"color": "#8ff7e7", "icon": "\ud83d\udc8e", "name": "Python \u94c2\u91d1", "score": 60}, {"color": "#60a5fa", "icon": "\ud83d\udd37", "name": "Python \u94bb\u77f3", "score": 80}, {"color": "#f472b6", "icon": "\ud83d\udc51", "name": "Python \u738b\u8005", "score": 100}]</script>
+<script id="radar-data" type="application/json">{"labels": ["OPC UA", "MySQL/\u5b58\u50a8", "\u6570\u636e\u5904\u7406", "\u524d\u540e\u7aef", "\u53ef\u89c6\u5316", "\u9879\u76ee\u7ba1\u7406", "\u9ad8\u7ea7\u4e1a\u52a1"], "master": [96, 95, 98, 95, 96, 96, 92], "student": [35, 38, 42, 36, 38, 32, 24]}</script>
+<script id="default-progress" type="application/json">{"adv_cross": 1, "adv_event": 1, "adv_generic": 1, "adv_interface": 1, "adv_state": 2, "data_audit": 2, "data_clean": 3, "data_dl": 2, "data_eval": 3, "data_model": 3, "data_pca": 3, "data_window": 3, "mysql_crud": 3, "mysql_ddl": 2, "mysql_index": 2, "opcua_endpoint": 3, "opcua_node": 3, "opcua_quality": 3, "opcua_reconnect": 2, "opcua_subscription": 2, "pm_docs": 3, "pm_git": 2, "pm_reliability": 2, "pm_structure": 2, "storage_select": 2, "vis_dual": 2, "vis_echarts": 3, "vis_matplotlib": 3, "vis_style": 3, "vis_ui": 2, "web_dom": 3, "web_fastapi": 3, "web_fetch": 3, "web_html": 3, "web_jinja": 2}</script>
+
+
+  <footer class="site-footer">
+    <div>
+      <strong>PythonStudy · 综合化学习站</strong>
+      <p>把笔记、案例和可以运行的代码放在同一个入口里。</p>
+      <p>本网站由 AI 制作，内容与代码由 Sued 整理。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI 制作</span>
+      <span>FastAPI + Markdown</span>
+      <span>PythonStudy</span>
+    </div>
+  </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" data-auth-close></div>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" data-auth-close aria-label="关闭登录">×</button>
+      <p class="eyebrow">Learning Profile</p>
+      <h2 id="auth-title">登录学习账号</h2>
+      <p class="auth-desc">不同账号的学习进度分别保存在当前浏览器。第一次输入新用户名会创建本地档案。</p>
+      <form id="auth-form" class="auth-form">
+        <label>用户名
+          <input id="auth-username" type="text" maxlength="32" autocomplete="username" placeholder="例如 Sued" required>
+        </label>
+        <label>密码
+          <input id="auth-password" type="password" maxlength="64" autocomplete="current-password" placeholder="至少 4 位" required minlength="4">
+        </label>
+        <p id="auth-error" class="auth-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">登录 / 创建档案</button>
+      </form>
+      <button class="auth-guest" type="button" data-auth-close>以游客身份继续</button>
+    </section>
+  </div>
+
+  <script src="static/js/app.js?v=20261239"></script>
+  
+<script src="static/js/progress.js?v=20261239"></script>
+
+</body>
+</html>
